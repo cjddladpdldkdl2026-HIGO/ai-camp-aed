@@ -573,7 +573,7 @@ const aedW = k => aed.userData[k].getWorldPosition(new THREE.Vector3());
 // 도착 후 단계: 무엇을 어디에 표시할지
 const STEPS=[
   { t:T.arrive, s:'전원',  a:'초록 전원 버튼을 누르세요', b:'제세동기 윗면 왼쪽', look:'aed', ar:()=>[{at:aedW('power'),r:46,l:'① 전원'}] },
-  { t:T.chest,  s:'가슴',  a:'옷을 걷어 가슴을 드러내세요', b:'단추가 많으면 가위로 · 땀은 닦기', look:'chest', ar:()=>[{at:P_CHEST,r:120,l:'② 가슴 드러내기',c:'dash'}] },
+  { t:T.chest,  s:'부착부위',  a:'부착부위를 확보하세요', b:'옷을 걷거나 가위로 · 땀은 닦기', look:'chest', ar:()=>[{at:P_CHEST,r:120,l:'② 부착부위 확보',c:'dash'}] },
   { t:T.pouch,  s:'패드',  a:'패드 봉투를 뜯고 비닐을 떼세요', b:'제세동기 옆 하얀 봉투', look:'aed', ar:()=>[{at:pouch.position,r:64,l:'③ 패드 봉투'}] },
   { t:T.pads,   s:'붙이기', a:'빛나는 두 곳에 패드를 붙이세요', b:'꾹 눌러서 · 그림과 같은 자리', look:'chest', ar:()=>[{at:P_PAD1,r:44,l:'오른쪽 빗장뼈 아래'},{at:P_PAD2,r:44,l:'왼쪽 옆구리 (겨드랑이 아래)'}] },
   { t:T.analyze,s:'분석',  a:'분석 중 · 환자에게서 손을 떼세요', b:'목격자도 잠깐 멈춰요', look:'chest', alert:1, ar:()=>[{at:new THREE.Vector3(5.95,.4,3),r:220,l:'손 떼기!',c:'red'}] },
