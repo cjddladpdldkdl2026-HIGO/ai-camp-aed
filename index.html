@@ -48,41 +48,103 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .stat .l{font-size:13.5px;color:var(--ink2);margin-top:2px;line-height:1.4}
 .stat .s{font-size:11px;color:var(--ink3);margin-top:6px}
 
-/* 01 상황실 모니터 */
-#monitor{display:grid;grid-template-rows:58px 1fr 118px;grid-template-columns:310px 1fr 350px;gap:12px;padding:62px 14px 50px;
-  font-family:Pretendard,"Malgun Gothic",sans-serif}
-#monitor .hd{grid-column:1/4;display:flex;align-items:center;justify-content:space-between;padding:0 18px;
-  background:linear-gradient(90deg,rgba(255,77,94,.18),rgba(10,16,30,.85) 40%);border:1px solid rgba(255,77,94,.35);border-radius:14px}
-#monitor .hd .t{font-size:20px;font-weight:800} #monitor .hd .t span{color:var(--ink3);font-weight:600;font-size:14px;margin-left:10px}
-#monitor .hd .clock{font-variant-numeric:tabular-nums;font-size:24px;font-weight:800;color:var(--amber)}
-.pn{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;backdrop-filter:blur(6px);overflow:hidden}
-.pn h4{margin:0 0 12px;font-size:12px;letter-spacing:.12em;color:var(--ink3);font-weight:700}
-.kv{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
-.kv span{color:var(--ink2)} .kv b{text-align:right}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
-.chip{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink3);transition:all .4s}
-.chip.on{color:#07101c;background:var(--green);border-color:var(--green);font-weight:800}
-.chip.now{color:#07101c;background:var(--amber);border-color:var(--amber);font-weight:800;animation:blink 1s infinite}
-@keyframes blink{50%{opacity:.55}}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.btn{text-align:center;padding:11px 6px;border-radius:10px;font-size:13.5px;font-weight:800;border:1px solid var(--line);color:var(--ink2);transition:all .4s}
+/* 01 상황실 화면 — 서울 안전통합상황실 대형 화면 느낌 */
+#monitor{padding:58px 18px 50px}
+#monitor .wall{position:relative;height:100%;border-radius:46px 46px 46px 120px;box-shadow:0 0 40px rgba(120,90,255,.35)}
+#monitor .wall::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;z-index:4;pointer-events:none;
+  background:linear-gradient(120deg,#22e6ff 0%,#6a5cff 35%,#b04dff 60%,#ff6fd8 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#monitor .in{position:relative;height:100%;border-radius:44px 44px 44px 118px;
+  display:grid;grid-template-columns:minmax(380px,44%) 1fr;gap:18px;padding:18px 22px 16px 30px}
+#monitor .L,#monitor .R>*:not(.map),#monitor .led,#monitor .pages{position:relative;z-index:2}
+#monitor .led,#monitor .pages{position:absolute;z-index:3}
+#monitor .led{position:absolute;left:30px;top:16px;font-family:"Consolas",monospace;font-size:30px;font-weight:700;letter-spacing:.06em;color:#e8ecff;text-shadow:0 0 10px rgba(200,210,255,.7)}
+#monitor .pages{position:absolute;right:24px;top:14px;display:flex;gap:4px}
+#monitor .pages i{font-style:normal;width:24px;height:28px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#d9defa;border:1px solid rgba(255,255,255,.25)}
+#monitor .pages i.on{background:#33e08a;color:#07101c;border-color:#33e08a}
+#monitor .L{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;padding-top:44px;min-width:0}
+#monitor .ttl{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+#monitor .ttl b{background:linear-gradient(90deg,#3cf0a0,#2bd4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#monitor .ttl span{font-size:20px;color:#9fb4ff;font-weight:700;margin-left:6px}
+#monitor .sub{font-size:12.5px;color:var(--ink2);margin-top:-4px}
+#monitor .grp{font-size:13px;font-weight:800;color:#cfd6ff;display:flex;align-items:center;gap:10px;margin-top:2px}
+#monitor .grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(94,240,255,.6),transparent)}
+.vbars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end}
+.vb{text-align:center}
+.vb .p{font-size:15px;font-weight:900}
+.vb .c{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:#8fb2ff}
+.vb .c b{font-size:17px}
+.vb .tube{width:20px;height:86px;margin:4px auto 4px;border-radius:12px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.vb .tube i{position:absolute;left:0;right:0;bottom:0;border-radius:12px;transition:height .4s}
+.vb .l{font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.25}
+.rings{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.rg{text-align:center}
+.rg svg{width:100%;max-width:66px;display:block;margin:0 auto}
+.rg .bg{fill:none;stroke:rgba(94,240,255,.14);stroke-width:5}
+.rg .fg{fill:none;stroke:#2bd4ff;stroke-width:5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .5s}
+.rg .tk{fill:none;stroke:rgba(94,240,255,.35);stroke-width:2;stroke-dasharray:1.5 4}
+.rg text{fill:#e9f6ff;font-size:11px;font-weight:800;text-anchor:middle}
+.rg .n{font-size:11.5px;font-weight:800;color:#cfe8ff;margin-top:2px}
+.rg.on .fg{stroke:#33e08a}
+.flow{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr auto;align-items:center;gap:6px;font-size:11.5px;font-weight:800}
+.flow .nd{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;text-align:center;line-height:1.15;border:3px solid #6a5cff;background:#141a3a;color:#e6e9ff;font-size:11px}
+.flow .nd.on{border-color:#33e08a;box-shadow:0 0 14px rgba(51,224,138,.6)}
+.flow .ln{height:3px;border-radius:3px;background:rgba(150,140,255,.25);position:relative}
+.flow .ln.on{background:linear-gradient(90deg,#3cf0a0,#2bd4ff)}
+.flow .ln span{position:absolute;left:50%;top:-20px;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;padding:1px 7px;border-radius:999px;background:#1d2350;color:#bfc6ff}
+.flow .ln.on span{background:#0f6a52;color:#d8fff0}
+#monitor .R{display:flex;flex-direction:column;gap:8px;padding-top:44px;min-width:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pills span{padding:5px 16px;border-radius:999px;border:1.5px solid rgba(94,240,255,.55);color:#dff6ff;font-size:13px;font-weight:700}
+.pills span.on{background:#20d0d8;color:#06202a;border-color:#20d0d8;font-weight:900}
+.pills .tog{margin-left:auto;display:flex;border-radius:999px;background:#1a2042;padding:3px}
+.pills .tog span{border:none;padding:3px 12px;color:#9aa3d8}
+.pills .tog span.on{background:#e8ecff;color:#141a3a}
+#monitor .map{flex:1;position:relative;z-index:1;box-shadow:0 0 0 4000px #0a0d22,0 0 18px rgba(34,230,255,.35),inset 0 0 30px rgba(34,230,255,.12);border:2px solid #22e6ff;display:grid;grid-template-columns:1fr 92px;min-height:0}
+#monitor .map .live{position:absolute;left:10px;top:8px;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--red)}
+#monitor .map .leg{grid-column:2;background:rgba(10,30,60,.82);border-left:2px solid #22e6ff;display:flex;flex-direction:column}
+#monitor .map .leg div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#cfe8ff;border-bottom:1px solid rgba(34,230,255,.25);text-align:center}
+#monitor .map .leg b{font-size:15px;color:#fff}
+#monitor .lg{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:12px;max-height:92px;overflow:hidden}
+#monitor .lg div{display:flex;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:slide .45s ease both}
+#monitor .lg time{color:var(--amber);font-weight:800;font-variant-numeric:tabular-nums}
+#monitor .lg .ai{color:var(--cyan)} #monitor .lg .big{color:var(--green);font-weight:800}
+#monitor .decide{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ink2)}
+#monitor .decide .btn{padding:6px 12px;font-size:12px}
+.btn{text-align:center;border-radius:10px;font-weight:800;border:1px solid var(--line);color:var(--ink2);transition:all .4s}
 .btn.cancel{border-color:rgba(255,77,94,.5)} .btn.ok.on{background:var(--green);color:#07101c;border-color:var(--green)}
 .btn.cancel.dim{opacity:.35}
-.note{font-size:12px;color:var(--ink3);margin-top:10px;line-height:1.5}
-#monitor .mid{position:relative;border:1px solid rgba(94,240,255,.25);border-radius:14px}
-#monitor .mid::before{content:"LIVE · 역사 CCTV + 위치 지도";position:absolute;left:14px;top:10px;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--red)}
-#monitor .mid::after{content:"";position:absolute;inset:0;border-radius:14px;background:repeating-linear-gradient(0deg,rgba(94,240,255,.035) 0 2px,transparent 2px 5px)}
-#log{list-style:none;margin:0;padding:0;font-size:13.5px}
-#log li{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);animation:slide .45s ease both}
-#log li time{font-variant-numeric:tabular-nums;color:var(--amber);font-weight:700}
-#log li.ai b{color:var(--cyan)} #log li.big b{color:var(--green)}
 @keyframes slide{from{opacity:0;transform:translateX(16px)}}
-.gauges{grid-column:1/4;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.g{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;backdrop-filter:blur(6px)}
-.g .l{font-size:12.5px;color:var(--ink2)} .g .n{font-size:32px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.g .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
-.g .bar i{display:block;height:100%;background:var(--amber);transition:width .3s linear}
-.g .s{font-size:11px;color:var(--ink3);margin-top:4px}
+
+/* 고르기 화면 (첫 화면 겸) */
+#hub{background:linear-gradient(90deg,rgba(7,10,20,.95) 0,rgba(7,10,20,.85) 52%,rgba(7,10,20,.2) 85%)}
+#hub .box{position:absolute;left:6vw;top:10vh;max-width:900px}
+#hub h1{font-size:clamp(34px,4.6vw,64px);line-height:1.08;margin:16px 0 12px;letter-spacing:-.03em;font-weight:900}
+#hub h1 em{font-style:normal;background:linear-gradient(90deg,var(--red),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+#hub .stats{margin-bottom:26px}
+#hub .pick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:900px;pointer-events:auto}
+#hub .pick button{all:unset;cursor:pointer;position:relative;padding:16px 16px 14px;border-radius:18px;background:rgba(14,20,44,.8);border:1.5px solid rgba(94,240,255,.4);transition:all .25s}
+#hub .pick button:hover{transform:translateY(-3px);border-color:#22e6ff;box-shadow:0 0 22px rgba(34,230,255,.35)}
+#hub .pick .k{font-size:12px;font-weight:900;letter-spacing:.1em;color:#22e6ff}
+#hub .pick .t{display:block;font-size:19px;font-weight:900;margin-top:4px}
+#hub .pick .d{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.4}
+#hub .pick .v{position:absolute;right:12px;top:10px;font-size:13px;font-weight:900;color:var(--green);opacity:0}
+#hub .pick button.done{border-color:rgba(51,224,138,.55)} #hub .pick button.done .v{opacity:1}
+#hub .row2{display:flex;gap:10px;margin-top:12px;pointer-events:auto}
+#hub .row2 button{all:unset;cursor:pointer;padding:9px 18px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:800;color:var(--ink2);background:rgba(8,12,24,.6)}
+#hub:not(.on) .pick,#hub:not(.on) .row2{pointer-events:none}
+#hub .row2 button:hover{color:var(--ink);border-color:var(--ink2)}
+
+/* 상황 영상 */
+#situ .bars::before,#situ .bars::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000;transition:height .6s}
+#situ .bars::before{top:0} #situ .bars::after{bottom:0}
+#situ.pov .bars::before,#situ.pov .bars::after{height:0}
+#situ .sub{position:absolute;left:50%;bottom:13vh;transform:translateX(-50%);text-align:center;font-size:28px;font-weight:800;letter-spacing:-.01em;
+  text-shadow:0 2px 14px rgba(0,0,0,.9);transition:opacity .4s;white-space:nowrap}
+#situ .sub small{display:block;font-size:15px;color:var(--ink2);font-weight:600;margin-top:6px}
+#situ .where{position:absolute;left:36px;top:calc(9vh + 16px);font-size:13px;font-weight:800;letter-spacing:.1em;color:#ffc7cd;transition:opacity .4s}
+#situ .skip{position:absolute;right:30px;bottom:calc(9vh + 14px);font-size:12px;color:var(--ink3)}
+#situ.pov .sub,#situ.pov .where{opacity:0}
 
 /* 상단 골든타임 타이머 (모든 화면) */
 #gt{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:6;display:flex;align-items:baseline;gap:8px;pointer-events:none;
@@ -151,18 +213,17 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #hud .boot{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:900;letter-spacing:.1em;opacity:0;transition:opacity .4s;text-shadow:0 0 14px rgba(94,240,255,.8)}
 #hud .flash{position:absolute;inset:0;background:#fff;opacity:0}
 
-/* 03 제품 설명 애니메이션 */
-#story .cap{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);width:min(900px,86vw);
-  background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 24px;backdrop-filter:blur(8px);display:flex;gap:18px;align-items:center}
-#story .cap .no{font-size:42px;font-weight:900;color:var(--amber);min-width:52px;text-align:center}
-#story .cap .tx b{display:block;font-size:24px;letter-spacing:-.01em}
-#story .cap .tx span{font-size:15px;color:var(--ink2)}
-#story .steps{position:absolute;left:50%;bottom:calc(12vh + 112px);transform:translateX(-50%);display:flex;gap:6px}
-#story .steps i{width:38px;height:5px;border-radius:5px;background:rgba(255,255,255,.14);transition:background .4s}
-#story .steps i.on{background:var(--amber)}
-#story .clock{position:absolute;right:36px;top:26px;text-align:right}
-#story .clock .n{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums}
-#story .clock .l{font-size:13px;color:var(--ink2)}
+/* 03 작동 설명 슬라이드 */
+#story .card3{position:absolute;left:5vw;top:50%;transform:translateY(-50%);width:min(560px,44vw);background:rgba(8,12,26,.86);border:1px solid var(--line);
+  border-radius:24px;padding:28px 30px;backdrop-filter:blur(10px);transition:opacity .4s}
+#story .card3 .no{font-size:15px;font-weight:900;letter-spacing:.12em;color:var(--amber)}
+#story .card3 h2{font-size:clamp(26px,2.6vw,38px);line-height:1.2;margin:8px 0 10px;letter-spacing:-.02em}
+#story .card3 p{font-size:16px;color:var(--ink2);line-height:1.6;margin:0 0 16px}
+#story .card3 .ai{display:flex;flex-wrap:wrap;gap:6px}
+#story .card3 .ai span{font-size:13px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(94,240,255,.12);border:1px solid rgba(94,240,255,.45);color:#cffaff}
+#story .card3 .ai span.p{background:rgba(255,181,71,.12);border-color:rgba(255,181,71,.45);color:#ffe3b0}
+#story .dots3{position:absolute;left:5vw;bottom:62px;display:flex;gap:6px}
+#story .dots3 i{width:30px;height:5px;border-radius:5px;background:rgba(255,255,255,.15)} #story .dots3 i.on{background:var(--amber)}
 #cmp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);width:min(860px,88vw);opacity:0;transition:all .7s;
   background:rgba(8,12,24,.92);border:1px solid var(--line);border-radius:22px;padding:28px 32px}
 #cmp.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
@@ -211,36 +272,46 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 <canvas id="c"></canvas>
 <div id="labels"></div>
 
-<!-- 첫 화면 -->
-<section id="title" class="ov">
+<!-- 상황 영상 (맨 처음) -->
+<section id="situ" class="ov">
+  <div class="bars"></div>
+  <div class="where" id="vWhere">● 상황 재현 · 23:04 · ○○역 B2 승강장</div>
+  <div class="sub" id="vSub"></div>
+  <div class="skip">→ 건너뛰기</div>
+</section>
+
+<!-- 고르기 화면 (첫 화면 겸) -->
+<section id="hub" class="ov">
   <div class="box">
     <span class="tag"><i></i>밤 11시 · 사람이 적은 지하철</span>
     <h1>제세동기가 사람을 부르고,<br><em>AI 안경</em>이 길을 안내합니다</h1>
-    <p class="lead">구급대가 오기 전, 의학 지식이 없는 시민이<br>골든타임 안에 제세동기를 찾아서 · 가져와서 · 쓸 수 있도록.</p>
     <div class="stats" id="titleStats"></div>
+    <div class="pick" id="pick"></div>
+    <div class="row2"><button id="again">▶ 상황 영상 다시 보기</button><button id="toEnd">끝 화면 ▶</button></div>
   </div>
 </section>
 
-<!-- 01 상황실 모니터 -->
+<!-- 01 상황실 화면 -->
 <section id="monitor" class="ov">
-  <div class="hd"><div class="t">119 종합상황실 · AI 심정지 대응<span>상황실 직원이 보는 화면 (예시)</span></div><div class="clock" id="mClock">23:04:00</div></div>
-  <div class="pn">
-    <h4>사건</h4>
-    <div class="kv"><span>장소</span><b>○○역 B2 승강장</b></div>
-    <div class="kv"><span>감지</span><b>CCTV AI · 쓰러짐 의심</b></div>
-    <div class="kv"><span>목격자</span><b>1명 · 가슴압박 안내 중</b></div>
-    <div class="kv"><span>호출한 사람</span><b id="mHelper">—</b></div>
-    <div class="chips" id="mChips"></div>
-    <h4 style="margin-top:6px">상황실 판단</h4>
-    <div class="btns"><div class="btn cancel" id="mCancel">오작동이면 취소</div><div class="btn ok" id="mOk">확인 · 계속</div></div>
-    <div class="note">AI가 <b>먼저</b> 부르고, 상황실은 영상을 보고 아니면 취소해요. 확인을 기다리느라 시간을 잃지 않아요.</div>
-  </div>
-  <div class="mid"></div>
-  <div class="pn"><h4>AI 진행 기록</h4><ul id="log"></ul></div>
-  <div class="gauges">
-    <div class="g"><div class="l">구급대 도착까지 (예상)</div><div class="n" id="gEms">7:30</div><div class="s" id="gEmsS"></div></div>
-    <div class="g"><div class="l">가슴압박 끊긴 시간</div><div class="n" style="color:var(--green)">0초</div><div class="s">목격자는 압박 · 도움자는 제세동기</div></div>
-  </div>
+  <div class="wall"><div class="in">
+    <div class="led" id="mClock">23:04:00</div>
+    <div class="pages"><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+    <div class="L">
+      <div><div class="ttl"><b>AED · AI Glasses</b><span>Operating Status</span></div><div class="sub">119 종합상황실 · ○○역 B2 승강장 심정지 대응 (예시 화면)</div></div>
+      <div class="grp">현장 진행 현황</div>
+      <div class="vbars" id="mBars"></div>
+      <div class="grp">AI 대응 현황</div>
+      <div class="rings" id="mRings"></div>
+      <div class="grp">연결 흐름</div>
+      <div class="flow" id="mFlow"></div>
+    </div>
+    <div class="R">
+      <div class="pills"><span>전체</span><span>1호선</span><span>2호선</span><span class="on">○○역</span><span>환승역</span><span>대합실</span><div class="tog"><span>2D</span><span class="on">3D</span></div></div>
+      <div class="map" id="mMap"><div class="live">● LIVE · 역사 CCTV + 위치</div><div class="leg" id="mLeg"></div></div>
+      <div class="decide"><span>상황실 판단</span><span class="btn cancel" id="mCancel">오작동이면 취소</span><span class="btn ok" id="mOk">확인 · 계속</span><span>AI가 먼저 부르고, 상황실은 보고 아니면 취소</span></div>
+      <div class="lg" id="log"></div>
+    </div>
+  </div></div>
 </section>
 
 <!-- 02 AI 안경 시야 -->
@@ -254,7 +325,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
     <path class="rim" d="M200 60H730Q800 60 800 92Q800 60 870 60H1400Q1560 60 1560 220V690Q1560 850 1400 850H1060Q900 850 845 795Q800 752 755 795Q700 850 540 850H200Q40 850 40 690V220Q40 60 200 60Z"/>
     <path class="glow" d="M200 67H730Q794 67 800 100Q806 67 870 67H1400Q1553 67 1553 220V690Q1553 843 1400 843H1060Q903 843 850 790Q800 744 750 790Q697 843 540 843H200Q47 843 47 690V220Q47 67 200 67Z"/>
   </svg>
-  <div class="sec" style="color:#9feaf3">02<b>AI 안경 시야</b></div>
+  <div class="sec" style="color:#9feaf3" id="hSec">02<b>AI 안경 기능</b></div>
   <div class="stat" id="hStat"><span><span style="color:var(--red)">●</span> 119 상황실 연결</span><span class="ok" id="hWit">✓ 목격자 가슴압박 중</span></div>
   <div class="msg" id="hMsg"></div>
   <div class="navi" id="hNavi">
@@ -270,11 +341,11 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
   <div class="flash" id="hFlash"></div>
 </section>
 
-<!-- 03 제품 설명 애니메이션 -->
+<!-- 03 작동 설명 슬라이드 -->
 <section id="story" class="ov">
   <div class="sec">03<b>이렇게 작동해요</b></div>
-  <div class="steps" id="sSteps"></div>
-  <div class="cap"><div class="no" id="sNo">①</div><div class="tx"><b id="sT"></b><span id="sS"></span></div></div>
+  <div class="card3" id="sCard"><div class="no" id="sNo"></div><h2 id="sT"></h2><p id="sS"></p><div class="ai" id="sAi"></div></div>
+  <div class="dots3" id="sSteps"></div>
   <div id="cmp">
     <h3>첫 제세동까지 걸리는 시간</h3>
     <p>환자 0m · 도움자 70m · 제세동기 80m · 논문 숫자로 계산한 시뮬레이션 (“중간” 경우)</p>
@@ -304,7 +375,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 </section>
 
 <div id="gt"><span class="l">골든타임</span><span class="n" id="gtN">0:00</span><span class="m">/ 4:00</span></div>
-<div id="nav"><div id="dots"></div><div id="hint"><kbd>→</kbd> <kbd>Space</kbd> 다음 · <kbd>←</kbd> 이전 · <kbd>1</kbd>~<kbd>4</kbd> 구획 · <kbd>P</kbd> 멈춤 · <kbd>R</kbd> 다시 · <kbd>H</kbd> 길잡이 숨기기 · <kbd>T</kbd> 타이머 처음으로</div></div>
+<div id="nav"><div id="dots"></div><div id="hint"><kbd>1</kbd>~<kbd>4</kbd> 구획 · <kbd>Esc</kbd> 고르기 화면 · <kbd>→</kbd> 다음 · <kbd>P</kbd> 멈춤 · <kbd>R</kbd> 다시 · <kbd>H</kbd> 길잡이 숨기기 · <kbd>T</kbd> 타이머 처음으로</div></div>
 <div id="loading">3D 지하철역을 만드는 중…</div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
@@ -504,34 +575,58 @@ function drawLabels(show){ LABELS.forEach(l=>{ if(!show){ l.el.style.opacity=0; 
   _v.copy(l.at()).project(camera); const vis=_v.z<1&&Math.abs(_v.x)<1.1&&Math.abs(_v.y)<1.1;
   l.el.style.opacity=vis?1:0; l.el.style.left=((_v.x+1)/2*innerWidth)+'px'; l.el.style.top=((1-_v.y)/2*innerHeight)+'px'; }); }
 
-/* ───────── 화면(정지점) ───────── */
+/* ───────── 화면 구성: 상황 영상 → 고르기 화면 → 원하는 구획 ───────── */
 const STOPS=[
-  { id:'title',   name:'시작',            t0:-3, t1:-3 },
-  { id:'monitor', name:'01 상황실 모니터', t0:-2, t1:150, speed:4 },
-  { id:'hud',     name:'02 AI 안경 시야',  t0:T.glasses, t1:175, speed:3.5 },
-  { id:'story',   name:'03 작동 애니메이션', t0:-3, t1:152, speed:3.5 },
-  { id:'issues',  name:'04 현실적인 문제', t0:170, t1:170 },
-  { id:'end',     name:'끝',              t0:170, t1:170 },
+  { id:'situ',    name:'상황 영상',      t0:-3, t1:178, speed:3.5 },
+  { id:'hub',     name:'고르기',         t0:-3, t1:-3 },
+  { id:'monitor', name:'01 상황실',      t0:-2, t1:150, speed:4 },
+  { id:'hud',     name:'02 안경 기능',   t0:T.glasses, t1:175, speed:3.5 },
+  { id:'story',   name:'03 작동 설명',   t0:-3, t1:-3 },
+  { id:'issues',  name:'04 현실 문제',   t0:170, t1:170 },
+  { id:'end',     name:'끝',             t0:170, t1:170 },
 ];
-let cur=0, storyT=-3, playing=true, gtStart=null;
+const SEC=[2,3,4,5], HUB=1, END=6;          // 숫자 키 1~4 → 구획
+const visited=new Set();
+let cur=0, storyT=-3, playing=true, gtStart=null, slide=0, holdT=0;
 const startGT=()=>{ if(gtStart===null) gtStart=performance.now(); };
 addEventListener('keydown',e=>{ if(e.key==='t'||e.key==='T'){ gtStart=null; return; } startGT(); }, true);
 addEventListener('pointerdown',startGT,true);
 const dots=document.getElementById('dots');
 STOPS.forEach((s,i)=>{ const b=document.createElement('button'); b.textContent=s.name; b.onclick=()=>go(i); dots.appendChild(b); });
-function go(i){ cur=Math.max(0,Math.min(STOPS.length-1,i)); const s=STOPS[cur]; storyT=s.t0; playing=true; logShown=-1;
+const PICK=[
+  { i:2, k:'01', t:'상황실 화면', d:'119 직원이 보는 대형 화면' },
+  { i:3, k:'02', t:'AI 안경 기능', d:'도움자 눈에 보이는 화면' },
+  { i:4, k:'03', t:'작동 설명', d:'단계별 슬라이드 · 시간 비교' },
+  { i:5, k:'04', t:'현실적인 문제', d:'한계와 해결 방법' },
+];
+document.getElementById('pick').innerHTML=PICK.map(p=>`<button data-i="${p.i}"><span class="v">✓ 봤음</span><span class="k">${p.k}</span><span class="t">${p.t}</span><span class="d">${p.d}</span></button>`).join('');
+document.querySelectorAll('#pick button').forEach(b=>b.onclick=e=>{ e.stopPropagation(); go(+b.dataset.i); });
+document.getElementById('again').onclick=e=>{ e.stopPropagation(); go(0); };
+document.getElementById('toEnd').onclick=e=>{ e.stopPropagation(); go(END); };
+function go(i){ cur=Math.max(0,Math.min(STOPS.length-1,i)); const s=STOPS[cur]; storyT=s.t0; playing=true; logShown=-1; holdT=0;
+  if(SEC.includes(cur)) visited.add(cur);
   STOPS.forEach((x,j)=>document.getElementById(x.id).classList.toggle('on',j===cur));
   [...dots.children].forEach((b,j)=>b.classList.toggle('on',j===cur));
-  document.getElementById('cmp').classList.remove('on'); ['cA','cB'].forEach(id=>document.getElementById(id).style.width=0); }
+  document.querySelectorAll('#pick button').forEach(b=>b.classList.toggle('done',visited.has(+b.dataset.i)));
+  document.getElementById('hSec').innerHTML = cur===0 ? '상황 재현<b>AI 안경 시야</b>' : '02<b>AI 안경 기능</b>';
+  if(s.id==='story') showSlide(0); }
+function next(){ const id=STOPS[cur].id;
+  if(id==='situ') go(HUB);
+  else if(id==='hub'){ const n=SEC.find(i=>!visited.has(i)); go(n===undefined?END:n); }
+  else if(id==='story'){ if(slide<SLIDES.length-1) showSlide(slide+1); else go(HUB); }
+  else if(id!=='end') go(HUB); }
+function prev(){ const id=STOPS[cur].id;
+  if(id==='story' && slide>0) showSlide(slide-1); else if(id!=='hub') go(HUB); }
 addEventListener('keydown',e=>{
-  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){ e.preventDefault(); go(cur+1); }
-  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); go(cur-1); }
-  else if(e.key>='1'&&e.key<='4') go(+e.key);
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){ e.preventDefault(); next(); }
+  else if(['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); prev(); }
+  else if(['Escape','0','Backspace'].includes(e.key)){ e.preventDefault(); go(HUB); }
+  else if(e.key>='1'&&e.key<='4') go(SEC[+e.key-1]);
   else if(e.key==='p'||e.key==='P') playing=!playing;
   else if(e.key==='r'||e.key==='R') go(cur);
   else if(e.key==='h'||e.key==='H') document.getElementById('nav').classList.toggle('hide');
 });
-canvas.addEventListener('click',()=>go(cur+1));
+canvas.addEventListener('click',()=>next());
 
 /* ───────── 고정 글 채우기 ───────── */
 document.getElementById('titleStats').innerHTML = CFG.title.map(s=>`<div class="stat"><div class="n">${s.n}<small>${s.u}</small></div><div class="l">${s.l}</div><div class="s">${s.s}</div></div>`).join('');
@@ -540,7 +635,6 @@ const mmss=s=>{ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(
 document.getElementById('cAv').textContent=mmss(CFG.noAI); document.getElementById('cBv').textContent=mmss(CFG.withAI);
 document.getElementById('cSave').textContent=CFG.saveText; document.getElementById('cRange').textContent=CFG.rangeText; document.getElementById('cSrc').textContent=CFG.src;
 document.getElementById('endBig').innerHTML = `첫 제세동까지 <b>${CFG.saveText.replace(' 단축','')}</b> 단축 (시뮬레이션 “중간” 경우)<br><span style="font-size:15px;color:var(--ink3)">약 16분마다 1명 · 매년 3만 명 이상의 심정지 — 구급대가 오기 전 시간을 법니다</span>`;
-document.getElementById('gEmsS').textContent='신고→출동 '+mmss(CFG.dispatchDelay)+' + 출동→도착 '+mmss(CFG.ems)+' (서울 평균)';
 
 /* 01 상황실 기록 */
 const LOG=[
@@ -550,17 +644,32 @@ const LOG=[
   [43,'계단 통과 · B1 → B2'],[T.arrive,'환자 도착 · 제세동기 전원 켬'],[T.call119+CFG.dispatchDelay,'구급대 출동'],[T.pad2,'패드 2장 위치 확인 ✓','ai'],
   [T.analyze,'심전도 분석 · 쇼크 필요','ai'],[T.shock,'첫 쇼크 완료 · 쓰러진 뒤 '+mmss(T.shock),'big'],[T.shock+3,'가슴압박 다시 · 구급대 올 때까지 안내 계속','ai'],
 ];
-const STAGES=[['신고',T.call119],['호출',T.alarm],['안경',T.glasses],['이동',T.go],['도착',T.arrive],['쇼크',T.shock]];
 let logShown=-1;
 const clockStr=t=>{ const s=4*60+Math.max(0,Math.floor(t)); return '23:'+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+// 세로 막대 5개 · 동그라미 6개 · 연결 흐름
+const BARS=[['골든타임 경과','#ffb547'],['도움자 이동','#2bd4ff'],['가슴압박 유지','#33e08a'],['패드 부착','#9887ef'],['구급대 접근','#ffc83a']];
+document.getElementById('mBars').innerHTML=BARS.map(b=>`<div class="vb"><div class="p"></div><div class="c"></div><div class="tube"><i style="background:linear-gradient(0deg,${b[1]}55,${b[1]})"></i></div><div class="l">${b[0]}</div></div>`).join('');
+const RINGS=[['CCTV<br>감지',T.detect,T.detect+2],['119<br>신고',T.call119,T.call119+2],['도움자<br>호출',T.alarm,T.grab],['안경<br>연결',T.glasses,T.glasses+3],['길 안내',T.go,T.arrive],['쇼크',T.arrive,T.shock]];
+const RC=2*Math.PI*26;
+document.getElementById('mRings').innerHTML=RINGS.map(r=>`<div class="rg"><svg viewBox="0 0 66 66"><circle class="tk" cx="33" cy="33" r="31"/><circle class="bg" cx="33" cy="33" r="26"/><circle class="fg" cx="33" cy="33" r="26" stroke-dasharray="${RC}" stroke-dashoffset="${RC}"/><text x="33" y="37">0%</text></svg><div class="n">${r[0]}</div></div>`).join('');
+const FLOW_N=['⚡<br>제세동기','👓<br>도움자 안경','📞<br>119 상황실','🚑<br>구급대'], FLOW_L=[['호출',T.alarm],['영상·위치',T.glasses],['출동 지령',EMS[1][1]]];
+document.getElementById('mFlow').innerHTML=FLOW_N.map((n,i)=>`<div class="nd">${n}</div>`+(i<3?`<div class="ln"><span>${FLOW_L[i][0]}</span></div>`:'')).join('');
 function updMonitor(t){
   document.getElementById('mClock').textContent=clockStr(t);
   const n=LOG.filter(l=>t>=l[0]).length;
-  if(n!==logShown){ logShown=n; document.getElementById('log').innerHTML=LOG.slice(0,n).reverse().slice(0,10).map(l=>`<li class="${l[2]||''}"><time>${clockStr(l[0]).slice(3)}</time><b>${l[1]}</b></li>`).join(''); }
-  document.getElementById('mChips').innerHTML=STAGES.map((s,i)=>{ const nx=STAGES[i+1]; const done=nx? t>=nx[1] : t>=s[1]; const now=t>=s[1]&&!done; return `<span class="chip ${done?'on':now?'now':''}">${s[0]}</span>`; }).join('');
-  document.getElementById('mHelper').textContent = t>=T.alarm ? '도움자 1명 (10m)' : '—';
+  if(n!==logShown){ logShown=n; document.getElementById('log').innerHTML=LOG.slice(0,n).reverse().slice(0,6).map(l=>`<div><time>${clockStr(l[0]).slice(3)}</time><span class="${l[2]||''}">${l[1]}</span></div>`).join(''); }
   const ok=t>=T.call119+3; document.getElementById('mOk').classList.toggle('on',ok); document.getElementById('mCancel').classList.toggle('dim',ok);
-  document.getElementById('gEms').textContent=mmss(EMS[2][1]-Math.max(0,t));
+  const d=helperDist(t), hands=!(t>=T.analyze&&t<T.shock+1), pads=(t>=T.pad1)+(t>=T.pad2), emsF=clamp01((t-T.call119)/(EMS[2][1]-T.call119));
+  const V=[ [clamp01(t/CFG.golden), `<b>${mmss(t)}</b>/4:00`], [d/PATH_LEN, `<b>${Math.round(80*d/PATH_LEN)}</b>/80m`],
+            [t>T.call119+1?1:0, hands?'<b>끊김 0초</b>':'<b>분석 대기</b>'], [pads/2, `<b>${pads}</b>/2`], [emsF, `<b>${mmss(EMS[2][1]-Math.max(0,t))}</b> 남음`] ];
+  [...document.getElementById('mBars').children].forEach((el,i)=>{ el.querySelector('.p').textContent=Math.round(V[i][0]*100)+'%'; el.querySelector('.p').style.color=BARS[i][1];
+    el.querySelector('.c').innerHTML=V[i][1]; el.querySelector('i').style.height=(V[i][0]*100)+'%'; });
+  [...document.getElementById('mRings').children].forEach((el,i)=>{ const f=clamp01((t-RINGS[i][1])/(RINGS[i][2]-RINGS[i][1]));
+    el.querySelector('.fg').setAttribute('stroke-dashoffset',RC*(1-f)); el.querySelector('text').textContent=Math.round(f*100)+'%'; el.classList.toggle('on',f>=1); });
+  const fl=document.getElementById('mFlow').children;
+  [...fl].forEach((el,i)=>{ if(i%2===0){ const k=i/2; el.classList.toggle('on', k===0? t>=T.alarm : t>=FLOW_L[k-1][1]); } else el.classList.toggle('on', t>=FLOW_L[(i-1)/2][1]); });
+  const legH=[['🫀 환자','1'],['🙋 목격자','1'],['🔵 도움자',t>=T.alarm?'1':'0'],['⚡ 제세동기','1'],['🚑 구급대',t>=EMS[1][1]?'출동':'대기']].map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join('');
+  const lg=document.getElementById('mLeg'); if(lg.dataset.h!==legH){ lg.dataset.h=legH; lg.innerHTML=legH; }
 }
 
 /* 02 안경 시야 */
@@ -638,35 +747,48 @@ function updHud(t, clock){
   document.getElementById('hFlash').style.opacity = (t>=T.shock&&t<T.shock+0.5) ? (1-(t-T.shock)/0.5)*.85 : 0;
 }
 
-/* 03 작동 애니메이션 */
-const CAPS=[
-  [-99,'밤 11시, 사람이 적은 승강장','승객 한 명이 갑자기 쓰러져요. 제세동기는 위층 대합실에 1대뿐.'],
-  [0,'심정지 — 골든타임 4분이 시작돼요','옆에 있던 목격자 한 명. 제세동기가 어디 있는지 몰라요.'],
-  [T.detect,'AI가 쓰러짐을 감지하고 119에 자동 신고','목격자에게는 바로 가슴압박을 안내해요.'],
-  [T.alarm,'제세동기가 가장 가까운 사람을 불러요','보관함이 울리며 10m 옆 도움자에게 “도와주세요!”'],
-  [T.grab,'도움자가 AI 안경을 쓰고 제세동기를 들어요','119 상황실과 연결 · 선의의 응급처치는 법이 보호해요'],
-  [T.go,'안경 속 화살표가 80m 길을 안내해요','계단까지 헤매지 않고 · 목격자는 압박을 멈추지 않아요'],
-  [T.arrive,'도착 — 안경이 패드 붙일 곳을 보여 줘요','전원 → 패드 → 분석 → 쇼크 버튼'],
-  [T.shock,'첫 쇼크! 쓰러진 뒤 '+mmss(T.shock),'이제 압박 박자를 안내하며 구급대를 기다려요'],
+/* 03 작동 설명 — 발표자가 넘기는 슬라이드 (뒤 3D는 그 장면을 보여 줌) */
+const SLIDES=[
+  { t:[-3,0],   h:'밤 11시, 사람이 적은 승강장', p:'제세동기는 위층 대합실에 1대뿐. 서울 지하철역 70%는 제세동기가 1대, 82%는 승강장에 없어요.', ai:[], ps:['목격자 1명'] },
+  { t:[0,3],    h:'심정지 — 골든타임 4분이 시작돼요', p:'옆에 있던 목격자는 제세동기가 어디 있는지 몰라요.', ai:[], ps:[] },
+  { t:[3,10],   h:'AI가 쓰러짐을 감지하고 119에 자동 신고', p:'목격자에게는 바로 가슴압박을 안내해요.', ai:['CCTV 영상 판별','119 자동 신고 · 위치 전송','가슴압박 음성 안내'], ps:['119 상황실: 확인 · 아니면 취소'] },
+  { t:[10,18],  h:'제세동기가 가장 가까운 사람을 불러요', p:'보관함이 울리며 10m 옆 도움자에게 도움을 청해요.', ai:['가장 가까운 사람 찾기','호출'], ps:[] },
+  { t:[18,25],  h:'도움자가 AI 안경을 쓰고 제세동기를 들어요', p:'안경이 119 상황실과 연결돼요.', ai:['안경 연결','상황실 연결'], ps:[] },
+  { t:[25,60],  h:'안경 속 화살표가 80m 길을 안내해요', p:'계단까지 헤매지 않아요. 그동안 목격자는 압박을 멈추지 않아요.', ai:['거리 · 방향 화살표','바닥 길 표시'], ps:['목격자: 가슴압박 계속'] },
+  { t:[60,138], h:'도착 — 안경이 버튼과 패드 자리를 보여 줘요', p:'전원 → 부착부위 확보 → 패드 → 분석 → 쇼크 버튼', ai:['버튼 위치 표시','패드 자리 표시','손 떼기 경고'], ps:['도움자: 표시대로 누르고 붙이기'] },
+  { t:[138,150],h:'첫 쇼크! 쓰러진 뒤 '+mmss(T.shock), p:'이제 압박 박자를 안내하며 구급대를 기다려요.', ai:['압박 박자 110회/분','구급대 진행 알림'], ps:[] },
+  { t:[160,160],cmp:true },
 ];
-document.getElementById('sSteps').innerHTML=CAPS.map(()=>'<i></i>').join('');
-const NUMS='①②③④⑤⑥⑦⑧';
-function updStory(t){
-  let k=0; CAPS.forEach((c,i)=>{ if(t>=c[0]) k=i; });
-  document.getElementById('sNo').textContent=NUMS[k]; document.getElementById('sT').textContent=CAPS[k][1]; document.getElementById('sS').textContent=CAPS[k][2];
-  [...document.getElementById('sSteps').children].forEach((e,i)=>e.classList.toggle('on',i<=k));
-  if(t>=T.shock+8 && !document.getElementById('cmp').classList.contains('on')){
-    document.getElementById('cmp').classList.add('on');
-    setTimeout(()=>{ document.getElementById('cA').style.width='100%'; document.getElementById('cB').style.width=(CFG.withAI/CFG.noAI*100)+'%'; },200);
-  }
-}
+document.getElementById('sSteps').innerHTML=SLIDES.map(()=>'<i></i>').join('');
+function showSlide(i){ slide=i; const S=SLIDES[i]; storyT=S.t[0]; playing=true;
+  const card=document.getElementById('sCard'), cmp=document.getElementById('cmp');
+  card.style.opacity=S.cmp?0:1; cmp.classList.toggle('on',!!S.cmp);
+  ['cA','cB'].forEach(id=>document.getElementById(id).style.width=0);
+  if(S.cmp) setTimeout(()=>{ document.getElementById('cA').style.width='100%'; document.getElementById('cB').style.width=(CFG.withAI/CFG.noAI*100)+'%'; },250);
+  else { document.getElementById('sNo').textContent=String(i+1).padStart(2,'0')+' / '+String(SLIDES.length-1).padStart(2,'0');
+    document.getElementById('sT').textContent=S.h; document.getElementById('sS').textContent=S.p;
+    document.getElementById('sAi').innerHTML=S.ai.map(a=>`<span>AI · ${a}</span>`).join('')+S.ps.map(a=>`<span class="p">${a}</span>`).join(''); }
+  [...document.getElementById('sSteps').children].forEach((e,j)=>e.classList.toggle('on',j<=i)); }
+const slideSpeed=()=>{ const S=SLIDES[slide]; return Math.max(2,(S.t[1]-S.t[0])/9); };
+
+/* 상황 영상 자막 (안경을 쓰기 전까지, 3인칭) */
+const SUBS=[
+  [-99,'23:04 · 사람이 거의 없는 승강장',''],
+  [0,'한 승객이 쓰러졌다','옆에는 목격자 한 명뿐'],
+  [T.detect,'CCTV AI가 쓰러짐을 감지 → 119 자동 신고','목격자에게 가슴압박 안내'],
+  [T.alarm,'제세동기가 가장 가까운 사람을 부른다','10m 옆 도움자'],
+  [T.grab,'도움자가 제세동기와 AI 안경을 든다',''],
+];
+function updSitu(t){ let k=0; SUBS.forEach((c,i)=>{ if(t>=c[0]) k=i; });
+  document.getElementById('vSub').innerHTML=SUBS[k][1]+(SUBS[k][2]?`<small>${SUBS[k][2]}</small>`:'');
+  const pov=t>=T.glasses; document.getElementById('situ').classList.toggle('pov',pov); document.getElementById('hud').classList.toggle('on',pov); }
 
 /* ───────── 카메라 ───────── */
 const camPos=new THREE.Vector3(5,20,-60), camLook=new THREE.Vector3(2,3,4), wantPos=new THREE.Vector3(), wantLook=new THREE.Vector3();
 function cameraWant(id,t,clock){
   let k=1.6;
-  if(id==='title'){ const a=clock*.06; wantPos.set(4+Math.sin(a)*10,13,-34); wantLook.set(4,3,5); }
-  else if(id==='monitor'){ wantPos.set(5,64,-6); wantLook.set(5,0,4.5); }
+  if(id==='hub'){ const a=clock*.06; wantPos.set(4+Math.sin(a)*10,13,-34); wantLook.set(4,3,5); }
+  else if(id==='monitor'){ const D=Math.max(40, 84*innerHeight/(0.828*mapW)); wantPos.set(2,D*.95,4-D*.3); wantLook.set(2,1,4.5); }
   else if(id==='hud'){ k=6;
     const hp=helper.g.position;
     if(t<T.go){ wantPos.set(hp.x,hp.y+1.65,Math.min(hp.z,6.2)); wantLook.set(30,8.1,10.3); if(t<T.alarm) wantLook.set(8,4,2); }
@@ -687,34 +809,42 @@ function cameraWant(id,t,clock){
 }
 
 /* ───────── 돌리기 ───────── */
-let last=performance.now(), clock=0, snap=true;
+let last=performance.now(), clock=0, snap=true, mapW=600;
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000); last=now; clock+=dt;
   const s=STOPS[cur];
-  if(playing && s.speed) storyT=Math.min(s.t1, storyT+dt*s.speed);
+  const sp = s.id==='story' ? slideSpeed() : s.speed, t1 = s.id==='story' ? SLIDES[slide].t[1] : s.t1;
+  if(playing && sp) storyT=Math.min(t1, storyT+dt*sp);
+  if(s.id==='situ' && storyT>=s.t1){ holdT+=dt; if(holdT>2.5) go(HUB); }
+  const view = s.id==='situ' ? (storyT>=T.glasses?'hud':'story') : s.id;
   applyStory(storyT, clock);
-  const k=cameraWant(s.id, storyT, clock);
+  // 상황실: 3D 장면을 오른쪽 지도 칸 안에 맞춤
+  if(view==='monitor'){ const r=document.getElementById('mMap').getBoundingClientRect(); mapW=Math.max(200,r.width-92);
+    const cx=r.left+(r.width-92)/2, cy=r.top+r.height/2; camera.setViewOffset(innerWidth,innerHeight,innerWidth/2-cx,innerHeight/2-cy,innerWidth,innerHeight); }
+  else if(camera.view) camera.clearViewOffset();
+  const k=cameraWant(view, storyT, clock);
   const f=snap?1:1-Math.exp(-dt*k); snap=false; camPos.lerp(wantPos,f); camLook.lerp(wantLook,f);
   camera.position.copy(camPos); camera.lookAt(camLook);
-  if(s.id==='monitor') updMonitor(storyT);
-  if(s.id==='hud') updHud(storyT, clock);
-  if(s.id==='story') updStory(storyT);
+  if(view==='monitor') updMonitor(storyT);
+  if(view==='hud') updHud(storyT, clock);
+  if(s.id==='situ') updSitu(storyT);
   // 상단 골든타임 타이머: 첫 조작부터 4:00 까지, 다 되면 멈추고 빨강
   const gtEl=document.getElementById('gt');
   const gs = gtStart===null ? 0 : Math.min(CFG.presentLimit,(now-gtStart)/1000);
   document.getElementById('gtN').textContent=mmss(gs);
   gtEl.classList.toggle('end', gs>=CFG.presentLimit);
-  helper.g.visible = s.id!=='hud';
-  if(s.id==='hud') ringV.visible=false;
-  const fov = s.id==='hud'?62:45; if(camera.fov!==fov){ camera.fov=fov; camera.updateProjectionMatrix(); }
-  scene.fog.near = s.id==='issues'||s.id==='end' ? 30 : 70;
+  helper.g.visible = view!=='hud';
+  if(view==='hud') ringV.visible=false;
+  const fov = view==='hud'?62:45; if(camera.fov!==fov){ camera.fov=fov; camera.updateProjectionMatrix(); }
+  scene.fog.near = s.id==='issues'||s.id==='end' ? 30 : 70; scene.fog.far = view==='monitor' ? 500 : 160;
   renderer.render(scene,camera);
-  drawLabels(s.id==='monitor'||s.id==='story'||s.id==='title');
+  drawLabels(view==='monitor'||view==='story'||view==='hub');
   requestAnimationFrame(frame);
 }
 // 주소 뒤에 ?s=2&t=40 을 붙이면 그 구획·그 시간에서 멈춘 채로 열려요 (연습·확인용)
 const q=new URLSearchParams(location.search);
 go(+(q.get('s')||0));
+if(q.has('sl')) showSlide(+q.get('sl'));
 if(q.has('t')){ storyT=+q.get('t'); playing=false; }
 document.getElementById('loading').style.opacity=0; setTimeout(()=>document.getElementById('loading').remove(),700);
 requestAnimationFrame(frame);
