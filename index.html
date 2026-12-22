@@ -77,7 +77,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #log li time{font-variant-numeric:tabular-nums;color:var(--amber);font-weight:700}
 #log li.ai b{color:var(--cyan)} #log li.big b{color:var(--green)}
 @keyframes slide{from{opacity:0;transform:translateX(16px)}}
-.gauges{grid-column:1/4;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gauges{grid-column:1/4;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .g{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;backdrop-filter:blur(6px)}
 .g .l{font-size:12.5px;color:var(--ink2)} .g .n{font-size:32px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .g .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
@@ -238,8 +238,6 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
   <div class="mid"></div>
   <div class="pn"><h4>AI 진행 기록</h4><ul id="log"></ul></div>
   <div class="gauges">
-    <div class="g"><div class="l">쓰러진 뒤 지난 시간</div><div class="n" id="gEl">0:00</div><div class="s">초 단위 실시간</div></div>
-    <div class="g"><div class="l">골든타임 남은 시간</div><div class="n" id="gGold">4:00</div><div class="bar"><i id="gGoldBar" style="width:100%"></i></div></div>
     <div class="g"><div class="l">구급대 도착까지 (예상)</div><div class="n" id="gEms">7:30</div><div class="s" id="gEmsS"></div></div>
     <div class="g"><div class="l">가슴압박 끊긴 시간</div><div class="n" style="color:var(--green)">0초</div><div class="s">목격자는 압박 · 도움자는 제세동기</div></div>
   </div>
@@ -275,7 +273,6 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 <!-- 03 제품 설명 애니메이션 -->
 <section id="story" class="ov">
   <div class="sec">03<b>이렇게 작동해요</b></div>
-  <div class="clock"><div class="n" id="sClock">0:00</div><div class="l">쓰러진 뒤 지난 시간</div></div>
   <div class="steps" id="sSteps"></div>
   <div class="cap"><div class="no" id="sNo">①</div><div class="tx"><b id="sT"></b><span id="sS"></span></div></div>
   <div id="cmp">
@@ -563,8 +560,6 @@ function updMonitor(t){
   document.getElementById('mChips').innerHTML=STAGES.map((s,i)=>{ const nx=STAGES[i+1]; const done=nx? t>=nx[1] : t>=s[1]; const now=t>=s[1]&&!done; return `<span class="chip ${done?'on':now?'now':''}">${s[0]}</span>`; }).join('');
   document.getElementById('mHelper').textContent = t>=T.alarm ? '도움자 1명 (10m)' : '—';
   const ok=t>=T.call119+3; document.getElementById('mOk').classList.toggle('on',ok); document.getElementById('mCancel').classList.toggle('dim',ok);
-  document.getElementById('gEl').textContent=mmss(t);
-  const g=CFG.golden-Math.max(0,t); document.getElementById('gGold').textContent=mmss(g); document.getElementById('gGoldBar').style.width=clamp01(g/CFG.golden)*100+'%';
   document.getElementById('gEms').textContent=mmss(EMS[2][1]-Math.max(0,t));
 }
 
@@ -660,7 +655,6 @@ function updStory(t){
   let k=0; CAPS.forEach((c,i)=>{ if(t>=c[0]) k=i; });
   document.getElementById('sNo').textContent=NUMS[k]; document.getElementById('sT').textContent=CAPS[k][1]; document.getElementById('sS').textContent=CAPS[k][2];
   [...document.getElementById('sSteps').children].forEach((e,i)=>e.classList.toggle('on',i<=k));
-  document.getElementById('sClock').textContent=mmss(t);
   if(t>=T.shock+8 && !document.getElementById('cmp').classList.contains('on')){
     document.getElementById('cmp').classList.add('on');
     setTimeout(()=>{ document.getElementById('cA').style.width='100%'; document.getElementById('cB').style.width=(CFG.withAI/CFG.noAI*100)+'%'; },200);
