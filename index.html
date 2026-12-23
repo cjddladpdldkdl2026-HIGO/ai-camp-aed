@@ -543,7 +543,7 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
 #homeLand .btns{display:flex;gap:10px}
 #homeLand .btns button{all:unset;cursor:pointer;padding:12px 22px;border-radius:999px;font-size:15px;font-weight:800;transition:transform .15s}
 #homeLand .btns button:hover{transform:translateY(-2px)}
-#homeLand .btns .b1{background:#16181d;color:#fff} #homeLand .btns .b2{border:1.5px solid #c9ccd6;color:#16181d;background:rgba(255,255,255,.6)}
+#homeLand .btns .b2{border:1.5px solid #c9ccd6;color:#16181d;background:rgba(255,255,255,.6)}
 #homeLand .rb{position:absolute;right:4vw;bottom:7vh;text-align:right;font-size:13.5px;line-height:2;color:#3a3d46}
 #homeLand .rb a{display:block;color:#3a3d46;cursor:pointer;font-weight:700} #homeLand .rb a:hover{color:#ff5a14}
 #homeLand .rb a span{font-size:11px;color:#a0a4b2;margin-right:8px;font-weight:800}
@@ -556,24 +556,6 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
 #homeLand h2{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.03em;margin:8px 0 6px;font-weight:900}
 #homeLand .lead2{font-size:16px;color:#6b7080;margin:0 0 34px}
 #homeLand .dark{background:#0f1116;color:#f3f4f8} #homeLand .dark .lead2{color:#9aa0b2}
-#homeLand .secs{padding:4vh 6vw;background:#fff;border-top:1px solid #eceef3;border-bottom:1px solid #eceef3}
-#homeLand .fold{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:14px;width:100%;box-sizing:border-box;padding:14px 0}
-#homeLand .fold b{font-size:24px;font-weight:900;letter-spacing:-.02em} #homeLand .fold small{font-size:13.5px;color:#8a8fa0;font-weight:600}
-#homeLand .fold .chev{margin-left:auto;font-style:normal;font-size:13px;font-weight:800;color:#16181d;padding:7px 14px;border-radius:999px;border:1.5px solid #d6d9e2;transition:all .2s}
-#homeLand .fold:hover .chev{border-color:#ff5a14;color:#ff5a14}
-#homeLand .foldBody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1)}
-#homeLand .foldBody>*{overflow:hidden}
-#homeLand .secs.open .foldBody{grid-template-rows:1fr}
-#homeLand .secs.open .cards{padding:10px 0 18px}
-#homeLand .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-#homeLand .cards button{all:unset;cursor:pointer;position:relative;height:230px;border-radius:20px;overflow:hidden;background:var(--g);padding:20px;box-sizing:border-box;transition:transform .25s,box-shadow .25s}
-#homeLand .cards button:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.45)}
-#homeLand .cards .n{font-size:12px;font-weight:900;letter-spacing:.14em;color:rgba(255,255,255,.7)}
-#homeLand .cards .t{display:block;font-size:22px;font-weight:900;margin-top:8px;color:#fff;line-height:1.25}
-#homeLand .cards .d{display:block;font-size:13px;color:rgba(255,255,255,.8);margin-top:8px;line-height:1.5}
-#homeLand .cards .ic{position:absolute;right:16px;bottom:16px;width:58px;height:58px;opacity:.9} #homeLand .cards .ic svg{width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#homeLand .cards .d{word-break:keep-all}
-#homeLand .cards .go{position:absolute;left:20px;bottom:18px;font-size:13px;font-weight:800;color:#fff;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18)}
 #homeLand .light{background:#fafafc}
 #homeLand .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:-12px 0 26px}
 #homeLand .kpi div{background:#fff;border:1px solid #e8e9ef;border-radius:18px;padding:18px 20px}
@@ -583,7 +565,7 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
 #homeLand .totop{position:sticky;float:right;bottom:22px;margin:-60px 22px 0 0;z-index:9;width:46px;height:46px;border-radius:50%;border:0;background:#16181d;color:#fff;font-size:18px;font-weight:900;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;box-shadow:0 8px 20px rgba(0,0,0,.2)}
 #homeLand .totop.show{opacity:1;pointer-events:auto}
 @media (max-width:1050px){ #homeLand .grid2{grid-template-columns:1fr} #homeLand .box.w2{grid-column:auto} #homeLand .items{grid-template-columns:1fr}
-  #homeLand .cards{grid-template-columns:repeat(2,1fr)} #homeLand .kpi{grid-template-columns:repeat(2,1fr)} #homeLand .ha{display:none} #homeLand .rb{display:none}
+  #homeLand .kpi{grid-template-columns:repeat(2,1fr)} #homeLand .ha{display:none} #homeLand .rb{display:none}
   #homeLand .hg{width:86vw;top:52%} #homeLand .nav a{display:none} #homeLand .dns{flex-wrap:wrap} #homeLand .dn2{flex:0 0 30%} }
 #homeLand .grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 #homeLand .box{background:#fff;border:1px solid #e8e9ef;border-radius:20px;padding:22px 24px;box-shadow:0 2px 10px rgba(20,24,40,.04)}
@@ -886,14 +868,10 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     <div class="stage2"><img id="hlImg" class="hg" src="home_glasses.png?v=r2u" alt="R2U 안경"><img class="ha" src="home_aed.png" alt="제세동기"></div>
     <div class="lb"><small>AI CITY LAB · 우리 팀 아이템</small>
       <p>제세동기가 <em>사람을 부르고</em>,<br>AI 안경이 길을 안내합니다.</p>
-      <div class="btns"><button class="b1" data-i="1">▶ 발표 시작</button><button class="b2" data-to="hlData">근거 보기 ↓</button></div></div>
+      <div class="btns"><button class="b2" data-to="hlData">근거 보기 ↓</button></div></div>
     <div class="rb"><a data-i="1"><span>00</span>상황 영상</a><a data-i="3"><span>01</span>상황실 화면</a><a data-i="4"><span>02</span>AI 안경 기능</a><a data-i="5"><span>03</span>작동 설명</a><a data-i="6"><span>04</span>현실적인 문제</a></div>
     <div class="hint"><span>스크롤해서 근거 보기</span><i class="cue"></i></div>
   </div>
-  <section class="secs" id="hlSec">
-    <button class="fold" id="hlFold" aria-expanded="false"><span class="k">SECTIONS</span><b>발표 구획</b><small>5개 · 원하는 구획을 눌러 바로 볼 수 있어요</small><i class="chev">펼치기 ▾</i></button>
-    <div class="foldBody" id="hlFoldBody"><div class="cards" id="hlCards"></div></div>
-  </section>
   <section class="light" id="hlData">
     <div class="k">DATA</div><h2>우리가 찾은 근거</h2><p class="lead2">공공데이터와 논문에서 찾은 숫자예요. ⚠ 일부는 원문 확인 중이에요.</p>
     <div class="kpi" id="hlKpi"><div><b data-n="31764">0</b><span>2025년 심정지 환자 (명)</span></div><div><b data-n="17" data-s="분">0</b><span>마다 1명 심장이 멈춤</span></div><div><b data-t="4분 vs 7.5분">4분 vs 7.5분</b><span>골든타임 vs 서울 구급대</span></div><div class="o simOnly"><b data-t="2:27">2:27</b><span>R2U로 줄어드는 시간 (시뮬레이션)</span></div></div>
@@ -1928,11 +1906,6 @@ addEventListener('keydown',e=>{ if(fsAt<0 || e.ctrlKey||e.metaKey||e.altKey) ret
 document.getElementById('ftFullBtn').onclick=e=>{ e.stopPropagation(); fsEnter(); };
 document.getElementById('ftFullBtn').onkeydown=e=>{ if(e.key==='Enter'||e.key===' ') e.stopPropagation(); };
 function openFeat(i){ go(HOME); setHomeStyle('land'); showFeat(i); hlTo('hlFeat',{behavior:'instant'}); }
-const ICONS={play:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>',mon:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 3 2 4-4"/></svg>',gls:'<svg viewBox="0 0 24 24"><circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M10.5 13h3M3.5 12L5 7M20.5 12L19 7"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>',scale:'<svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14M5 8l-3 6a3 3 0 006 0zM19 8l-3 6a3 3 0 006 0z"/></svg>'};
-const HL_CARDS=[[SITU,'00','상황 영상','밤 11시 지하철, 쓰러짐부터 첫 쇼크까지','play','linear-gradient(160deg,#ff6a3d,#c81d2a)'],[3,'01','상황실 화면','119 직원이 보는 대형 관제 화면','mon','linear-gradient(160deg,#6a5cff,#24206e)'],
-  [4,'02','AI 안경 기능','눌러서 써 보는 안경 · 기능 슬라이드','gls','linear-gradient(160deg,#22c7d6,#0b4a5c)'],[5,'03','작동 설명','단계별 슬라이드'+(CFG.showSim?'와 시간 비교':'로 보는 구조 과정'),'chart','linear-gradient(160deg,#ffb547,#a35a00)'],[6,'04','현실적인 문제','한계와 해결 방법','scale','linear-gradient(160deg,#c05ee0,#45175c)']];
-document.getElementById('hlCards').innerHTML=HL_CARDS.map(c=>`<button data-i="${c[0]}" style="--g:${c[5]}"><span class="n">${c[1]}</span><span class="t">${c[2]}</span><span class="d">${c[3]}</span><span class="ic">${ICONS[c[4]]}</span><span class="go">보기 →</span></button>`).join('');
-document.querySelectorAll('#hlCards button').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); go(+b.dataset.i); }));
 const YEARS=[[2020,31652],[2021,33235],[2022,35018],[2023,33586],[2024,33034],[2025,31764]];
 document.getElementById('hlYear').innerHTML=YEARS.map(y=>`<div class="c${y[0]===2025?'':' dim'}"><b>${y[1].toLocaleString()}</b><i data-h="${(y[1]-28000)/(36000-28000)*100}"></i><span>${y[0]}</span></div>`).join('');
 document.getElementById('hlSurv').innerHTML=[[2023,8.6],[2024,9.2],[2025,9.5]].map(y=>`<div class="c${y[0]===2025?'':' dim'}"><b>${y[1]}%</b><i data-h="${y[1]/10*100}"></i><span>${y[0]}</span></div>`).join('');
@@ -1959,9 +1932,6 @@ const AGES=[['0~9세',299,0],['10대',377,0],['20대',814,0],['30대',1149,0],['
 document.getElementById('stAge').innerHTML=AGES.map(a=>`<div class="c"><b>${(a[1]/33034*100).toFixed(1)}%</b><em>${a[1].toLocaleString()}건</em><i data-h="${a[1]/10493*78}" style="background:${['#d3d7e1','#ffb08a','#ff5a14'][a[2]]}"></i><span>${a[0]}</span></div>`).join('');
 function hlFill(on){ HL.querySelectorAll('[data-h]').forEach(i=>i.style.height=on?i.dataset.h+'%':0); HL.querySelectorAll('[data-w]').forEach(i=>i.style.width=on?i.dataset.w+'%':0);
   HL.querySelectorAll('.dn2 .fg').forEach(c=>c.setAttribute('stroke-dashoffset',on?DC2*(1-(+c.dataset.v)/100):DC2)); }
-// 구획 카드 접기/펼치기 (평소엔 접힘)
-document.getElementById('hlFold').addEventListener('click',e=>{ e.stopPropagation(); const sec=document.getElementById('hlSec'); const open=sec.classList.toggle('open');
-  document.getElementById('hlFold').setAttribute('aria-expanded',open); document.querySelector('#hlFold .chev').textContent=open?'접기 ▴':'펼치기 ▾'; });
 // 스크롤하면 떠오르며 나타나기 · 핵심 숫자 올라가기 · 메뉴 바탕 · 맨 위로
 HL.querySelectorAll('.box,.item,.kpi div').forEach(el=>el.classList.add('rv'));
 const hlIO=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); hlIO.unobserve(en.target); } }),{root:HL,threshold:.15});
