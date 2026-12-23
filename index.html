@@ -1002,7 +1002,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     <p class="usNote">화면은 이해를 돕는 예시예요. 실제로 쓰려면 의료기관·소방청과 협의하고 검증해야 해요.</p>
   </section>
   <button class="totop" id="hlTop" aria-label="맨 위로">↑</button>
-  <footer><b style="color:#ff5a14">R2U</b> · AI 캠프 「직접 그리는 AI 시티」 · 수치는 원문 확인 중 <span style="flex:1"></span> 다른 시작 화면: <a id="hlToPortal">밝은 포털</a> · <a id="hlToDark">어두운 배너</a> · <a href="dashboard.html" target="_blank">근거 대시보드</a></footer>
+  <footer><b style="color:#ff5a14">R2U</b> · AI 캠프 「직접 그리는 AI 시티」 · 수치는 원문 확인 중 <span style="flex:1"></span> 다른 시작 화면: <a id="hlToPortal">밝은 포털</a> · <a id="hlToDark">어두운 배너</a> · <a href="dashboard.html" target="_blank">근거 대시보드</a> · <a id="hlMaking" href="video/making.mp4">1분 메이킹 영상</a></footer>
 </section>
 
 <!-- 시작 페이지 — 밝은 포털 스타일 (다른 방식) -->
@@ -2233,7 +2233,7 @@ if(q.has('ms') && STOPS[cur].id==='monitor'){ monGo(+q.get('ms')); if(q.has('mt'
 document.getElementById('loading').style.opacity=0; setTimeout(()=>document.getElementById('loading').remove(),700);
 requestAnimationFrame(frame);
 </script>
-<!-- 로고 누르면 소개 영상(30초) 전체 화면 재생 · 끝나면 1초 검은 화면 뒤 자동으로 닫힘 · ✕ / Esc 로 닫기 -->
+<!-- 로고 누르면 소개 영상(30초), 맨 아래 '1분 메이킹 영상' 누르면 메이킹 영상 전체 화면 재생 · 끝나면 1초 검은 화면 뒤 자동으로 닫힘 · ✕ / Esc 로 닫기 -->
 <style>
 #homeLand .nav .lg{cursor:pointer}
 #introVid{position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center}
@@ -2248,15 +2248,17 @@ requestAnimationFrame(frame);
   function close(){ if(!box) return; const b=box; box=null; document.removeEventListener('keydown',key,true);
     if(document.fullscreenElement===b) document.exitFullscreen().catch(()=>{}); b.querySelector('video').pause(); b.remove(); }
   function key(e){ if(!box) return; e.stopPropagation(); if(e.key==='Escape'){ e.preventDefault(); close(); } else if(e.key===' '){ e.preventDefault(); const v=box.querySelector('video'); v.paused?v.play():v.pause(); } }
-  logo.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); if(box) return;
+  function open(src){ if(box) return;
     box=document.createElement('div'); box.id='introVid';
-    box.innerHTML='<video src="video/r2u_intro.mp4" playsinline autoplay></video><button type="button" aria-label="닫기">✕</button>';
+    box.innerHTML='<video src="'+src+'" playsinline autoplay></video><button type="button" aria-label="닫기">✕</button>';
     document.body.appendChild(box);
     const v=box.querySelector('video'); v.addEventListener('ended',()=>{ v.style.visibility='hidden'; const b0=box; setTimeout(()=>{ if(box===b0) close(); },1000); }); v.play().catch(()=>{});
     box.querySelector('button').addEventListener('click',close);
     document.addEventListener('keydown',key,true);
     if(box.requestFullscreen) box.requestFullscreen().catch(()=>{});
-  });
+  }
+  const play=(el,src)=>el.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); el.blur(); open(src); });
+  play(logo,'video/r2u_intro.mp4'); play(document.getElementById('hlMaking'),'video/making.mp4');
   document.addEventListener('fullscreenchange',()=>{ if(box && !document.fullscreenElement && box.dataset.fs) close(); if(box && document.fullscreenElement===box) box.dataset.fs=1; });
 })();
 </script>
