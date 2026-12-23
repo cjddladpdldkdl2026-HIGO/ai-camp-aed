@@ -634,6 +634,20 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
 #homeLand .story h4{margin:0 0 12px;font-size:16px;font-weight:800;line-height:1.45;color:#16181d}
 #homeLand .story .src{font-size:12px;line-height:1.6;color:#6b7080;margin-top:20px}
 #homeLand .story .two{display:grid;grid-template-columns:1fr 1.25fr;gap:48px}
+/* 두 그래프를 왼쪽에 1층·2층으로 쌓고, 오른쪽은 다른 그래프 자리 */
+#homeLand .story .two.stack{grid-template-columns:1fr 1fr}
+#homeLand .story .stackR{display:flex;flex-direction:column;border-left:1px solid #eceef3;padding-left:48px}
+#homeLand .aedVs{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:auto 0 0}
+#homeLand .aedVs .v{display:flex;flex-direction:column;gap:6px}
+#homeLand .aedVs .aLb{font-size:15px;font-weight:800;color:#6b7080}
+#homeLand .aedVs b{font-size:clamp(72px,7.4vw,132px);font-weight:900;line-height:.95;letter-spacing:-.04em}
+#homeLand .aedVs b small{font-size:.42em;margin-left:2px;letter-spacing:0}
+#homeLand .aedVs .cpr b{color:#9aa0b2} #homeLand .aedVs .aed b{color:#ff5a14} #homeLand .aedVs .aed .aLb{color:#c43e00}
+#homeLand .aedVs .n{font-size:14px;color:#4a4e5a;font-weight:600}
+#homeLand .aedVs .ar{font-size:clamp(30px,2.6vw,46px);font-weight:900;color:#d0d3dc;padding-bottom:42px}
+#homeLand .aedX{margin:24px 0 auto;font-size:15px;color:#4a4e5a;line-height:1.5} #homeLand .aedX b{color:#16181d;font-weight:900;margin-right:6px}
+#homeLand .stackR .src{margin-top:18px}
+@media (max-width:900px){#homeLand .story .stackR{border-left:0;padding-left:0;border-top:1px solid #eceef3;padding-top:28px}} #homeLand .story .stackL{display:flex;flex-direction:column;gap:34px}
 #homeLand .tl{display:grid;grid-template-columns:4fr 4fr;gap:2px;margin-top:8px}
 #homeLand .tl.day{grid-template-columns:minmax(0,18.7fr) minmax(0,81.3fr)} #homeLand .tl.day p{white-space:nowrap}
 #homeLand .tl .seg{height:44px;background:#f0f1f5;overflow:hidden} #homeLand .tl .seg:first-child{border-radius:8px 0 0 8px} #homeLand .tl .seg:nth-child(2){border-radius:0 8px 8px 0}
@@ -893,13 +907,25 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
       <div class="box"><h3>골든타임 vs 구급대</h3><div class="hb" id="hlEms"></div><div class="src">질병관리청 「가슴 뛰게 하는 4분」 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
     </div>
     <div class="story"><div class="stTag">지금 무슨 일이 일어나고 있나</div><h3>하루 약 87명 중 약 16명은 공공장소에서 쓰러져요</h3>
-      <div class="two">
+      <div class="two stack">
+        <div class="stackL">
         <div><h4>하루 심정지가 일어나는 장소</h4>
           <div class="tlAx"><span>하루 약 87명</span></div><div class="tl day"><div class="seg"><i data-w="100" style="background:#ff5a14"></i></div><div class="seg"><i data-w="100" style="background:#dfe2ea"></i></div>
             <p><b>약 16명</b>공공장소 (18.7%)</p><p class="end"><b>약 71명</b>그 밖의 장소</p></div></div>
         <div><h4>골든타임은 4분, 119가 도착하는 데는 보통 8분</h4>
           <div class="tlAx"><span>신고 0분</span><span>119 도착 8분</span></div><div class="tl"><div class="seg"><i data-w="100" style="background:#ff5a14"></i></div><div class="seg"><i data-w="100" style="background:#9aa0b2"></i></div>
             <p><b>4분</b>골든타임</p><p class="end"><b>남은 4분</b>현장에 있는 시민만이 채울 수 있어요</p></div></div>
+        </div>
+        <div class="stackR"><!-- 심폐소생술만 vs 심폐소생술+AED (PAD 연구, 무작위 배정) -->
+          <h4>심폐소생술에 AED를 더하면, 살아난 사람이 2배</h4>
+          <div class="aedVs">
+            <div class="v cpr"><span class="aLb">심폐소생술만</span><b>14<small>%</small></b><span class="n">107명 중 15명 생존</span></div>
+            <div class="ar" aria-hidden="true">→</div>
+            <div class="v aed"><span class="aLb">심폐소생술 + AED</span><b>23<small>%</small></b><span class="n">128명 중 30명 생존</span></div>
+          </div>
+          <p class="aedX"><b>15명 → 30명</b> 같은 조건에서 살아난 사람이 두 배로 늘었어요 (퇴원 생존)</p>
+          <div class="src">참고문헌: Hallstrom AP, Ornato JP, et al. Public-access defibrillation and survival after out-of-hospital cardiac arrest. <i>N Engl J Med</i>. 2004;351:637–646. (PAD 연구 · 미국·캐나다 993곳을 무작위로 나눈 시험 · 비율은 논문의 인원으로 계산)</div>
+        </div>
       </div>
       <div class="src">2025년 심정지 31,764건 ÷ 365일 · 질병관리청·소방청(2025) · 한국 심폐소생술 가이드라인(2025)<br>8분은 전국 구급대 평균 도착 시간(8.0분)이에요 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
     <div class="grid2 numRow">
