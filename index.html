@@ -633,10 +633,8 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
 #homeLand .why b.w{font-size:22px;font-weight:900;color:#16181d;margin-right:12px} #homeLand .why span{font-size:15px;font-weight:700;color:#4a4e5a} #homeLand .why .v{font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:#16181d}
 #homeLand .why .tr{grid-column:1/-1;height:28px;border-radius:8px;background:#f0f1f5;overflow:hidden} #homeLand .why .tr i{display:block;height:100%;width:0;border-radius:8px;background:#ff5a14;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
 #homeLand .why small{grid-column:1/-1;font-size:13px;color:#6b7080}
-#homeLand .story .key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;font-weight:800;color:#3a3d46} #homeLand .story .key i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-1px}
-#homeLand .bars.age{height:240px} #homeLand .bars.age .c b{font-size:15px;font-weight:900;margin:0;color:#16181d} #homeLand .bars.age .c em{font-style:normal;font-size:12px;font-weight:700;color:#6b7080;margin-bottom:6px} #homeLand .bars.age .c span{font-size:13px;color:#4a4e5a;white-space:nowrap} #homeLand .bars.age .c i{flex:none}
 #homeLand .define{margin:26px 0 0;padding:20px 24px;border-radius:14px;background:#16181d;color:#fff;font-size:clamp(17px,1.5vw,21px);font-weight:800;line-height:1.55}
-@media (max-width:900px){#homeLand .story{padding:22px 18px} #homeLand .story .two{grid-template-columns:1fr;gap:34px} #homeLand .why b.w{display:block} #homeLand .bars.age{gap:3px} #homeLand .bars.age .c b{font-size:11px} #homeLand .bars.age .c{min-width:0} #homeLand .bars.age .c em{display:none} #homeLand .bars.age .c span{font-size:10px;letter-spacing:-.03em}}
+@media (max-width:900px){#homeLand .story{padding:22px 18px} #homeLand .story .two{grid-template-columns:1fr;gap:34px} #homeLand .why b.w{display:block}}
 /* 시뮬레이션 수치: CFG.showSim 이 true 일 때만 보임 */
 body:not(.showSim) .simOnly{display:none!important} body:not(.showSim) #hlKpi{grid-template-columns:repeat(3,1fr)}
 @media (max-width:600px){body:not(.showSim) #hlKpi{grid-template-columns:1fr}}
@@ -887,11 +885,6 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
             <p><b>4분</b>골든타임</p><p class="end"><b>남은 5분</b>현장에 있는 시민만이 채울 수 있어요</p></div></div>
       </div>
       <div class="src">2025년 심정지 31,764건 ÷ 365일 · 질병관리청·소방청(2025) · 한국 심폐소생술 가이드라인(2025)<br>9분은 신고부터 도착까지의 중앙값이에요. 심정지만이 아닌 전체 구급활동 기준 · 권혜지·신영전(2025, 2022년 85개 시·군·구)</div></div>
-    <div class="story"><div class="stTag">누구에게 일어나고 있나</div><h3>연령별 심정지 발생 <small style="font-size:.55em;letter-spacing:0;color:#6b7080">전국, 2024년</small></h3>
-      <div class="key"><span><i style="background:#ff5a14"></i>70세 이상 52.9%</span><span><i style="background:#ffb08a"></i>40~60대 39.0%</span><span><i style="background:#d3d7e1"></i>40세 미만 8.0%</span></div>
-      <div class="bars age" id="stAge"></div>
-      <p class="define">심정지의 절반 이상은 70세 이상이지만, 40~60대도 39%입니다. 우리 부모님 세대의 이야기입니다.</p>
-      <div class="src">전국 2024년, 33,034건(나이를 모르는 16건 포함). 가정을 포함한 모든 장소 기준이고, 비율은 건수로 계산했어요 · 질병관리청 「주간 건강과 질병」 2024년 급성심장정지조사 분석</div></div>
     <div class="story"><div class="stTag">왜 시민이 그 5분을 못 채우나</div><h3>AED는 있는데, 쓰이지 않습니다</h3>
       <div id="stWhy"></div>
       <p class="define">심정지 현장의 시민은 AED를 제때 찾지 못하고, 찾아도 정확히 쓰지 못해 골든타임 4분을 놓친다.</p>
@@ -901,11 +894,10 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
       <div class="box"><h3>골든타임 vs 구급대</h3><div class="hb" id="hlEms"></div><div class="src">질병관리청 「가슴 뛰게 하는 4분」 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
       <div class="box w2"><h3>숫자로 보는 현실</h3><div class="dns" id="hlDn"></div><div class="src">56.8% 경기도 한 도시 아파트 주민 308명 조사, 2023~2024년(한국응급구조학회지 28권 3호, 전국 통계 아님) · 43.3% 교육받지 않은 대학생 30명 마네킹 실험(Bang 외 2020) · 6.1% 전국 2025년, 질병관리청·소방청 · −9% 국내 전국 자료(Ko 외 2020, 심폐소생술 가이드라인 2장 인용)</div></div>
       <div class="box"><h3>생존율 추이</h3><div class="big">9.5%</div><div style="font-size:13px;color:#6b7080">2025 · 여전히 10명 중 1명 미만</div><div class="bars" id="hlSurv" style="height:120px"></div><div class="src">질병관리청 급성심장정지조사</div></div>
-      <!-- 시뮬레이션 카드: 잠시 숨김. 다시 보이려면 CFG.showSim 을 true 로 바꾸고 아래 지하철 카드의 style 도 지우기 -->
+      <!-- 시뮬레이션 카드: 잠시 숨김. 다시 보이려면 CFG.showSim 을 true 로 바꾸기 -->
       <div class="box w2 sim simOnly"><h3>첫 제세동까지 걸리는 시간 — 시뮬레이션</h3><div id="hlSim"></div>
         <div class="legend"><span><i style="background:#c3c7d2"></i>AI 없음</span><span><i style="background:#ff5a14"></i>AI 안경</span></div>
         <div class="src">환자 0m · 도움자 70m · 제세동기 80m · 논문 숫자를 단계별로 더한 계산 모델 (실제 실험 아님)</div></div>
-      <div class="box" style="grid-column:1/-1"><h3>서울 지하철 제세동기</h3><div class="big">419<small style="font-size:16px;color:#8a8fa0"> 대</small></div><div style="font-size:13px;color:#6b7080;line-height:1.7">1~8호선 240개 역 · 역당 평균 1.75대<br>법적 의무도, 거리·간격 기준도 없음</div><div class="src">서울교통공사 역별 자동심장충격기 설치 현황 (2026.9)</div></div>
     </div>
   </section>
   <!-- 기능 설명: 지금은 vs R2U 5단계 (글은 아래 script 의 FEAT 에서 고치기) -->
@@ -1929,9 +1921,6 @@ HL.querySelectorAll('.dn2.has').forEach(el=>el.addEventListener('click',e=>{ e.s
 document.getElementById('hlSim').innerHTML=[['불리하게',172,144,'28초 단축'],['중간',286,138,'약 2분 27초 단축'],['유리하게',415,148,'약 4분 27초 단축']].map(r=>`<div class="row3"><span>${r[0]}</span><div class="pair"><div class="tr"><i data-w="${r[1]/415*100}" style="background:#c3c7d2"></i></div><div class="tr"><i data-w="${r[2]/415*100}" style="background:#ff5a14"></i></div><em>${mmss(r[1])} → ${mmss(r[2])} · ${r[3]}</em></div></div>`).join('');
 /* 문제 정의 막대: 이름, 문제인 비율, 설명, 원래 수치 */
 document.getElementById('stWhy').innerHTML=[['모른다',50,'AED 설치 위치를 모름','2024년 설치 위치 인지율 50%를 100%에서 뺀 값','약 '],['못 쓴다',63.8,'AED 교육을 받지 않음','2024년 AED 교육 이수율 36.2%를 100%에서 뺀 값'],['틀린다',63.2,'왼쪽 아래 패드를 권장 위치에서 5cm 넘게 벗어나 붙임','일반인 76명 중 48명, 마네킹 실험, 2016년 발표']].map(r=>`<div class="why"><div><b class="w">${r[0]}</b><span>${r[2]}</span></div><div class="v">${r[4]||''}${r[1]}%</div><div class="tr"><i data-w="${r[1]}"></i></div><small>${r[3]}</small></div>`).join('');
-/* 연령별 심정지 (전국 2024년): 이름, 건수, 색 */
-const AGES=[['0~9세',299,0],['10대',377,0],['20대',814,0],['30대',1149,0],['40대',2225,1],['50대',4296,1],['60대',6377,1],['70대',6988,2],['80세+',10493,2]];
-document.getElementById('stAge').innerHTML=AGES.map(a=>`<div class="c"><b>${(a[1]/33034*100).toFixed(1)}%</b><em>${a[1].toLocaleString()}건</em><i data-h="${a[1]/10493*78}" style="background:${['#d3d7e1','#ffb08a','#ff5a14'][a[2]]}"></i><span>${a[0]}</span></div>`).join('');
 function hlFill(on){ HL.querySelectorAll('[data-h]').forEach(i=>i.style.height=on?i.dataset.h+'%':0); HL.querySelectorAll('[data-w]').forEach(i=>i.style.width=on?i.dataset.w+'%':0);
   HL.querySelectorAll('.dn2 .fg').forEach(c=>c.setAttribute('stroke-dashoffset',on?DC2*(1-(+c.dataset.v)/100):DC2)); }
 // 스크롤하면 떠오르며 나타나기 · 핵심 숫자 올라가기 · 메뉴 바탕 · 맨 위로
