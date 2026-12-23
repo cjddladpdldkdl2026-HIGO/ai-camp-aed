@@ -388,7 +388,80 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #homeOps .wx small{display:block;font-size:11px;color:#888} #homeOps .wx b{font-size:20px;font-weight:900} #homeOps .wx .o{color:#ff5a14}
 #homeOps .sw{display:inline-block;cursor:pointer;font-size:12px;font-weight:700;color:#888;padding:4px 10px;border:1px solid #ddd;border-radius:999px;background:#fff}
 #home .sw{margin-left:12px;cursor:pointer;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(32,208,216,.15);color:#bff6fa;border:1px solid rgba(32,208,216,.5)}
-#home:not(.on) *,#homeOps:not(.on) *{pointer-events:none!important}
+#home:not(.on) *,#homeOps:not(.on) *,#homeLand:not(.on) *{pointer-events:none!important}
+/* 시작 페이지 — 깔끔한 랜딩 (큰 AID 글씨 + 끌어서 도는 3D 안경) */
+#homeLand{overflow-y:auto;overflow-x:hidden;color:#16181d;scroll-behavior:smooth;background:#fff} #homeLand.on{pointer-events:auto}
+#homeLand .hero{position:relative;height:100vh;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 62%,#ffffff 0,#f1f0f8 55%,#e9e8f3 100%)}
+#homeLand .wm{position:absolute;left:0;right:0;top:9vh;text-align:center;font-size:clamp(160px,29vw,460px);line-height:.9;font-weight:900;letter-spacing:-.04em;
+  font-family:"Arial Black",Pretendard,sans-serif;background:linear-gradient(90deg,#ff5a14,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+#homeLand .stage2{position:absolute;inset:0;pointer-events:none}
+#homeLand .hg{position:absolute;left:50%;top:56%;width:min(62vw,900px);transform:translate(-50%,-50%);filter:drop-shadow(0 34px 34px rgba(30,30,60,.28));transition:transform .25s ease-out;animation:hlFloat 5s ease-in-out infinite}
+@keyframes hlFloat{50%{margin-top:-14px}}
+#homeLand .ha{position:absolute;right:11vw;top:40%;height:30vh;filter:drop-shadow(0 20px 24px rgba(30,30,60,.25));animation:hlFloat 6s ease-in-out infinite;opacity:.97}
+#homeLand .hero::after{content:"";position:absolute;left:50%;top:80%;width:40vw;height:28px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgba(30,30,60,.18),transparent 70%)}
+#homeLand .nav{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;padding:20px 4vw;gap:26px;font-size:15px;font-weight:700}
+#homeLand .nav .lg{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:900;color:#ff5a14;margin-right:auto}
+#homeLand .nav .lg svg{width:34px;height:18px}
+#homeLand .nav a{color:#3a3d46;cursor:pointer;text-decoration:none} #homeLand .nav a:hover{color:#ff5a14}
+#homeLand .nav .pl{padding:8px 16px;border-radius:999px;background:#16181d;color:#fff!important}
+#homeLand .lb{position:absolute;left:4vw;bottom:7vh;max-width:380px}
+#homeLand .lb small{font-size:12px;font-weight:800;letter-spacing:.14em;color:#8a8fa0}
+#homeLand .lb p{font-size:24px;font-weight:900;line-height:1.35;letter-spacing:-.02em;margin:8px 0 18px}
+#homeLand .lb p em{font-style:normal;color:#ff5a14}
+#homeLand .btns{display:flex;gap:10px}
+#homeLand .btns button{all:unset;cursor:pointer;padding:12px 22px;border-radius:999px;font-size:15px;font-weight:800;transition:transform .15s}
+#homeLand .btns button:hover{transform:translateY(-2px)}
+#homeLand .btns .b1{background:#16181d;color:#fff} #homeLand .btns .b2{border:1.5px solid #c9ccd6;color:#16181d;background:rgba(255,255,255,.6)}
+#homeLand .rb{position:absolute;right:4vw;bottom:7vh;text-align:right;font-size:13.5px;line-height:2;color:#3a3d46}
+#homeLand .rb a{display:block;color:#3a3d46;cursor:pointer;font-weight:700} #homeLand .rb a:hover{color:#ff5a14}
+#homeLand .rb a span{font-size:11px;color:#a0a4b2;margin-right:8px;font-weight:800}
+#homeLand .hint{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);font-size:12.5px;color:#8a8fa0;font-weight:700}
+#homeLand section{position:relative;padding:12vh 6vw}
+#homeLand .k{font-size:12.5px;font-weight:900;letter-spacing:.16em;color:#ff5a14}
+#homeLand h2{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.03em;margin:8px 0 6px;font-weight:900}
+#homeLand .lead2{font-size:16px;color:#6b7080;margin:0 0 34px}
+#homeLand .dark{background:#0f1116;color:#f3f4f8} #homeLand .dark .lead2{color:#9aa0b2}
+#homeLand .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+#homeLand .cards button{all:unset;cursor:pointer;position:relative;height:300px;border-radius:20px;overflow:hidden;background:var(--g);padding:20px;box-sizing:border-box;transition:transform .25s,box-shadow .25s}
+#homeLand .cards button:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.45)}
+#homeLand .cards .n{font-size:12px;font-weight:900;letter-spacing:.14em;color:rgba(255,255,255,.7)}
+#homeLand .cards .t{display:block;font-size:22px;font-weight:900;margin-top:8px;color:#fff;line-height:1.25}
+#homeLand .cards .d{display:block;font-size:13px;color:rgba(255,255,255,.8);margin-top:8px;line-height:1.5}
+#homeLand .cards .ic{position:absolute;right:16px;bottom:10px;font-size:72px;opacity:.9;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+#homeLand .cards .go{position:absolute;left:20px;bottom:18px;font-size:13px;font-weight:800;color:#fff;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18)}
+#homeLand .light{background:#fafafc}
+#homeLand .grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#homeLand .box{background:#fff;border:1px solid #e8e9ef;border-radius:20px;padding:22px 24px;box-shadow:0 2px 10px rgba(20,24,40,.04)}
+#homeLand .box.w2{grid-column:span 2}
+#homeLand .box h3{margin:0 0 4px;font-size:17px;font-weight:900} #homeLand .box .src{font-size:11.5px;color:#a0a4b2;margin-top:12px}
+#homeLand .box .big{font-size:40px;font-weight:900;letter-spacing:-.02em;color:#ff5a14;line-height:1.1}
+#homeLand .bars{display:flex;align-items:flex-end;gap:12px;height:170px;margin-top:16px;padding-bottom:22px;position:relative}
+#homeLand .bars .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+#homeLand .bars .c i{display:block;width:62%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#ff8a4d,#ff5a14);height:0;transition:height 1.2s cubic-bezier(.22,1,.36,1)}
+#homeLand .bars .c.dim i{background:linear-gradient(180deg,#d9dce5,#c3c7d2)}
+#homeLand .bars .c b{font-size:12px;font-weight:800;margin-bottom:4px;color:#3a3d46} #homeLand .bars .c span{position:absolute;bottom:-20px;font-size:12px;color:#8a8fa0;font-weight:700}
+#homeLand .dns{display:flex;gap:10px;justify-content:space-around;margin-top:14px}
+#homeLand .dn2{text-align:center;flex:1} #homeLand .dn2 svg{width:100%;max-width:120px}
+#homeLand .dn2 .bg{fill:none;stroke:#eef0f4;stroke-width:11} #homeLand .dn2 .fg{fill:none;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.5s cubic-bezier(.22,1,.36,1)}
+#homeLand .dn2 text{font-size:17px;font-weight:900;text-anchor:middle;fill:#16181d} #homeLand .dn2 .l{font-size:12.5px;font-weight:700;color:#4a4e5a;line-height:1.35;margin-top:4px}
+#homeLand .hb{margin-top:14px} #homeLand .hb .r{display:grid;grid-template-columns:118px 1fr 58px;gap:10px;align-items:center;margin:10px 0;font-size:13.5px;font-weight:700;color:#4a4e5a}
+#homeLand .hb .tr{height:18px;border-radius:9px;background:#f0f1f5;overflow:hidden} #homeLand .hb .tr i{display:block;height:100%;width:0;border-radius:9px;transition:width 1.3s cubic-bezier(.22,1,.36,1)}
+#homeLand .hb .r b{text-align:right;font-variant-numeric:tabular-nums}
+#homeLand .sim .row3{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center;margin:12px 0}
+#homeLand .sim .row3 span{font-size:13px;font-weight:800;color:#4a4e5a}
+#homeLand .sim .pair .tr{height:14px;border-radius:7px;background:#f0f1f5;overflow:hidden;margin:3px 0;position:relative}
+#homeLand .sim .pair .tr i{display:block;height:100%;width:0;border-radius:7px;transition:width 1.3s cubic-bezier(.22,1,.36,1)}
+#homeLand .sim .pair em{font-style:normal;font-size:11.5px;font-weight:800;color:#8a8fa0;margin-left:6px}
+#homeLand .legend{display:flex;gap:14px;font-size:12px;font-weight:700;color:#6b7080;margin-top:8px} #homeLand .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#homeLand .items{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#homeLand .item{border-radius:24px;padding:28px;min-height:300px;position:relative;overflow:hidden}
+#homeLand .item.a{background:linear-gradient(140deg,#fff3ee,#ffe1d8)} #homeLand .item.g{background:linear-gradient(140deg,#eef2ff,#dfe6ff)}
+#homeLand .item img{position:absolute;right:4%;bottom:8%;max-height:70%;max-width:56%;filter:drop-shadow(0 16px 22px rgba(0,0,0,.2));transition:transform .4s}
+#homeLand .item:hover img{transform:translateY(-6px) rotate(-2deg)}
+#homeLand .item h3{font-size:26px;font-weight:900;margin:8px 0 10px;letter-spacing:-.02em} #homeLand .item p{font-size:14.5px;color:#4a4e5a;line-height:1.6;max-width:46%;margin:0 0 14px}
+#homeLand .pills2{display:flex;flex-wrap:wrap;gap:6px;max-width:48%} #homeLand .pills2 span{font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #e2e4ec;color:#3a3d46}
+#homeLand footer{padding:30px 6vw 40px;font-size:12.5px;color:#8a8fa0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#homeLand footer a{color:#5a5f6e;cursor:pointer;font-weight:700} #homeLand footer a:hover{color:#ff5a14}
 body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 #nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:10px 22px;
   font-size:12.5px;color:var(--ink3);pointer-events:auto;z-index:5}
@@ -410,7 +483,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   <div class="bar">
     <div class="logo"><em>AID</em><svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff6a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
     <a class="on">홈</a><a id="hmStart">발표</a><a id="hmPick">구획</a><a href="dashboard.html" target="_blank">근거 대시보드</a>
-    <span class="r">AI 캠프 「직접 그리는 AI 시티」 · 2026</span><span class="sw" id="hmSw">밝은 포털 스타일로 보기 ↺</span>
+    <span class="r">AI 캠프 「직접 그리는 AI 시티」 · 2026</span><span class="sw" id="hmSw">깔끔한 시작 화면 ↺</span>
   </div>
   <div class="hero">
     <div class="kick"><i></i><span id="hmKick">우리 팀 아이템 01</span></div>
@@ -428,6 +501,46 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   </div>
   <div class="rowT">발표 구획<small>SECTIONS</small></div>
   <div class="row" id="hmRow"></div>
+</section>
+
+<!-- 시작 페이지 — 깔끔한 랜딩 (기본) -->
+<section id="homeLand" class="ov">
+  <div class="hero" id="hlHero">
+    <div class="nav"><div class="lg">AID<svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff5a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+      <a data-to="hlSec">발표 구획</a><a data-to="hlData">근거</a><a data-to="hlItems">아이템</a><a class="pl" data-i="1">▶ 발표 시작</a></div>
+    <div class="wm">AID</div>
+    <div class="stage2"><img id="hlImg" class="hg" src="home_glasses.png" alt="AID 안경"><img class="ha" src="home_aed.png" alt="제세동기"></div>
+    <div class="lb"><small>AI CITY LAB · 우리 팀 아이템</small>
+      <p>제세동기가 <em>사람을 부르고</em>,<br>AI 안경이 길을 안내합니다.</p>
+      <div class="btns"><button class="b1" data-i="1">▶ 발표 시작</button><button class="b2" data-to="hlData">근거 보기 ↓</button></div></div>
+    <div class="rb"><a data-i="1"><span>00</span>상황 영상</a><a data-i="3"><span>01</span>상황실 화면</a><a data-i="4"><span>02</span>AI 안경 기능</a><a data-i="5"><span>03</span>작동 설명</a><a data-i="6"><span>04</span>현실적인 문제</a></div>
+    <div class="hint">AID 안경 · 스마트 제세동기 · 아래로 내리면 근거 그래프 ↓</div>
+  </div>
+  <section class="dark" id="hlSec">
+    <div class="k">SECTIONS</div><h2>발표 구획</h2><p class="lead2">밤 11시 지하철, 쓰러짐부터 쇼크까지. 원하는 구획을 눌러 바로 볼 수 있어요.</p>
+    <div class="cards" id="hlCards"></div>
+  </section>
+  <section class="light" id="hlData">
+    <div class="k">DATA</div><h2>우리가 찾은 근거</h2><p class="lead2">공공데이터와 논문에서 찾은 숫자예요. ⚠ 일부는 원문 확인 중이에요.</p>
+    <div class="grid2">
+      <div class="box w2"><h3>연도별 심정지 환자 수</h3><div class="big">31,764<small style="font-size:16px;color:#8a8fa0"> 명 (2025)</small></div><div style="font-size:13px;color:#6b7080">약 16분마다 1명 · 매년 3만 명 이상</div><div class="bars" id="hlYear"></div><div class="src">질병관리청·소방청 급성심장정지조사 (2026.12.03 발표)</div></div>
+      <div class="box"><h3>골든타임 vs 구급대</h3><div class="hb" id="hlEms"></div><div class="src">질병관리청 「가슴 뛰게 하는 4분」 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
+      <div class="box w2"><h3>숫자로 보는 현실</h3><div class="dns" id="hlDn"></div><div class="src">서울교통공사 2026.9 공공데이터 · 소방청 통계연보 · 질병관리청 · 대구 지역 연구(전국 통계 아님)</div></div>
+      <div class="box"><h3>생존율 추이</h3><div class="big">9.5%</div><div style="font-size:13px;color:#6b7080">2025 · 여전히 10명 중 1명 미만</div><div class="bars" id="hlSurv" style="height:120px"></div><div class="src">질병관리청 급성심장정지조사</div></div>
+      <div class="box w2 sim"><h3>첫 제세동까지 걸리는 시간 — 시뮬레이션</h3><div id="hlSim"></div>
+        <div class="legend"><span><i style="background:#c3c7d2"></i>AI 없음</span><span><i style="background:#ff5a14"></i>AI 안경</span></div>
+        <div class="src">환자 0m · 도움자 70m · 제세동기 80m · 논문 숫자를 단계별로 더한 계산 모델 (실제 실험 아님)</div></div>
+      <div class="box"><h3>서울 지하철 제세동기</h3><div class="big">419<small style="font-size:16px;color:#8a8fa0"> 대</small></div><div style="font-size:13px;color:#6b7080;line-height:1.7">1~8호선 240개 역 · 역당 평균 1.75대<br>법적 의무도, 거리·간격 기준도 없음</div><div class="src">서울교통공사 역별 자동심장충격기 설치 현황 (2026.9)</div></div>
+    </div>
+  </section>
+  <section id="hlItems">
+    <div class="k">ITEMS</div><h2>우리 아이템</h2><p class="lead2">보관함 안에 제세동기와 AI 안경이 함께 있어요.</p>
+    <div class="items">
+      <div class="item a"><div class="k">01 · SMART AED</div><h3>스마트 제세동기</h3><p>쓰러짐을 알아채면 119에 자동 신고하고, 보관함이 울리며 가장 가까운 사람을 불러요.</p><div class="pills2"><span>119 자동 신고</span><span>가까운 사람 호출</span><span>경보등</span><span>원격 상태 확인</span></div><img src="home_aed.png" alt="제세동기"></div>
+      <div class="item g"><div class="k" style="color:#3b5bdb">02 · AID GLASSES</div><h3>AID 안경</h3><p>쓰면 119와 연결되고, 환자까지의 길과 버튼 · 패드 붙일 자리를 눈앞에 띄워요.</p><div class="pills2"><span>거리 · 방향 화살표</span><span>패드 자리 표시</span><span>압박 박자</span><span>구급대 진행 바</span></div><img src="home_glasses.png" alt="AID 안경" style="max-width:50%;bottom:12%"></div>
+    </div>
+  </section>
+  <footer><b style="color:#ff5a14">AID</b> · AI 캠프 「직접 그리는 AI 시티」 · 수치는 원문 확인 중 <span style="flex:1"></span> 다른 시작 화면: <a id="hlToPortal">밝은 포털</a> · <a id="hlToDark">어두운 배너</a> · <a href="dashboard.html" target="_blank">근거 대시보드</a></footer>
 </section>
 
 <!-- 시작 페이지 — 밝은 포털 스타일 (다른 방식) -->
@@ -458,7 +571,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     <div class="alert" data-i="1"><i>특보</i><span id="ptAlert">23:04 ○○역 B2 승강장 심정지 발생</span></div>
     <div class="promo a" data-i="3"><img src="home_aed.png" alt=""><div><small>스마트 제세동기</small><b>가장 가까운 사람을 불러요</b><span>119 자동 신고 · 상황실 연결</span></div></div>
     <div class="wx"><div><small>골든타임</small><b>4:00</b></div><div><small>서울 구급대 평균</small><b>7:30</b></div><div><small>AID 단축</small><b class="o">2:27</b></div></div>
-    <span class="sw" id="hoSw">↺ 어두운 기본 스타일</span>
+    <span class="sw" id="hoSw">↺ 깔끔한 시작 화면</span>
    </div>
   </div>
  </div>
@@ -912,8 +1025,10 @@ function go(i){ cur=Math.max(0,Math.min(STOPS.length-1,i)); const s=STOPS[cur]; 
   document.getElementById('gIntro').classList.toggle('on',isH); document.getElementById('gIntro').classList.remove('wear');
   if(isH){ gPhase='intro'; document.getElementById('hud').classList.remove('on'); }
   document.body.classList.toggle('atHome', s.id==='home');
-  document.getElementById('homeOps').classList.toggle('on', s.id==='home' && homeOps);
-  if(s.id==='home' && homeOps){ document.getElementById('home').classList.remove('on'); setTimeout(()=>ptDonutsFill(true),150); }
+  document.getElementById('homeOps').classList.toggle('on', s.id==='home' && homeStyle==='portal');
+  document.getElementById('homeLand').classList.toggle('on', s.id==='home' && homeStyle==='land');
+  if(s.id==='home' && homeStyle!=='dark') document.getElementById('home').classList.remove('on');
+  if(s.id==='home' && homeStyle==='portal') setTimeout(()=>ptDonutsFill(true),150);
   if(s.id!=='home' && gtStart===null) gtStart=performance.now(); }
 function next(){ const id=STOPS[cur].id;
   if(id==='home') go(SITU);
@@ -1108,7 +1223,8 @@ document.querySelectorAll('#hmRow button').forEach(b=>b.onclick=e=>{ e.stopPropa
 ['hmMore','hmPick'].forEach(id=>document.getElementById(id).onclick=e=>{ e.stopPropagation(); go(HUB); });
 
 /* 시작 페이지 — 밝은 포털 스타일 */
-let homeOps = new URLSearchParams(location.search).get('home')!=='dark';   // 기본은 밝은 포털 스타일 (?home=dark 면 어두운 스타일)
+let homeStyle = ['portal','dark'].includes(new URLSearchParams(location.search).get('home')) ? new URLSearchParams(location.search).get('home') : 'land';   // 기본은 깔끔한 랜딩
+let homeOps = homeStyle==='portal';
 const goBtn=(el)=>el.addEventListener('click',e=>{ const i=el.dataset.i; if(i===undefined) return; e.stopPropagation(); e.preventDefault(); go(+i); });
 document.querySelectorAll('#homeOps [data-i]').forEach(goBtn);
 document.getElementById('ptGo').onclick=e=>{ e.stopPropagation(); go(SITU); };
@@ -1156,9 +1272,38 @@ const PT_DN=[[70,'제세동기 1대뿐인<br>서울 지하철역','서울교통�
 const DC=2*Math.PI*44;
 document.getElementById('ptDonuts').innerHTML=PT_DN.map(d=>`<div class="dn"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="44"/><circle class="fg" cx="52" cy="52" r="44" stroke="${d[3]}" stroke-dasharray="${DC}" stroke-dashoffset="${DC}" data-v="${d[0]}"/><text x="52" y="58">${d[0]}%</text></svg><div class="l">${d[1]}</div><div class="s">${d[2]}</div></div>`).join('');
 function ptDonutsFill(on){ document.querySelectorAll('#ptDonuts .fg').forEach(c=>c.setAttribute('stroke-dashoffset', on ? DC*(1-(+c.dataset.v)/100) : DC)); }
+function setHomeStyle(st){ homeStyle=st; homeOps=st==='portal';
+  if(cur===HOME){ document.getElementById('home').classList.toggle('on',st==='dark'); document.getElementById('homeOps').classList.toggle('on',st==='portal'); document.getElementById('homeLand').classList.toggle('on',st==='land');
+    ptDonutsFill(false); if(st==='portal') setTimeout(()=>ptDonutsFill(true),150); if(st==='land') document.getElementById('homeLand').scrollTop=0; } }
 function setHomeOps(v){ homeOps=v; if(cur===HOME){ document.getElementById('home').classList.toggle('on',!v); document.getElementById('homeOps').classList.toggle('on',v); ptDonutsFill(false); if(v) setTimeout(()=>ptDonutsFill(true),150); } }
-document.getElementById('hmSw').onclick=e=>{ e.stopPropagation(); setHomeOps(true); };
-document.getElementById('hoSw').onclick=e=>{ e.stopPropagation(); setHomeOps(false); };
+document.getElementById('hmSw').onclick=e=>{ e.stopPropagation(); setHomeStyle('land'); };
+document.getElementById('hoSw').onclick=e=>{ e.stopPropagation(); setHomeStyle('land'); };
+document.getElementById('hlToPortal').onclick=e=>{ e.stopPropagation(); setHomeStyle('portal'); };
+document.getElementById('hlToDark').onclick=e=>{ e.stopPropagation(); setHomeStyle('dark'); };
+/* 랜딩: 단추 · 카드 · 그래프 */
+const HL=document.getElementById('homeLand');
+HL.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); go(+el.dataset.i); }));
+HL.querySelectorAll('[data-to]').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); document.getElementById(el.dataset.to).scrollIntoView({behavior:'smooth'}); }));
+const HL_CARDS=[[SITU,'00','상황 영상','밤 11시 지하철, 쓰러짐부터 첫 쇼크까지','🎬','linear-gradient(160deg,#ff6a3d,#c81d2a)'],[3,'01','상황실 화면','119 직원이 보는 대형 관제 화면','🖥️','linear-gradient(160deg,#6a5cff,#24206e)'],
+  [4,'02','AI 안경 기능','눌러서 써 보는 안경 · 기능 슬라이드','👓','linear-gradient(160deg,#22c7d6,#0b4a5c)'],[5,'03','작동 설명','단계별 슬라이드와 시간 비교','📊','linear-gradient(160deg,#ffb547,#a35a00)'],[6,'04','현실적인 문제','한계와 해결 방법','⚖️','linear-gradient(160deg,#c05ee0,#45175c)']];
+document.getElementById('hlCards').innerHTML=HL_CARDS.map(c=>`<button data-i="${c[0]}" style="--g:${c[5]}"><span class="n">${c[1]}</span><span class="t">${c[2]}</span><span class="d">${c[3]}</span><span class="ic">${c[4]}</span><span class="go">보기 →</span></button>`).join('');
+document.querySelectorAll('#hlCards button').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); go(+b.dataset.i); }));
+const YEARS=[[2020,31652],[2021,33235],[2022,35018],[2023,33586],[2024,33034],[2025,31764]];
+document.getElementById('hlYear').innerHTML=YEARS.map(y=>`<div class="c${y[0]===2025?'':' dim'}"><b>${y[1].toLocaleString()}</b><i data-h="${(y[1]-28000)/(36000-28000)*100}"></i><span>${y[0]}</span></div>`).join('');
+document.getElementById('hlSurv').innerHTML=[[2023,8.6],[2024,9.2],[2025,9.5]].map(y=>`<div class="c${y[0]===2025?'':' dim'}"><b>${y[1]}%</b><i data-h="${y[1]/10*100}"></i><span>${y[0]}</span></div>`).join('');
+document.getElementById('hlEms').innerHTML=[['골든타임','4분',4,'#ff5a14'],['서울 구급대','7.5분',7.5,'#9aa0b2'],['전국 구급대','8.0분',8,'#c3c7d2']].map(r=>`<div class="r"><span>${r[0]}</span><div class="tr"><i data-w="${r[2]/8*100}" style="background:${r[3]}"></i></div><b>${r[1]}</b></div>`).join('')+'<div style="font-size:13px;color:#6b7080;margin-top:6px">4분 안에 오는 경우는 <b style="color:#ff5a14">18.9%</b> (5명 중 1명)</div>';
+const HL_DN=[[70,'제세동기<br>1대뿐인 역','#ff5a14'],[82,'승강장에<br>없는 역','#ffb547'],[18.9,'구급대<br>4분 안 도착','#3b5bdb'],[31.3,'일반인<br>CPR (2023)','#1fa37a'],[1,'일반인<br>제세동 ⚠','#e5383b']];
+const DC2=2*Math.PI*46;
+document.getElementById('hlDn').innerHTML=HL_DN.map(d=>`<div class="dn2"><svg viewBox="0 0 110 110"><circle class="bg" cx="55" cy="55" r="46"/><circle class="fg" cx="55" cy="55" r="46" stroke="${d[2]}" stroke-dasharray="${DC2}" stroke-dashoffset="${DC2}" data-v="${d[0]}"/><text x="55" y="61">${d[0]}%</text></svg><div class="l">${d[1]}</div></div>`).join('');
+document.getElementById('hlSim').innerHTML=[['불리하게',172,144,'28초 단축'],['중간',286,138,'약 2분 27초 단축'],['유리하게',415,148,'약 4분 27초 단축']].map(r=>`<div class="row3"><span>${r[0]}</span><div class="pair"><div class="tr"><i data-w="${r[1]/415*100}" style="background:#c3c7d2"></i></div><div class="tr"><i data-w="${r[2]/415*100}" style="background:#ff5a14"></i></div><em>${mmss(r[1])} → ${mmss(r[2])} · ${r[3]}</em></div></div>`).join('');
+function hlFill(on){ HL.querySelectorAll('[data-h]').forEach(i=>i.style.height=on?i.dataset.h+'%':0); HL.querySelectorAll('[data-w]').forEach(i=>i.style.width=on?i.dataset.w+'%':0);
+  HL.querySelectorAll('.dn2 .fg').forEach(c=>c.setAttribute('stroke-dashoffset',on?DC2*(1-(+c.dataset.v)/100):DC2)); }
+HL.addEventListener('scroll',()=>{ const r=document.getElementById('hlData').getBoundingClientRect(); if(r.top<innerHeight*.7) hlFill(true); });
+// 첫 화면: 마우스를 움직이면 그림이 살짝 따라 기울어짐
+const hero=document.getElementById('hlHero'), hlImg=document.getElementById('hlImg');
+hero.addEventListener('pointermove',e=>{ const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+  hlImg.style.transform=`translate(-50%,-50%) perspective(900px) rotateY(${x*18}deg) rotateX(${-y*10}deg) translate(${x*24}px,${y*14}px)`; });
+hero.addEventListener('pointerleave',()=>{ hlImg.style.transform='translate(-50%,-50%)'; });
 function updHomeOps(dt){ ptClock+=dt;
   if(ptClock>5){ ptClock=0; ptB=(ptB+1)%PT_BAN.length; ptBanShow(); ptA=(ptA+1)%PT_ALERT.length; document.getElementById('ptAlert').textContent=PT_ALERT[ptA];
     ptT=(ptT+1)%PT_TICK.length; document.getElementById('ptTick').textContent=PT_TICK[ptT]; } }
@@ -1256,7 +1401,7 @@ function frame(now){
   if(view==='hud') ringV.visible=false;
   const fov = view==='hud'?62:45; if(camera.fov!==fov){ camera.fov=fov; camera.updateProjectionMatrix(); }
   scene.fog.near = s.id==='issues'||s.id==='end' ? 30 : 70; scene.fog.far = view==='monitor' ? 500 : 160;
-  renderer.render(scene,camera);
+  if(!(s.id==='home' && homeStyle==='land')) renderer.render(scene,camera);   // 랜딩은 밝은 그림 화면이라 3D 역을 안 그림
   if(s.id==='hud' && gPhase!=='on'){ updGlasses(dt,clock); gCam.aspect=innerWidth/innerHeight; gCam.updateProjectionMatrix(); renderer.autoClear=false; renderer.clearDepth(); renderer.render(gScene,gCam); renderer.autoClear=true; }
   drawLabels(view==='monitor'||view==='story'||view==='hub');
   requestAnimationFrame(frame);
