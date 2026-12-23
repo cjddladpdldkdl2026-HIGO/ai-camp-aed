@@ -569,7 +569,8 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
   #homeLand .hg{width:86vw;top:52%} #homeLand .nav a{display:none} #homeLand .dns{flex-wrap:wrap} #homeLand .dn2{flex:0 0 30%} }
 #homeLand .grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 /* 근거 카드 배치: 연도별(왼쪽 2칸·2줄) + 오른쪽에 골든타임·생존율 쌓기, 숫자로 보는 현실은 한 줄 전체 */
-/* 2025년 숫자 카드: 그래프 없이 숫자만 크게 */
+/* 2025년 숫자 카드: 그래프 없이 숫자만 크게 (근거 제목 바로 아래 한 줄) */
+#homeLand .grid2.numRow{margin-bottom:16px}
 #homeLand .box.num{display:flex;flex-direction:column} #homeLand .box.num .big{font-size:clamp(52px,4.6vw,76px);margin:auto 0 4px;line-height:1} #homeLand .box.num .big small{font-size:.38em;color:#8a8fa0;margin-left:4px} #homeLand .box.num .sub{font-size:14px;color:#6b7080;margin-bottom:auto} #homeLand .box.num .src{margin-top:18px}
 #homeLand .box.full{grid-column:1/-1} #homeLand .box.full .dns{justify-content:space-between;gap:24px;margin-top:22px} #homeLand .box.full .dn2{flex:0 0 clamp(170px,16vw,230px)}
 @media (min-width:901px){#homeLand .box.full #hlDn .dn2 svg{max-width:170px}}
@@ -880,7 +881,11 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   </div>
   <section class="light" id="hlData">
     <div class="k">DATA</div><h2>우리가 찾은 근거</h2><p class="lead2">공공데이터와 논문에서 찾은 숫자예요. ⚠ 일부는 원문 확인 중이에요.</p>
-    <div class="kpi" id="hlKpi"><div><b data-n="31764">0</b><span>2025년 심정지 환자 (명)</span></div><div><b data-n="17" data-s="분">0</b><span>마다 1명 심장이 멈춤</span></div><div><b data-t="4분 vs 9분">4분 vs 9분</b><span>골든타임 vs 119 도착 (신고부터, 중앙값)</span></div><div class="o simOnly"><b data-t="2:27">2:27</b><span>R2U로 줄어드는 시간 (시뮬레이션)</span></div></div>
+    <div class="grid2 numRow">
+      <div class="box num"><h3>2025년 심정지 환자 수</h3><div class="big">31,764<small> 명</small></div><div class="sub">약 17분마다 1명 · 매년 3만 명 이상</div><div class="src">질병관리청·소방청 급성심장정지조사 (2026.12.03 발표)</div></div>
+      <div class="box num"><h3>2025년 생존율</h3><div class="big">9.5<small>%</small></div><div class="sub">여전히 10명 중 1명 미만</div><div class="src">질병관리청 급성심장정지조사</div></div>
+      <div class="box"><h3>골든타임 vs 구급대</h3><div class="hb" id="hlEms"></div><div class="src">질병관리청 「가슴 뛰게 하는 4분」 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
+    </div>
     <div class="story"><div class="stTag">지금 무슨 일이 일어나고 있나</div><h3>매일 87명의 심장이 멈춥니다</h3>
       <div class="two">
         <div><h4>하루 약 87명 중 약 16명은 공공장소에서 쓰러져요</h4>
@@ -897,9 +902,6 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
       <div class="src">주황색은 문제인 비율이에요. 패드 실험은 앞의 두 수치와 다른 연구라 막대끼리 크기를 비교할 수 없어요.<br>위치 인지율·교육 이수율: 2025 한국 심폐소생술 가이드라인 10장(2024년 국내 수치) · 패드 위치: 박시은(2016)</div></div>
     <div class="grid2">
       <div class="box full"><h3>숫자로 보는 현실</h3><div class="dns" id="hlDn"></div><div class="src">56.8% 경기도 한 도시 아파트 주민 308명 조사, 2023~2024년(한국응급구조학회지 28권 3호, 전국 통계 아님) · 43.3% 교육받지 않은 대학생 30명 마네킹 실험(Bang 외 2020) · 6.1% 전국 2025년, 질병관리청·소방청 · −9% 국내 전국 자료(Ko 외 2020, 심폐소생술 가이드라인 2장 인용)</div></div>
-      <div class="box num"><h3>2025년 심정지 환자 수</h3><div class="big">31,764<small> 명</small></div><div class="sub">약 17분마다 1명 · 매년 3만 명 이상</div><div class="src">질병관리청·소방청 급성심장정지조사 (2026.12.03 발표)</div></div>
-      <div class="box num"><h3>2025년 생존율</h3><div class="big">9.5<small>%</small></div><div class="sub">여전히 10명 중 1명 미만</div><div class="src">질병관리청 급성심장정지조사</div></div>
-      <div class="box"><h3>골든타임 vs 구급대</h3><div class="hb" id="hlEms"></div><div class="src">질병관리청 「가슴 뛰게 하는 4분」 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
       <!-- 시뮬레이션 카드: 잠시 숨김. 다시 보이려면 CFG.showSim 을 true 로 바꾸기 -->
       <div class="box w2 sim simOnly"><h3>첫 제세동까지 걸리는 시간 — 시뮬레이션</h3><div id="hlSim"></div>
         <div class="legend"><span><i style="background:#c3c7d2"></i>AI 없음</span><span><i style="background:#ff5a14"></i>AI 안경</span></div>
@@ -1938,7 +1940,7 @@ function hlKpi(){ if(hlKpiDone) return; hlKpiDone=true; HL.querySelectorAll('#hl
   const step=t=>{ const f=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-f,3); b.textContent=Math.round(n*e).toLocaleString()+suf; if(f<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); }
 document.getElementById('hlTop').addEventListener('click',e=>{ e.stopPropagation(); HL.scrollTo({top:0,behavior:'smooth'}); });
 HL.addEventListener('scroll',()=>{ document.getElementById('hlNav').classList.toggle('scrolled',HL.scrollTop>40); document.getElementById('hlNav').classList.toggle('dk',['hlFeat','hlUse'].some(id=>{ const f=document.getElementById(id).getBoundingClientRect(); return f.top<=40&&f.bottom>40; })); document.getElementById('hlTop').classList.toggle('show',HL.scrollTop>innerHeight*.8);
-  if(document.getElementById('hlKpi').getBoundingClientRect().top<innerHeight*.85) hlKpi(); const r=document.getElementById('hlData').getBoundingClientRect(); if(r.top<innerHeight*.7) hlFill(true); });
+  if(document.getElementById('hlKpi')&&document.getElementById('hlKpi').getBoundingClientRect().top<innerHeight*.85) hlKpi(); const r=document.getElementById('hlData').getBoundingClientRect(); if(r.top<innerHeight*.7) hlFill(true); });
 // 첫 화면: 마우스를 움직이면 그림이 살짝 따라 기울어짐
 const hero=document.getElementById('hlHero'), hlImg=document.getElementById('hlImg');
 hero.addEventListener('pointermove',e=>{ const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
