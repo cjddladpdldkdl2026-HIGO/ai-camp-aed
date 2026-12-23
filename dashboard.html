@@ -200,6 +200,8 @@ footer{margin-top:50px;color:var(--ink3);font-size:12px;text-align:center}
   #seoul{break-inside:auto}
   #seoul .grid,#seoul .tiles{break-inside:avoid}
 }
+/* 시뮬레이션 수치: 근거 보강 뒤 이 줄을 지우면 다시 보여요 */
+.simOnly{display:none!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset=".6" stop-color="#ff9f43"/><stop offset="1" stop-color="#9887ef"/></linearGradient>
@@ -223,15 +225,15 @@ footer{margin-top:50px;color:var(--ink3);font-size:12px;text-align:center}
 
 <!-- 00 SIMULATION -->
 <section class="sec" id="sim">
-  <div class="sh" style="--c:var(--green)"><span class="num">SIM</span><h2>AI 고글이 줄이는 시간 — 시뮬레이션</h2><p>논문 숫자를 단계별로 더한 계산 모델 (실제 실험 아님)</p></div>
-  <div class="grid g3">
+  <div class="sh" style="--c:var(--green)"><span class="num">4분</span><h2>골든타임 4분, 구급대는 평균 약 8분</h2><p>구급대가 오기 전은 현장에 있는 사람의 시간</p></div>
+  <div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
     <div class="card" style="text-align:center"><div class="sub" style="margin:0">골든타임 (심정지 시작부터)</div><div class="big" style="font-size:54px;color:#ff9f43;margin:6px 0">4<span style="font-size:22px">분</span></div><div style="font-size:12.5px;color:var(--ink2)">4분이 넘으면 뇌손상이 시작돼요</div><div class="src"><a href="https://www.kdca.go.kr/bbs/kdca/42/312963/artclView.do">질병관리청 「가슴 뛰게 하는 4분」</a></div></div>
     <div class="card" style="text-align:center"><div class="sub" style="margin:0">구급대 출동 → 현장 도착 (2025년 평균)</div><div class="big" style="font-size:54px;color:#9cc8f8;margin:6px 0">약 8<span style="font-size:22px">분</span></div><div style="font-size:12.5px;color:var(--ink2)">전국 8.0분 · <b>서울 7.5분</b> · 174만 명 이송 기준<br>4분 안에 도착: 전국 <b>18.9%</b>뿐</div><div class="src"><a href="https://www.nfa.go.kr/nfa/releaseinformation/statisticalinformation/main/?boardId=bbs_0000000000000019&mode=view&cntId=81">소방청 2026 119구급서비스 통계연보</a> p.87로 직접 계산 · 신고부터 세면 더 길어요(중앙값 9분, <a href="https://www.emsjournal.org/upload/pdf/kjems-29-1-201.pdf">한국응급구조학회지 2025</a>)</div></div>
-    <div class="card" style="text-align:center"><div class="sub" style="margin:0">AI 고글로 줄어드는 시간</div><div class="big" style="font-size:54px;color:#5ee07a;margin:6px 0">2<span style="font-size:22px">분 27초</span></div><div style="font-size:12.5px;color:var(--ink2)">범위 <b>28초 ~ 4분 27초</b> (가운데 값)</div><div class="src">AED 경보 장치 연구의 약 122초 단축과 비슷한 크기</div></div>
+    <div class="card simOnly" style="text-align:center"><div class="sub" style="margin:0">AI 고글로 줄어드는 시간</div><div class="big" style="font-size:54px;color:#5ee07a;margin:6px 0">2<span style="font-size:22px">분 27초</span></div><div style="font-size:12.5px;color:var(--ink2)">범위 <b>28초 ~ 4분 27초</b> (가운데 값)</div><div class="src">AED 경보 장치 연구의 약 122초 단축과 비슷한 크기</div></div>
   </div>
   <div class="note warn">⚠️ <span>골든타임은 <b>4분</b>인데 구급대는 출동부터만 세도 평균 <b>약 8분</b>, 4분 안에 오는 경우는 <b>5명 중 1명(18.9%)</b>. 나머지 시간은 현장에 있는 사람이 버텨야 해요 → AI 고글이 필요한 이유.</span></div>
 
-  <div class="card" style="margin-top:14px"><h3>배치</h3><div class="sub">환자는 그대로, 제세동기는 80m, 도움자는 그 사이 (환자에서 70m · 제세동기에서 10m)</div>
+  <div class="card simOnly" style="margin-top:14px"><h3>배치</h3><div class="sub">환자는 그대로, 제세동기는 80m, 도움자는 그 사이 (환자에서 70m · 제세동기에서 10m)</div>
     <div class="dist" style="height:96px">
       <div class="rail" style="background:linear-gradient(90deg,var(--red),var(--yellow),var(--green))"></div>
       <div class="pin" style="left:3%;--c:var(--red)"><div class="k">🫀</div><div class="t"><b>환자</b> 0m<br>+ 목격자</div></div>
@@ -239,13 +241,13 @@ footer{margin-top:50px;color:var(--ink3);font-size:12px;text-align:center}
       <div class="pin" style="left:96%;--c:var(--green)"><div class="k">⚡</div><div class="t"><b>제세동기</b> 80m</div></div>
     </div></div>
 
-  <div class="card" style="margin-top:14px"><h3>제세동기를 가지러 출발 → 첫 쇼크까지</h3>
+  <div class="card simOnly" style="margin-top:14px"><h3>제세동기를 가지러 출발 → 첫 쇼크까지</h3>
     <div class="sub"><b>A. AI 없음</b>: 목격자가 위치를 모른 채 혼자 찾으러 감 (왕복 160m, 그동안 압박 끊김) · <b>B. AI 고글</b>: 제세동기가 10m 옆 도움자를 부르고, 고글 화살표로 80m 안내 (목격자는 압박 계속)</div>
     <div class="legend" id="gLeg"></div>
     <div id="gantt"></div>
     <div class="src">근거: 이동 2.3 m/s(1.4~4.0, 스웨덴 GPS) · 헤매는 시간 53~222초(길 안내 무작위 시뮬레이션) · 쇼크 79초(비전문가 120명) · 안내로 늘어남 0~23초(한국 Bang 2020) · <b>고글 쓰는 시간 5~20초는 근거 없는 가정</b> · “중간”의 헤매는 시간 137초는 범위의 단순 가운데 값</div>
   </div>
-  <div class="note key">★ <span><b>AI 고글 쪽은 어느 경우든 약 2분 20초로 거의 일정</b>해요. AI 없음 쪽은 “얼마나 헤매나”에 따라 크게 흔들려요 → 우리 서비스의 효과는 <b>헤매는 시간을 없애는 것</b>. 실제로는 한국 일반인 제세동이 약 1%라서, 많은 경우 차이는 “몇 분”이 아니라 “쇼크 있음 vs 없음”.</span></div>
+  <div class="note key simOnly">★ <span><b>AI 고글 쪽은 어느 경우든 약 2분 20초로 거의 일정</b>해요. AI 없음 쪽은 “얼마나 헤매나”에 따라 크게 흔들려요 → 우리 서비스의 효과는 <b>헤매는 시간을 없애는 것</b>. 실제로는 한국 일반인 제세동이 약 1%라서, 많은 경우 차이는 “몇 분”이 아니라 “쇼크 있음 vs 없음”.</span></div>
 </section>
 
 <!-- 00 SCALE -->

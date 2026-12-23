@@ -579,6 +579,9 @@ body.atBeat #gt{display:none}
 #homeLand .bars.age{height:240px} #homeLand .bars.age .c b{font-size:15px;font-weight:900;margin:0;color:#16181d} #homeLand .bars.age .c em{font-style:normal;font-size:12px;font-weight:700;color:#6b7080;margin-bottom:6px} #homeLand .bars.age .c span{font-size:13px;color:#4a4e5a;white-space:nowrap} #homeLand .bars.age .c i{flex:none}
 #homeLand .define{margin:26px 0 0;padding:20px 24px;border-radius:14px;background:#16181d;color:#fff;font-size:clamp(17px,1.5vw,21px);font-weight:800;line-height:1.55}
 @media (max-width:900px){#homeLand .story{padding:22px 18px} #homeLand .story .two{grid-template-columns:1fr;gap:34px} #homeLand .why b.w{display:block} #homeLand .bars.age{gap:3px} #homeLand .bars.age .c b{font-size:11px} #homeLand .bars.age .c{min-width:0} #homeLand .bars.age .c em{display:none} #homeLand .bars.age .c span{font-size:10px;letter-spacing:-.03em}}
+/* 시뮬레이션 수치: CFG.showSim 이 true 일 때만 보임 */
+body:not(.showSim) .simOnly{display:none!important} body:not(.showSim) #hlKpi{grid-template-columns:repeat(3,1fr)}
+@media (max-width:600px){body:not(.showSim) #hlKpi{grid-template-columns:1fr}}
 /* 기능 설명: 지금은 vs R2U 5단계 */
 #homeLand .feat{background:#0f1116;color:#f3f4f8;min-height:100vh;padding:max(76px,4.5vh) 6vw 3vh;display:flex;flex-direction:column;justify-content:center;word-break:keep-all}
 #homeLand .feat h2,#homeLand .who h2{font-size:clamp(27px,min(3.3vw,6vh),60px);line-height:1.22;margin:0 0 3vh;text-wrap:balance}
@@ -624,7 +627,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 #dots button{all:unset;white-space:nowrap;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink3);font-weight:700;font-size:12.5px;background:rgba(8,12,24,.6)}
 #dots button.on{color:#07101c;background:var(--ink);border-color:var(--ink)}
 #hint kbd{font-family:inherit;padding:1px 6px;border:1px solid var(--line);border-radius:5px;color:var(--ink2)}
-@media (max-width:1300px){#hint{display:none}}
+@media (max-width:1560px){#hint{display:none}}
 #nav.hide{opacity:0;transition:opacity .6s} #nav.hide:hover{opacity:1}
 #loading{position:fixed;inset:0;display:grid;place-items:center;font-size:18px;color:var(--ink2);z-index:9;background:#070a14;transition:opacity .6s}
 </style>
@@ -677,7 +680,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   </section>
   <section class="light" id="hlData">
     <div class="k">DATA</div><h2>우리가 찾은 근거</h2><p class="lead2">공공데이터와 논문에서 찾은 숫자예요. ⚠ 일부는 원문 확인 중이에요.</p>
-    <div class="kpi" id="hlKpi"><div><b data-n="31764">0</b><span>2025년 심정지 환자 (명)</span></div><div><b data-n="16" data-s="분">0</b><span>마다 1명 심장이 멈춤</span></div><div><b data-t="4분 vs 7.5분">4분 vs 7.5분</b><span>골든타임 vs 서울 구급대</span></div><div class="o"><b data-t="2:27">2:27</b><span>R2U로 줄어드는 시간 (시뮬레이션)</span></div></div>
+    <div class="kpi" id="hlKpi"><div><b data-n="31764">0</b><span>2025년 심정지 환자 (명)</span></div><div><b data-n="16" data-s="분">0</b><span>마다 1명 심장이 멈춤</span></div><div><b data-t="4분 vs 7.5분">4분 vs 7.5분</b><span>골든타임 vs 서울 구급대</span></div><div class="o simOnly"><b data-t="2:27">2:27</b><span>R2U로 줄어드는 시간 (시뮬레이션)</span></div></div>
     <div class="story"><div class="stTag">지금 무슨 일이 일어나고 있나</div><h3>매일 87명의 심장이 멈춥니다</h3>
       <div class="two">
         <div><h4>하루 약 87명 중 약 16명은 공공장소에서 쓰러져요</h4>
@@ -702,8 +705,8 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
       <div class="box"><h3>골든타임 vs 구급대</h3><div class="hb" id="hlEms"></div><div class="src">질병관리청 「가슴 뛰게 하는 4분」 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
       <div class="box w2"><h3>숫자로 보는 현실</h3><div class="dns" id="hlDn"></div><div class="src">44.1%·15.4% 서울 공공 AED 23,619대 점검, 2013~2017년(Kim 외, Scientific Reports 2022) · 6.1% 전국 2025년, 질병관리청·소방청 · 46.6% 전국 2016~2021년, 목격되고 일반인 CPR도 받은 성인 중 AED를 쓴 234명(미사용 23.0%, 조건을 맞추면 뚜렷한 차이 없음, Heo 외 2024) · −9% 국내 전국 자료(Ko 외 2020, 심폐소생술 가이드라인 2장 인용)</div></div>
       <div class="box"><h3>생존율 추이</h3><div class="big">9.5%</div><div style="font-size:13px;color:#6b7080">2025 · 여전히 10명 중 1명 미만</div><div class="bars" id="hlSurv" style="height:120px"></div><div class="src">질병관리청 급성심장정지조사</div></div>
-      <!-- 시뮬레이션 카드: 잠시 숨김. 다시 보이려면 hidden 을 지우고 아래 지하철 카드의 style 도 지우기 -->
-      <div class="box w2 sim" hidden><h3>첫 제세동까지 걸리는 시간 — 시뮬레이션</h3><div id="hlSim"></div>
+      <!-- 시뮬레이션 카드: 잠시 숨김. 다시 보이려면 CFG.showSim 을 true 로 바꾸고 아래 지하철 카드의 style 도 지우기 -->
+      <div class="box w2 sim simOnly"><h3>첫 제세동까지 걸리는 시간 — 시뮬레이션</h3><div id="hlSim"></div>
         <div class="legend"><span><i style="background:#c3c7d2"></i>AI 없음</span><span><i style="background:#ff5a14"></i>AI 안경</span></div>
         <div class="src">환자 0m · 도움자 70m · 제세동기 80m · 논문 숫자를 단계별로 더한 계산 모델 (실제 실험 아님)</div></div>
       <div class="box" style="grid-column:1/-1"><h3>서울 지하철 제세동기</h3><div class="big">419<small style="font-size:16px;color:#8a8fa0"> 대</small></div><div style="font-size:13px;color:#6b7080;line-height:1.7">1~8호선 240개 역 · 역당 평균 1.75대<br>법적 의무도, 거리·간격 기준도 없음</div><div class="src">서울교통공사 역별 자동심장충격기 설치 현황 (2026.9)</div></div>
@@ -776,7 +779,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     <div class="promo g" data-i="4"><img src="home_glasses.png?v=r2u" alt=""><div><small>AD · R2U 안경</small><b>눌러서 써 보세요</b><span>길 · 버튼 · 패드 자리를 눈앞에</span></div></div>
     <div class="alert" data-i="1"><i>특보</i><span id="ptAlert">23:04 ○○역 B2 승강장 심정지 발생</span></div>
     <div class="promo a" data-i="3"><img src="home_aed.png" alt=""><div><small>스마트 제세동기</small><b>가장 가까운 사람을 불러요</b><span>119 자동 신고 · 상황실 연결</span></div></div>
-    <div class="wx"><div><small>골든타임</small><b>4:00</b></div><div><small>서울 구급대 평균</small><b>7:30</b></div><div><small>R2U 단축</small><b class="o">2:27</b></div></div>
+    <div class="wx"><div><small>골든타임</small><b>4:00</b></div><div><small>서울 구급대 평균</small><b>7:30</b></div><div class="simOnly"><small>R2U 단축</small><b class="o">2:27</b></div></div>
     <span class="sw" id="hoSw">↺ 깔끔한 시작 화면</span>
    </div>
   </div>
@@ -887,7 +890,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   <div class="sec">03<b>이렇게 작동해요</b></div>
   <div class="card3" id="sCard"><div class="no" id="sNo"></div><h2 id="sT"></h2><p id="sS"></p><div class="ai" id="sAi"></div></div>
   <div class="dots3" id="sSteps"></div>
-  <div id="cmp">
+  <div id="cmp" class="simOnly">
     <h3>첫 제세동까지 걸리는 시간</h3>
     <p>환자 0m · 도움자 70m · 제세동기 80m · 논문 숫자로 계산한 시뮬레이션 (“중간” 경우)</p>
     <div class="row"><div class="lb">AI 없음</div><div class="tr"><i id="cA" style="background:var(--red)"></i></div><div class="v" id="cAv"></div></div>
@@ -937,6 +940,7 @@ const CFG = {
   dispatchDelay: 90,    // 신고→출동 (신고→도착 중앙값 9분 − 출동→도착 7.5분 으로 맞춘 값)
   toPatient: 120,       // 역 도착 → 승강장 환자 곁까지 2분 (가정, 근거 없음)
   presentLimit: 240,    // 상단 골든타임 타이머 (초)
+  showSim: false,       // 시뮬레이션 수치(2분 27초 단축 등) 보이기. 근거 보강 뒤 true 로 바꾸면 전부 다시 나와요
   noAI: 286,            // AI 없음 "중간" 4분 46초
   withAI: 138,          // AI 안경 "중간" 2분 18초
   saveText: '약 2분 27초 단축',
@@ -951,6 +955,8 @@ const CFG = {
     { k:'검증', t:'AR 안경 연구는 아직 0건', p:'일반인 대상 AR 안내 무작위 연구가 없어요. 지하철 계단·밤 시간 자료도 없어요.', f:'→ 마네킹 실험: 첫 제세동까지 시간 · 압박 끊긴 시간 비교' },
   ],
 };
+
+document.body.classList.toggle('showSim',CFG.showSim);
 
 /* ───────── 기본 3D 준비 ───────── */
 const canvas = document.getElementById('c');
@@ -1230,7 +1236,7 @@ STOPS.forEach((s,i)=>{ const b=document.createElement('button'); b.textContent=s
 const PICK=[
   { i:3, k:'01', t:'상황실 화면', d:'119 직원이 보는 대형 화면' },
   { i:4, k:'02', t:'AI 안경 기능', d:'도움자 눈에 보이는 화면' },
-  { i:5, k:'03', t:'작동 설명', d:'단계별 슬라이드 · 시간 비교' },
+  { i:5, k:'03', t:'작동 설명', d:'단계별 슬라이드'+(CFG.showSim?' · 시간 비교':'') },
   { i:6, k:'04', t:'현실적인 문제', d:'한계와 해결 방법' },
 ];
 document.getElementById('pick').innerHTML=PICK.map(p=>`<button data-i="${p.i}"><span class="v">✓ 봤음</span><span class="k">${p.k}</span><span class="t">${p.t}</span><span class="d">${p.d}</span></button>`).join('');
@@ -1288,7 +1294,7 @@ document.getElementById('cards').innerHTML = CFG.issues.map((c,i)=>`<div class="
 const mmss=s=>{ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
 document.getElementById('cAv').textContent=mmss(CFG.noAI); document.getElementById('cBv').textContent=mmss(CFG.withAI);
 document.getElementById('cSave').textContent=CFG.saveText; document.getElementById('cRange').textContent=CFG.rangeText; document.getElementById('cSrc').textContent=CFG.src;
-document.getElementById('endBig').innerHTML = `첫 제세동까지 <b>${CFG.saveText.replace(' 단축','')}</b> 단축 (시뮬레이션 “중간” 경우)<br><span style="font-size:15px;color:var(--ink3)">약 16분마다 1명 · 매년 3만 명 이상의 심정지 — 구급대가 오기 전 시간을 법니다</span>`;
+document.getElementById('endBig').innerHTML = !CFG.showSim ? `약 <b>16분마다 1명</b>, 매년 3만 명 이상의 심정지<br><span style="font-size:15px;color:var(--ink3)">구급대가 오기 전 시간을 법니다</span>` : `첫 제세동까지 <b>${CFG.saveText.replace(' 단축','')}</b> 단축 (시뮬레이션 “중간” 경우)<br><span style="font-size:15px;color:var(--ink3)">약 16분마다 1명 · 매년 3만 명 이상의 심정지 — 구급대가 오기 전 시간을 법니다</span>`;
 
 /* 01 상황실 기록 */
 const LOG=[   // [시각, 말하는 쪽(ai·s119·fld), 내용, 강조]
@@ -1297,7 +1303,7 @@ const LOG=[   // [시각, 말하는 쪽(ai·s119·fld), 내용, 강조]
   [T.alarm,'ai','제세동기 경보 → 가장 가까운 사람 호출 (10m)'],[T.grab,'fld','도움자 응답 · 제세동기 꺼냄'],[T.glasses,'ai','AI 안경 착용 · 상황실 연결됨'],
   [T.glasses+3,'s119','도움자님, 안경 화살표만 따라가세요. 함께 듣고 있어요'],[T.go,'ai','길 안내 시작 · 환자까지 80m'],[43,'ai','계단 통과 · B1 → B2'],
   [T.arrive,'fld','환자 도착 · 제세동기 전원 켬'],[T.call119+CFG.dispatchDelay,'s119','구급대 출동 지령'],[T.pads,'ai','패드 붙일 자리 표시'],[T.pad2,'ai','패드 2장 부착 확인 ✓'],
-  [T.analyze,'ai','심전도 분석 중 · 모두 손 떼세요'],[T.shockBtn,'ai','쇼크 필요 — 주황 버튼 안내'],[T.shock,'fld','첫 쇼크 완료 · 쓰러진 뒤 '+mmss(T.shock),'big'],[T.shock+2,'s119','가슴압박 다시 · 구급대 도착까지 안내 계속']
+  [T.analyze,'ai','심전도 분석 중 · 모두 손 떼세요'],[T.shockBtn,'ai','쇼크 필요 — 주황 버튼 안내'],[T.shock,'fld','첫 쇼크 완료'+(CFG.showSim?' · 쓰러진 뒤 '+mmss(T.shock):''),'big'],[T.shock+2,'s119','가슴압박 다시 · 구급대 도착까지 안내 계속']
 ];
 let logShown=-1;
 const MSTAGE=[ ['CCTV 감지',-2,4.6], ['119 신고',4.6,9.6], ['도움자 호출',9.6,17.5], ['안경 연결',17.5,24.8], ['길 안내',24.8,60], ['쇼크',60,141] ];
@@ -1419,16 +1425,16 @@ const SLIDES=[
   { t:[18,25],  h:'도움자가 AI 안경을 쓰고 제세동기를 들어요', p:'안경이 119 상황실과 연결돼요.', ai:['안경 연결','상황실 연결'], ps:[] },
   { t:[25,60],  h:'안경 속 화살표가 80m 길을 안내해요', p:'계단까지 헤매지 않아요. 그동안 목격자는 압박을 멈추지 않아요.', ai:['거리 · 방향 화살표','바닥 길 표시'], ps:['목격자: 가슴압박 계속'] },
   { t:[60,138], h:'도착 — 안경이 버튼과 패드 자리를 보여 줘요', p:'전원 → 부착부위 확보 → 패드 → 분석 → 쇼크 버튼', ai:['버튼 위치 표시','패드 자리 표시','손 떼기 경고'], ps:['도움자: 표시대로 누르고 붙이기'] },
-  { t:[138,150],h:'첫 쇼크! 쓰러진 뒤 '+mmss(T.shock), p:'이제 압박 박자를 안내하며 구급대를 기다려요.', ai:['압박 박자 110회/분','구급대 진행 알림'], ps:[] },
-  { t:[160,160],cmp:true },
-];
+  { t:[138,150],h:CFG.showSim?'첫 쇼크! 쓰러진 뒤 '+mmss(T.shock):'구급대가 오기 전에 첫 쇼크!', p:'이제 압박 박자를 안내하며 구급대를 기다려요.', ai:['압박 박자 110회/분','구급대 진행 알림'], ps:[] },
+  { t:[160,160],cmp:true },   // 시간 비교 (시뮬레이션)
+].filter(S=>CFG.showSim||!S.cmp);
 document.getElementById('sSteps').innerHTML=SLIDES.map(()=>'<i></i>').join('');
 function showSlide(i){ slide=i; const S=SLIDES[i]; storyT=S.t[0]; playing=true;
   const card=document.getElementById('sCard'), cmp=document.getElementById('cmp');
   card.style.opacity=S.cmp?0:1; cmp.classList.toggle('on',!!S.cmp);
   ['cA','cB'].forEach(id=>document.getElementById(id).style.width=0);
   if(S.cmp) setTimeout(()=>{ document.getElementById('cA').style.width='100%'; document.getElementById('cB').style.width=(CFG.withAI/CFG.noAI*100)+'%'; },250);
-  else { document.getElementById('sNo').textContent=String(i+1).padStart(2,'0')+' / '+String(SLIDES.length-1).padStart(2,'0');
+  else { document.getElementById('sNo').textContent=String(i+1).padStart(2,'0')+' / '+String(SLIDES.filter(x=>!x.cmp).length).padStart(2,'0');
     document.getElementById('sT').textContent=S.h; document.getElementById('sS').textContent=S.p;
     document.getElementById('sAi').innerHTML=S.ai.map(a=>`<span>AI · ${a}</span>`).join('')+S.ps.map(a=>`<span class="p">${a}</span>`).join(''); }
   [...document.getElementById('sSteps').children].forEach((e,j)=>e.classList.toggle('on',j<=i)); }
@@ -1438,7 +1444,7 @@ const slideSpeed=()=>{ const S=SLIDES[slide]; return Math.max(2,(S.t[1]-S.t[0])/
 const HOME_SLIDES=[
   { k:'우리 팀 아이템 01', h:'<em>AI 안경</em>이<br>길과 패드 자리를 보여 줘요', d:'제세동기 보관함 안에 함께 있는 R2U 안경. 쓰면 119와 연결되고, 환자까지 길 · 버튼 · 패드 붙일 자리를 눈앞에 띄워요.', m:[['80m','길 안내'],['7단계','제세동기 안내'],['0초','압박 끊김']] },
   { k:'우리 팀 아이템 02', h:'<em>제세동기</em>가<br>사람을 불러요', d:'쓰러짐을 알아채면 119에 자동 신고하고, 보관함이 울리며 가장 가까운 사람에게 도움을 청해요.', m:[['419대','서울 지하철 AED'],['70%','1대뿐인 역'],['82%','승강장에 없음']] },
-  { k:'R2U 시스템', h:'골든타임 <em>4분</em>,<br>구급대가 오기 전에', d:'제세동기가 부르고, 안경이 안내하고, 119 상황실이 함께 지켜봐요. 첫 제세동까지 약 2분 27초를 줄여요(시뮬레이션).', m:[['16분','마다 1명 심정지'],['7.5분','서울 구급대 평균'],['2:27','단축 (중간 경우)']] },
+  { k:'R2U 시스템', h:'골든타임 <em>4분</em>,<br>구급대가 오기 전에', d:'제세동기가 부르고, 안경이 안내하고, 119 상황실이 함께 지켜봐요.'+(CFG.showSim?' 첫 제세동까지 약 2분 27초를 줄여요(시뮬레이션).':''), m:[['16분','마다 1명 심정지'],['7.5분','서울 구급대 평균'],CFG.showSim?['2:27','단축 (중간 경우)']:['31,764명','2025년 심정지']] },
 ];
 let homeSlide=0, homeTimer=0;
 document.getElementById('hmDots').innerHTML=HOME_SLIDES.map((_,i)=>`<i data-i="${i}"></i>`).join('');
@@ -1453,7 +1459,7 @@ const ROW=[
   { i:SITU, n:'▶ START', t:'상황 영상', d:'밤 11시 지하철, 쓰러짐부터 쇼크까지', ic:'🎬', g:'linear-gradient(135deg,#7a1020,#e8202a)' },
   { i:3, n:'01', t:'상황실 화면', d:'119 직원이 보는 대형 화면', ic:'🖥️', g:'linear-gradient(135deg,#1d1a5c,#6a5cff)' },
   { i:4, n:'02', t:'AI 안경 기능', d:'도움자 눈에 보이는 화면', ic:'👓', g:'linear-gradient(135deg,#0b4a52,#1fb5c2)' },
-  { i:5, n:'03', t:'작동 설명', d:'단계별 슬라이드 · 시간 비교', ic:'📊', g:'linear-gradient(135deg,#5a3a05,#e89a1f)' },
+  { i:5, n:'03', t:'작동 설명', d:'단계별 슬라이드'+(CFG.showSim?' · 시간 비교':''), ic:'📊', g:'linear-gradient(135deg,#5a3a05,#e89a1f)' },
   { i:6, n:'04', t:'현실적인 문제', d:'한계와 해결 방법', ic:'⚖️', g:'linear-gradient(135deg,#3a1a40,#a04dbf)' },
   { i:2, n:'MENU', t:'구획 고르기', d:'숫자와 함께 보는 고르기 화면', ic:'🧭', g:'linear-gradient(135deg,#1c2433,#4a5874)' },
 ];
@@ -1477,7 +1483,7 @@ document.getElementById('ptQ').addEventListener('keydown',e=>e.stopPropagation()
 // 배너 3장 돌리기
 const PT_BAN=[['아무리 바빠도 딱 4분~','심정지, 아예 모르셔도 됩니다!','AI 안경이 <u>길 · 버튼 · 패드 자리</u>까지 알려 줘요','본 화면은 발표용 예시예요 · 눌러서 상황 영상 보기'],
   ['16분마다 1명, 누군가의 심장이 멈춥니다','제세동기가 먼저 사람을 불러요','가장 가까운 사람에게 <u>호출 + 119 자동 신고</u>','2025 심정지 31,764명 · 질병관리청·소방청'],
-  ['구급대 평균 7.5분, 골든타임은 4분','첫 제세동 약 2분 27초 단축','논문 숫자로 계산한 <u>시뮬레이션 “중간” 경우</u>','불리하게 28초 · 유리하게 약 4분 27초']];
+  ['구급대 평균 7.5분, 골든타임은 4분','첫 제세동 약 2분 27초 단축','논문 숫자로 계산한 <u>시뮬레이션 “중간” 경우</u>','불리하게 28초 · 유리하게 약 4분 27초']].filter(b=>CFG.showSim||!b[1].includes('2분 27초'));
 let ptB=0; function ptBanShow(){ const b=PT_BAN[ptB]; document.getElementById('ptBanK').textContent=b[0]; document.getElementById('ptBanT').textContent=b[1];
   document.getElementById('ptBanS').innerHTML=b[2]; document.getElementById('ptBanN').textContent=b[3]; }
 ptBanShow();
@@ -1487,14 +1493,14 @@ const PT_TICK=['R2U · 제세동기가 가장 가까운 사람을 부르고, 안
 let ptA=0, ptT=0, ptClock=0;
 // R2U 스탠드 타일판 (탭 4개 · 쪽 넘김)
 const PT_TILES=[
-  [ ['🎬 상황 영상','쓰러짐 → 쇼크',SITU],['🖥️ 상황실','119 대형 화면',3],['👓 안경 기능','눌러서 써 보기',4],['📊 작동 설명','슬라이드 9장',5],['⚖️ 현실 문제','한계와 해결',6],['🧭 구획 고르기','전체 메뉴',HUB],
+  [ ['🎬 상황 영상','쓰러짐 → 쇼크',SITU],['🖥️ 상황실','119 대형 화면',3],['👓 안경 기능','눌러서 써 보기',4],['📊 작동 설명','슬라이드 '+(CFG.showSim?9:8)+'장',5],['⚖️ 현실 문제','한계와 해결',6],['🧭 구획 고르기','전체 메뉴',HUB],
     ['⚡ 제세동기 호출','가장 가까운 사람',3],['📍 길 안내','화살표 80m',4],['🩹 패드 자리','몸 위에 표시',4],['🚑 구급대 바','신고 → 인계',4],['🛡️ 법 보호','응급의료법 5조의2',6],['🏁 끝 화면','한 줄 정리',END] ],
   [ ['k','419','서울 지하철 AED'],['k','240','서울교통공사 역'],['k','1.75','역당 평균 대수'],['k','70%','1대뿐인 역'],['k','82%','승강장에 없음'],['k','44','지하 3~5층 대수'],
     ['👓 R2U 안경','카메라·스피커',4],['⚡ 스마트 보관함','경보등·호출',3],['📞 119 연결','영상·위치',3],['🔋 원격 관리','배터리·패드',6],['🔒 개인정보','응급 때만 전송',6],['📦 함께 보관','안경 + 제세동기',4] ],
   [ ['k','31,764','2025 심정지'],['k','16분','마다 1명'],['k','4분','골든타임'],['k','7.5분','서울 구급대'],['k','18.9%','4분 안 도착'],['k','1%','일반인 제세동'],
     ['k','2.3m/s','호출된 사람 속도'],['k','79초','도착→첫 쇼크'],['k','53~222초','헤매는 시간'],['k','0~23초','안내로 늘어남'],['k','0초','둘이면 압박 끊김'],['k','0건','AR 무작위 연구'] ],
-  [ ['k','2:27','첫 제세동 단축'],['k','28초','불리한 경우'],['k','4:27','유리한 경우'],['k','2:18','AI 안경 쪽 시간'],['k','4:46','AI 없음 (중간)'],['k','0초','압박 끊김'],
-    ['📊 시간 비교','슬라이드 마지막 장',5],['🧪 검증 계획','마네킹 실험',6],['📈 근거 대시보드','숫자 · 출처',-1],['🎬 다시 보기','상황 영상',SITU],['🖥️ 상황실','실시간 화면',3],['🏁 끝','정리',END] ],
+  [ ...(CFG.showSim?[['k','2:27','첫 제세동 단축'],['k','28초','불리한 경우'],['k','4:27','유리한 경우'],['k','2:18','AI 안경 쪽 시간'],['k','4:46','AI 없음 (중간)'],['k','0초','압박 끊김'],
+    ['📊 시간 비교','슬라이드 마지막 장',5]]:[['📊 작동 설명','슬라이드 8장',5]]),['🧪 검증 계획','마네킹 실험',6],['📈 근거 대시보드','숫자 · 출처',-1],['🎬 다시 보기','상황 영상',SITU],['🖥️ 상황실','실시간 화면',3],['🏁 끝','정리',END] ],
 ];
 let ptTab=0, ptPg=0;
 function ptGrid(){ const page=PT_TILES[(ptTab+ptPg)%PT_TILES.length];
@@ -1508,7 +1514,7 @@ document.getElementById('ptPrev').onclick=e=>{ e.stopPropagation(); ptPg=(ptPg+P
 document.getElementById('ptNext').onclick=e=>{ e.stopPropagation(); ptPg=(ptPg+1)%PT_TILES.length; ptGrid(); };
 ptGrid();
 // 원형 그래프
-const PT_DN=[[70,'제세동기 1대뿐인<br>서울 지하철역','서울교통공사 2026.9','#ff5a14'],[82,'승강장에<br>제세동기 없는 역','같은 자료 · 근사치','#f2a900'],[18.9,'구급대가<br>4분 안에 도착','소방청 2026 통계연보','#2b6cd3'],[1,'한국 일반인<br>제세동 비율','대구 연구 · 전국 아님','#e5383b'],[48,'AI 안경으로 줄어든<br>첫 제세동 시간 비율','2:18 ÷ 4:46 (시뮬레이션)','#1fa37a']];
+const PT_DN=[[70,'제세동기 1대뿐인<br>서울 지하철역','서울교통공사 2026.9','#ff5a14'],[82,'승강장에<br>제세동기 없는 역','같은 자료 · 근사치','#f2a900'],[18.9,'구급대가<br>4분 안에 도착','소방청 2026 통계연보','#2b6cd3'],[1,'한국 일반인<br>제세동 비율','대구 연구 · 전국 아님','#e5383b'],[48,'AI 안경으로 줄어든<br>첫 제세동 시간 비율','2:18 ÷ 4:46 (시뮬레이션)','#1fa37a']].filter(d=>CFG.showSim||d[0]!==48);
 const DC=2*Math.PI*44;
 document.getElementById('ptDonuts').innerHTML=PT_DN.map(d=>`<div class="dn"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="44"/><circle class="fg" cx="52" cy="52" r="44" stroke="${d[3]}" stroke-dasharray="${DC}" stroke-dashoffset="${DC}" data-v="${d[0]}"/><text x="52" y="58">${d[0]}%</text></svg><div class="l">${d[1]}</div><div class="s">${d[2]}</div></div>`).join('');
 function ptDonutsFill(on){ document.querySelectorAll('#ptDonuts .fg').forEach(c=>c.setAttribute('stroke-dashoffset', on ? DC*(1-(+c.dataset.v)/100) : DC)); }
@@ -1554,7 +1560,7 @@ function featKey(d){ if(homeStyle!=='land') return false;
 function openFeat(i){ go(HOME); setHomeStyle('land'); showFeat(i); hlTo('hlFeat',{behavior:'instant'}); }
 const ICONS={play:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>',mon:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 3 2 4-4"/></svg>',gls:'<svg viewBox="0 0 24 24"><circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M10.5 13h3M3.5 12L5 7M20.5 12L19 7"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>',scale:'<svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14M5 8l-3 6a3 3 0 006 0zM19 8l-3 6a3 3 0 006 0z"/></svg>'};
 const HL_CARDS=[[SITU,'00','상황 영상','밤 11시 지하철, 쓰러짐부터 첫 쇼크까지','play','linear-gradient(160deg,#ff6a3d,#c81d2a)'],[3,'01','상황실 화면','119 직원이 보는 대형 관제 화면','mon','linear-gradient(160deg,#6a5cff,#24206e)'],
-  [4,'02','AI 안경 기능','눌러서 써 보는 안경 · 기능 슬라이드','gls','linear-gradient(160deg,#22c7d6,#0b4a5c)'],[5,'03','작동 설명','단계별 슬라이드와 시간 비교','chart','linear-gradient(160deg,#ffb547,#a35a00)'],[6,'04','현실적인 문제','한계와 해결 방법','scale','linear-gradient(160deg,#c05ee0,#45175c)']];
+  [4,'02','AI 안경 기능','눌러서 써 보는 안경 · 기능 슬라이드','gls','linear-gradient(160deg,#22c7d6,#0b4a5c)'],[5,'03','작동 설명','단계별 슬라이드'+(CFG.showSim?'와 시간 비교':'로 보는 구조 과정'),'chart','linear-gradient(160deg,#ffb547,#a35a00)'],[6,'04','현실적인 문제','한계와 해결 방법','scale','linear-gradient(160deg,#c05ee0,#45175c)']];
 document.getElementById('hlCards').innerHTML=HL_CARDS.map(c=>`<button data-i="${c[0]}" style="--g:${c[5]}"><span class="n">${c[1]}</span><span class="t">${c[2]}</span><span class="d">${c[3]}</span><span class="ic">${ICONS[c[4]]}</span><span class="go">보기 →</span></button>`).join('');
 document.querySelectorAll('#hlCards button').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); go(+b.dataset.i); }));
 const YEARS=[[2020,31652],[2021,33235],[2022,35018],[2023,33586],[2024,33034],[2025,31764]];
