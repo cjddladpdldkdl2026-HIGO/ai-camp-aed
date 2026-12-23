@@ -2189,5 +2189,32 @@ if(q.has('ms') && STOPS[cur].id==='monitor'){ monGo(+q.get('ms')); if(q.has('mt'
 document.getElementById('loading').style.opacity=0; setTimeout(()=>document.getElementById('loading').remove(),700);
 requestAnimationFrame(frame);
 </script>
+<!-- 로고 누르면 소개 영상(30초) 전체 화면 재생 · 끝나면 1초 검은 화면 뒤 자동으로 닫힘 · ✕ / Esc 로 닫기 -->
+<style>
+#homeLand .nav .lg{cursor:pointer}
+#introVid{position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center}
+#introVid video{width:100%;height:100%;object-fit:contain;background:#000}
+#introVid button{position:absolute;top:18px;right:20px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:48px;cursor:pointer;backdrop-filter:blur(6px)}
+#introVid button:hover{background:rgba(255,255,255,.3)}
+</style>
+<script>
+(function(){
+  const logo=document.querySelector('#hlNav .lg'); if(!logo) return;
+  let box=null;
+  function close(){ if(!box) return; const b=box; box=null; document.removeEventListener('keydown',key,true);
+    if(document.fullscreenElement===b) document.exitFullscreen().catch(()=>{}); b.querySelector('video').pause(); b.remove(); }
+  function key(e){ if(!box) return; e.stopPropagation(); if(e.key==='Escape'){ e.preventDefault(); close(); } else if(e.key===' '){ e.preventDefault(); const v=box.querySelector('video'); v.paused?v.play():v.pause(); } }
+  logo.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); if(box) return;
+    box=document.createElement('div'); box.id='introVid';
+    box.innerHTML='<video src="video/r2u_intro.mp4" playsinline autoplay></video><button type="button" aria-label="닫기">✕</button>';
+    document.body.appendChild(box);
+    const v=box.querySelector('video'); v.addEventListener('ended',()=>{ v.style.visibility='hidden'; const b0=box; setTimeout(()=>{ if(box===b0) close(); },1000); }); v.play().catch(()=>{});
+    box.querySelector('button').addEventListener('click',close);
+    document.addEventListener('keydown',key,true);
+    if(box.requestFullscreen) box.requestFullscreen().catch(()=>{});
+  });
+  document.addEventListener('fullscreenchange',()=>{ if(box && !document.fullscreenElement && box.dataset.fs) close(); if(box && document.fullscreenElement===box) box.dataset.fs=1; });
+})();
+</script>
 </body>
 </html>
