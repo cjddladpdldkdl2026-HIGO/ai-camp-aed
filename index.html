@@ -599,7 +599,7 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
 #homeLand .tip small{display:block;margin-top:12px;font-size:11.5px;line-height:1.5;color:#b9bdca}
 @media (max-width:900px){#homeLand .grid2{grid-template-columns:minmax(0,1fr)} #homeLand .box.w2{grid-column:auto} #homeLand .dns{flex-wrap:wrap;justify-content:flex-start;gap:18px 0} #homeLand .dn2{flex:0 0 50%} #homeLand .dn2:nth-child(even) .tip{left:auto;right:0}}
 /* 발표용 큰 말풍선: 뒤쪽 심사위원도 읽을 수 있게. 위쪽 자리가 모자라면 .dn 이 붙어 아래로 열림 */
-@media (min-width:901px){#homeLand .dn2:nth-child(n+4) .tip{left:auto;right:0} #homeLand .dn2:nth-child(4) .tip{left:-150%;right:auto}
+@media (min-width:901px){#homeLand .dn2:nth-child(n+4) .tip{left:auto;right:0}
 #homeLand .tip{width:min(600px,46vw);padding:28px 32px;border-radius:22px;bottom:calc(100% + 14px)}
 #homeLand .dn2.has::before{width:22px;height:22px;margin-left:-11px}
 #homeLand .tip strong{font-size:clamp(23px,2vw,30px);margin-bottom:16px;letter-spacing:-.02em}
@@ -608,6 +608,7 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
 #homeLand .tip .m{font-size:clamp(20px,1.7vw,25px);line-height:1.45;margin-bottom:14px}
 #homeLand .tip small{font-size:clamp(16px,1.25vw,19px);margin-top:20px;color:#d3d6e0}
 #homeLand .dn2.has.dn .tip{bottom:auto;top:calc(100% + 14px)} #homeLand .dn2.has.dn::before{bottom:auto;top:calc(100% + 4px)}}
+@media (min-width:901px){#homeLand #hlDn .dn2 svg{max-width:150px}}
 #homeLand .dn2 text.ax{font-size:10.5px;font-weight:700;fill:#6b7080}
 #homeLand .dn2 .l em{display:block;margin-top:3px;font-style:normal;font-size:11.5px;color:#6b7080}
 #homeLand .hb{margin-top:14px} #homeLand .hb .r{display:grid;grid-template-columns:118px 1fr 58px;gap:10px;align-items:center;margin:10px 0;font-size:13.5px;font-weight:700;color:#4a4e5a}
@@ -882,7 +883,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     <div class="grid2">
       <div class="box w2"><h3>연도별 심정지 환자 수</h3><div class="big">31,764<small style="font-size:16px;color:#8a8fa0"> 명 (2025)</small></div><div style="font-size:13px;color:#6b7080">약 17분마다 1명 · 매년 3만 명 이상</div><div class="bars" id="hlYear"></div><div class="src">질병관리청·소방청 급성심장정지조사 (2026.12.03 발표)</div></div>
       <div class="box"><h3>골든타임 vs 구급대</h3><div class="hb" id="hlEms"></div><div class="src">질병관리청 「가슴 뛰게 하는 4분」 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
-      <div class="box w2"><h3>숫자로 보는 현실</h3><div class="dns" id="hlDn"></div><div class="src">44.1%·15.4% 서울 공공 AED 23,619대 점검, 2013~2017년(Kim 외, Scientific Reports 2022) · 56.8% 경기도 한 도시 아파트 주민 308명 조사, 2023~2024년(한국응급구조학회지 28권 3호, 전국 통계 아님) · 43.3% 교육받지 않은 대학생 30명 마네킹 실험(Bang 외 2020) · 6.1% 전국 2025년, 질병관리청·소방청 · −9% 국내 전국 자료(Ko 외 2020, 심폐소생술 가이드라인 2장 인용)</div></div>
+      <div class="box w2"><h3>숫자로 보는 현실</h3><div class="dns" id="hlDn"></div><div class="src">56.8% 경기도 한 도시 아파트 주민 308명 조사, 2023~2024년(한국응급구조학회지 28권 3호, 전국 통계 아님) · 43.3% 교육받지 않은 대학생 30명 마네킹 실험(Bang 외 2020) · 6.1% 전국 2025년, 질병관리청·소방청 · −9% 국내 전국 자료(Ko 외 2020, 심폐소생술 가이드라인 2장 인용)</div></div>
       <div class="box"><h3>생존율 추이</h3><div class="big">9.5%</div><div style="font-size:13px;color:#6b7080">2025 · 여전히 10명 중 1명 미만</div><div class="bars" id="hlSurv" style="height:120px"></div><div class="src">질병관리청 급성심장정지조사</div></div>
       <!-- 시뮬레이션 카드: 잠시 숨김. 다시 보이려면 CFG.showSim 을 true 로 바꾸고 아래 지하철 카드의 style 도 지우기 -->
       <div class="box w2 sim simOnly"><h3>첫 제세동까지 걸리는 시간 — 시뮬레이션</h3><div id="hlSim"></div>
@@ -1858,8 +1859,7 @@ const YEARS=[[2020,31652],[2021,33235],[2022,35018],[2023,33586],[2024,33034],[2
 document.getElementById('hlYear').innerHTML=YEARS.map(y=>`<div class="c${y[0]===2025?'':' dim'}"><b>${y[1].toLocaleString()}</b><i data-h="${(y[1]-28000)/(36000-28000)*100}"></i><span>${y[0]}</span></div>`).join('');
 document.getElementById('hlSurv').innerHTML=[[2023,8.6],[2024,9.2],[2025,9.5]].map(y=>`<div class="c${y[0]===2025?'':' dim'}"><b>${y[1]}%</b><i data-h="${y[1]/10*100}"></i><span>${y[0]}</span></div>`).join('');
 document.getElementById('hlEms').innerHTML=[['골든타임','4분',4,'#ff5a14'],['서울 구급대','7.5분',7.5,'#9aa0b2'],['전국 구급대','8.0분',8,'#c3c7d2']].map(r=>`<div class="r"><span>${r[0]}</span><div class="tr"><i data-w="${r[2]/8*100}" style="background:${r[3]}"></i></div><b>${r[1]}</b></div>`).join('')+'<div style="font-size:13px;color:#6b7080;margin-top:6px">4분 안에 오는 경우는 <b style="color:#ff5a14">18.9%</b> (5명 중 1명)</div>';
-const AED_NOTE='한 대에 이유가 여러 개일 수 있어 합이 100%를 넘어요.<br>서울 공공 AED 23,619대 점검, 2013~2017년';
-const HL_DN=[[44.1,'24시간 이용은<br>안 되는 AED','#ff5a14',['24시간 이용이 안 되는 이유',[['24시간 들어갈 수 없는 곳에 있음',75.3],['패드가 유효하지 않음',29.3],['기기 고장',7.8],['배터리 문제',6.5]],AED_NOTE,'이유 보기']],[15.4,'바로<br>못 쓰는 AED','#ffb547',['바로 못 쓰는 이유',[['패드가 유효하지 않음',83.7],['기기 고장',22.1],['배터리 문제',17.2]],AED_NOTE,'이유 보기']],
+const HL_DN=[
   [56.8,'단지 안 AED 위치를<br>모르는 주민<em>경기도 한 도시 조사</em>','#8b5cf6',['우리 단지 AED, 어디 있는지 아세요?',[['위치를 모름 (175명)',56.8],['위치를 앎 (133명)',43.2]],'아파트 10개 단지 주민 308명 조사, 2023~2024년. 경기도 한 도시의 결과라 전국 통계가 아니에요.<br>한국응급구조학회지 28권 3호(2024)','자세히 보기']],
   [43.3,'안내 없이 붙인 패드,<br>위치가 틀린 비율<em>대학생 마네킹 실험</em>','#1fa37a',['눈으로 보며 안내하면 덜 틀려요',[['안내 없음 (30명 중 13명)',43.3],['음성통화 안내 (30명 중 8명)',26.7],['영상통화 안내 (30명 중 1명)',3.3]],'패드를 틀린 위치에 붙인 비율이에요. 다만 전기충격까지 걸린 시간은 영상 안내가 106.7초로, 안내 없음 84.2초보다 길었어요.<br>교육받지 않은 대학생 90명, Bang 외(2020)','비교 보기']],
   [6.1,'일반인 CPR이<br>없을 때 생존율','#3b5bdb',['일반인 CPR 여부에 따른 생존율',[['CPR을 했을 때',15.0],['CPR이 없었을 때',6.1]],'환자 상태가 서로 다른 두 집단을 비교한 값이라, 차이가 모두 CPR 효과는 아니에요.<br>전국 2025년, 질병관리청·소방청','비교 보기']],
