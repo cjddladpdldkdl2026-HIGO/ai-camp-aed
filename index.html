@@ -247,6 +247,27 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #hud .hcard p{margin:0;font-size:14px;line-height:1.55;color:#bfeff5}
 #hud .hdots{position:absolute;left:5vw;top:calc(30vh - 16px);display:flex;gap:5px}
 #hud .hdots i{width:22px;height:4px;border-radius:4px;background:rgba(255,255,255,.18)} #hud .hdots i.on{background:#ffd23a}
+#hud .fnShow{position:absolute;inset:0;z-index:5;background:#000;opacity:0;pointer-events:none;transition:opacity .45s}
+#hud.img .fnShow{opacity:1}
+body.fnImg #gt{left:14px;top:10px;transform:none;animation:none;padding:4px 12px} body.fnImg #gt .n{font-size:20px} #hud.img .hcard,#hud.img .hdots{display:none}
+#hud .fnL{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .6s ease}
+#hud .fnL.on{opacity:1}
+#hud .fnL img{width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,50%) var(--oy,50%)}
+#hud .fnL.on img{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.11)}}
+#hud .fcap{position:absolute;left:3.5vw;top:31vh;max-width:min(380px,30vw);padding:14px 18px;border-radius:14px;background:rgba(8,12,24,.78);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff;text-shadow:none;animation:fcIn .6s cubic-bezier(.22,1,.36,1) both}
+#hud .fcap .no{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.12em;color:#ff8a3d}
+#hud .fcap b{display:block;font-size:22px;font-weight:900;margin:4px 0 4px;letter-spacing:-.01em} #hud .fcap p{margin:0;font-size:13.5px;line-height:1.55;color:#cfd6e8}
+@keyframes fcIn{from{opacity:0;transform:translateX(-24px)}}
+#hud .fdots{position:absolute;left:3.5vw;top:calc(31vh - 16px);display:flex;gap:5px} #hud .fdots i{width:22px;height:4px;border-radius:4px;background:rgba(255,255,255,.25)} #hud .fdots i.on{background:#ff8a3d}
+#hud .fnFx{position:absolute;inset:0;pointer-events:none}
+#hud .detBox{position:absolute;border:2.5px solid #ff3b3b;border-radius:6px;box-shadow:0 0 18px rgba(255,59,59,.7);animation:det 1s ease-in-out infinite}
+#hud .detBox span{position:absolute;left:-2px;top:-26px;white-space:nowrap;font-size:13px;font-weight:900;color:#fff;background:#ff3b3b;padding:3px 8px;border-radius:5px}
+@keyframes det{50%{box-shadow:0 0 30px rgba(255,59,59,1)}}
+#hud .ring2{position:absolute;width:40px;height:40px;margin:-20px;border-radius:50%;border:3px solid rgba(255,160,40,.9);animation:ring2 1.4s ease-out infinite}
+#hud .ring2.b{animation-delay:.7s}
+@keyframes ring2{from{transform:scale(.5);opacity:1}to{transform:scale(6);opacity:0}}
+#hud .callTag{position:absolute;white-space:nowrap;font-size:14px;font-weight:900;color:#fff;background:rgba(255,120,20,.92);padding:6px 12px;border-radius:999px;animation:blink 1.1s infinite}
 #hud .hl{box-shadow:0 0 0 3px #ffd23a,0 0 26px rgba(255,210,58,.65)!important}
 /* 02 첫 장면: 떠 있는 3D 안경 */
 #gIntro{background:radial-gradient(ellipse 55% 60% at 50% 48%,rgba(7,10,20,.35),rgba(7,10,20,.88) 75%)}
@@ -466,8 +487,7 @@ body.atBeat #gt{display:none}
 #homeLand .nav{position:sticky;top:0;z-index:10;height:0;overflow:visible;display:flex;align-items:center;padding:0 4vw;gap:26px;font-size:15px;font-weight:700}
 #homeLand .nav::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(20,24,40,.06);opacity:0;transition:opacity .3s;z-index:-1}
 #homeLand .nav.scrolled::before{opacity:1}
-#homeLand .nav>*{position:relative;top:32px}
-#homeLand .nav.dk::before{background:rgba(15,17,22,.92);box-shadow:none} #homeLand .nav.dk a{color:#dfe2ea} #homeLand .nav.dk .pl{background:#fff;color:#16181d!important}
+#homeLand .nav>*{position:relative;top:32px;transform:translateY(-50%)}
 #homeLand .nav .lg{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:900;color:#ff5a14;margin-right:auto}
 #homeLand .nav .lg svg{width:34px;height:18px}
 #homeLand .nav a{color:#3a3d46;cursor:pointer;text-decoration:none} #homeLand .nav a:hover{color:#ff5a14}
@@ -535,19 +555,6 @@ body.atBeat #gt{display:none}
 #homeLand .dn2{text-align:center;flex:1} #homeLand .dn2 svg{width:100%;max-width:120px}
 #homeLand .dn2 .bg{fill:none;stroke:#eef0f4;stroke-width:11} #homeLand .dn2 .fg{fill:none;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.5s cubic-bezier(.22,1,.36,1)}
 #homeLand .dn2 text{font-size:17px;font-weight:900;text-anchor:middle;fill:#16181d} #homeLand .dn2 .l{font-size:12.5px;font-weight:700;color:#4a4e5a;line-height:1.35;margin-top:4px}
-/* 이유 말풍선 (마우스 올리기 · 키보드 · 터치) */
-#homeLand .dn2.has{position:relative;cursor:help;outline:none;border-radius:14px} #homeLand .dn2.has:focus-visible{box-shadow:0 0 0 2px #ff5a14}
-#homeLand .dn2 .more{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:#f0f1f5;font-size:11.5px;font-weight:800;color:#5a5f6e;white-space:nowrap}
-#homeLand .dn2.has:is(:hover,:focus) .more{background:#16181d;color:#fff}
-#homeLand .tip{position:absolute;z-index:5;left:0;bottom:calc(100% + 10px);width:290px;max-width:66vw;box-sizing:border-box;padding:16px 18px;border-radius:14px;background:#16181d;color:#fff;text-align:left;word-break:keep-all;box-shadow:0 14px 34px rgba(20,24,40,.28);visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .16s,transform .16s,visibility .16s;pointer-events:none}
-#homeLand .dn2.has::before{content:"";position:absolute;z-index:6;left:50%;bottom:calc(100% + 4px);width:14px;height:14px;margin-left:-7px;background:#16181d;transform:rotate(45deg);visibility:hidden;opacity:0;transition:opacity .16s;pointer-events:none}
-#homeLand .dn2.has:is(:hover,:focus) .tip,#homeLand .dn2.has:is(:hover,:focus)::before{visibility:visible;opacity:1} #homeLand .dn2.has:is(:hover,:focus) .tip{transform:none}
-#homeLand .tip strong{display:block;font-size:14.5px;font-weight:900;margin-bottom:10px}
-#homeLand .tip .rs{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13px;font-weight:700;margin-top:8px} #homeLand .tip .rs u{grid-column:1/-1;height:5px;border-radius:3px;background:rgba(255,255,255,.16);text-decoration:none;overflow:hidden} #homeLand .tip .rs u i{display:block;height:100%;border-radius:3px;background:color-mix(in srgb,var(--c) 70%,#fff)}
-#homeLand .tip small{display:block;margin-top:12px;font-size:11.5px;line-height:1.5;color:#b9bdca}
-@media (max-width:900px){#homeLand .grid2{grid-template-columns:minmax(0,1fr)} #homeLand .box.w2{grid-column:auto} #homeLand .dns{flex-wrap:wrap;justify-content:flex-start;gap:18px 0} #homeLand .dn2{flex:0 0 50%} #homeLand .dn2:nth-child(even) .tip{left:auto;right:0}}
-@media (min-width:901px){#homeLand .dn2:nth-child(n+4) .tip{left:auto;right:0}}
-#homeLand .dn2 .l em{display:block;margin-top:3px;font-style:normal;font-size:11.5px;color:#6b7080}
 #homeLand .hb{margin-top:14px} #homeLand .hb .r{display:grid;grid-template-columns:118px 1fr 58px;gap:10px;align-items:center;margin:10px 0;font-size:13.5px;font-weight:700;color:#4a4e5a}
 #homeLand .hb .tr{height:18px;border-radius:9px;background:#f0f1f5;overflow:hidden} #homeLand .hb .tr i{display:block;height:100%;width:0;border-radius:9px;transition:width 1.3s cubic-bezier(.22,1,.36,1)}
 #homeLand .hb .r b{text-align:right;font-variant-numeric:tabular-nums}
@@ -557,60 +564,6 @@ body.atBeat #gt{display:none}
 #homeLand .sim .pair .tr i{display:block;height:100%;width:0;border-radius:7px;transition:width 1.3s cubic-bezier(.22,1,.36,1)}
 #homeLand .sim .pair em{font-style:normal;font-size:11.5px;font-weight:800;color:#8a8fa0;margin-left:6px}
 #homeLand .legend{display:flex;gap:14px;font-size:12px;font-weight:700;color:#6b7080;margin-top:8px} #homeLand .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-/* 근거 맨 위: 현상 정의 · 문제 정의 그래프 */
-#homeLand .story{background:#fff;border:1px solid #e8e9ef;border-radius:20px;padding:28px 30px;margin-bottom:16px;box-shadow:0 2px 10px rgba(20,24,40,.04)}
-#homeLand .story{word-break:keep-all} #homeLand .story .stTag{font-size:13px;font-weight:800;color:#6b7080}
-#homeLand .story h3{margin:4px 0 22px;font-size:clamp(24px,2.4vw,32px);font-weight:900;letter-spacing:-.03em}
-#homeLand .story h4{margin:0 0 12px;font-size:16px;font-weight:800;line-height:1.45;color:#16181d}
-#homeLand .story .src{font-size:12px;line-height:1.6;color:#6b7080;margin-top:20px}
-#homeLand .story .two{display:grid;grid-template-columns:1fr 1.25fr;gap:48px}
-#homeLand .tl{display:grid;grid-template-columns:4fr 5fr;gap:2px;margin-top:8px}
-#homeLand .tl.day{grid-template-columns:minmax(0,18.7fr) minmax(0,81.3fr)} #homeLand .tl.day p{white-space:nowrap}
-#homeLand .tl .seg{height:44px;background:#f0f1f5;overflow:hidden} #homeLand .tl .seg:first-child{border-radius:8px 0 0 8px} #homeLand .tl .seg:nth-child(2){border-radius:0 8px 8px 0}
-#homeLand .tl .seg i{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
-#homeLand .tl p{margin:10px 0 0;font-size:14px;line-height:1.5;color:#4a4e5a} #homeLand .tl p b{display:block;font-size:22px;font-weight:900;color:#16181d}
-#homeLand .tl .end{text-align:right}
-#homeLand .tlAx{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#6b7080;margin-top:20px}
-#homeLand .why{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 20px} #homeLand .why+.why{margin-top:26px}
-#homeLand .why b.w{font-size:22px;font-weight:900;color:#16181d;margin-right:12px} #homeLand .why span{font-size:15px;font-weight:700;color:#4a4e5a} #homeLand .why .v{font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:#16181d}
-#homeLand .why .tr{grid-column:1/-1;height:28px;border-radius:8px;background:#f0f1f5;overflow:hidden} #homeLand .why .tr i{display:block;height:100%;width:0;border-radius:8px;background:#ff5a14;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
-#homeLand .why small{grid-column:1/-1;font-size:13px;color:#6b7080}
-#homeLand .story .key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;font-weight:800;color:#3a3d46} #homeLand .story .key i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-1px}
-#homeLand .bars.age{height:240px} #homeLand .bars.age .c b{font-size:15px;font-weight:900;margin:0;color:#16181d} #homeLand .bars.age .c em{font-style:normal;font-size:12px;font-weight:700;color:#6b7080;margin-bottom:6px} #homeLand .bars.age .c span{font-size:13px;color:#4a4e5a;white-space:nowrap} #homeLand .bars.age .c i{flex:none}
-#homeLand .define{margin:26px 0 0;padding:20px 24px;border-radius:14px;background:#16181d;color:#fff;font-size:clamp(17px,1.5vw,21px);font-weight:800;line-height:1.55}
-@media (max-width:900px){#homeLand .story{padding:22px 18px} #homeLand .story .two{grid-template-columns:1fr;gap:34px} #homeLand .why b.w{display:block} #homeLand .bars.age{gap:3px} #homeLand .bars.age .c b{font-size:11px} #homeLand .bars.age .c{min-width:0} #homeLand .bars.age .c em{display:none} #homeLand .bars.age .c span{font-size:10px;letter-spacing:-.03em}}
-/* 시뮬레이션 수치: CFG.showSim 이 true 일 때만 보임 */
-body:not(.showSim) .simOnly{display:none!important} body:not(.showSim) #hlKpi{grid-template-columns:repeat(3,1fr)}
-@media (max-width:600px){body:not(.showSim) #hlKpi{grid-template-columns:1fr}}
-/* 기능 설명: 지금은 vs R2U 5단계 */
-#homeLand .feat{background:#0f1116;color:#f3f4f8;min-height:100vh;padding:max(76px,4.5vh) 6vw 3vh;display:flex;flex-direction:column;justify-content:center;word-break:keep-all}
-#homeLand .feat h2,#homeLand .who h2{font-size:clamp(27px,min(3.3vw,6vh),60px);line-height:1.22;margin:0 0 3vh;text-wrap:balance}
-#homeLand .ftTabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:2.6vh}
-#homeLand .ftTabs button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 2px 4px;border-top:4px solid #343946;font-size:clamp(16px,1.5vw,24px);font-weight:800;color:#9aa0b2;transition:color .2s,border-color .2s}
-#homeLand .ftTabs button.done{border-color:#8f3a16} #homeLand .ftTabs button.on{border-color:#ff5a14;color:#fff} #homeLand .ftTabs button:hover{color:#fff} #homeLand .ftTabs button:focus-visible{outline:2px solid #ff5a14;outline-offset:4px}
-#homeLand .ftBody{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:4vw;align-items:center}
-#homeLand .ftStage{position:relative;height:min(58vh,37vw);border-radius:18px;overflow:hidden;background:#171b22}
-#homeLand .ftV{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s} #homeLand .ftV.on{opacity:1;visibility:visible}
-#homeLand .ftV>img,#homeLand .ftV>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#homeLand .ftCap{position:absolute;left:16px;top:16px;z-index:2;padding:7px 13px;border-radius:8px;background:rgba(10,12,17,.82);color:#fff;font-size:clamp(13px,1.05vw,17px);font-weight:700}
-#homeLand .ftSay{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;padding:14px 18px;border-radius:12px;background:rgba(10,12,17,.86);color:#fff;font-size:clamp(16px,1.5vw,25px);font-weight:800;line-height:1.4}
-#homeLand .ftGo{position:absolute;right:16px;top:16px;z-index:2;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end} #homeLand .ftGo span{padding:7px 12px;border-radius:8px;background:rgba(10,12,17,.82);color:#c6cbd8;font-size:clamp(13px,1.05vw,17px);font-weight:700} #homeLand .ftGo .now{background:#e8202e;color:#fff}
-#homeLand .ftLive{display:grid;grid-template-columns:1.1fr 1fr} #homeLand .ftLive .cam{position:relative;overflow:hidden} #homeLand .ftLive .cam svg{position:absolute;inset:0;width:100%;height:100%}
-#homeLand .ftLive dl{margin:0;padding:0 clamp(16px,2vw,34px);display:flex;flex-direction:column;justify-content:center;gap:2.2vh;background:#1d222b} #homeLand .ftLive dt{font-size:clamp(13px,1.05vw,17px);font-weight:700;color:#9aa0b2} #homeLand .ftLive dd{margin:2px 0 0;font-size:clamp(16px,1.6vw,27px);font-weight:900;color:#fff;line-height:1.3}
-#homeLand .ftTx dt{font-size:clamp(15px,1.2vw,20px);font-weight:800} #homeLand .ftTx dl{margin:0}
-#homeLand .ftTx .o dt,#homeLand .ftTx .o dd{color:#9aa0b2} #homeLand .ftTx .o dd{margin:4px 0 3.6vh;font-size:clamp(18px,1.75vw,29px);font-weight:700;line-height:1.4}
-#homeLand .ftTx .n dt{color:#ff7a3d} #homeLand .ftTx .n dd{margin:4px 0 0;font-size:clamp(25px,2.7vw,46px);font-weight:900;line-height:1.28;letter-spacing:-.03em}
-#homeLand .ftTx p{margin:1.8vh 0 0;font-size:clamp(16px,1.3vw,22px);line-height:1.6;color:#c6cbd8}
-#homeLand .ftNote{margin:2.4vh 0 0;font-size:13px;color:#9aa0b2}
-#homeLand .ftPulse{animation:ftP 1.5s ease-in-out infinite} @keyframes ftP{50%{opacity:.3}}
-#homeLand .who{background:#fafafc;min-height:100vh;padding:max(76px,5vh) 6vw 4vh;display:flex;flex-direction:column;justify-content:center;word-break:keep-all}
-#homeLand .whoG{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} #homeLand .whoG .box{padding:clamp(22px,2.2vw,38px)}
-#homeLand .whoG h3{font-size:clamp(17px,1.4vw,24px);color:#c43e00;margin:0 0 10px} #homeLand .whoG b{display:block;font-size:clamp(22px,2.1vw,36px);font-weight:900;line-height:1.32;letter-spacing:-.03em;text-wrap:balance}
-#homeLand .who p{margin:14px 0 0;font-size:clamp(16px,1.25vw,21px);line-height:1.6;color:#4a4e5a}
-#homeLand .whoP{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:4vh;padding:0 clamp(22px,2.2vw,38px)} #homeLand .whoP h3{margin:0;font-size:clamp(20px,1.7vw,29px);font-weight:900} #homeLand .whoP p{margin-top:6px}
-#homeLand .who .src{margin-top:3.4vh;font-size:13px;line-height:1.6;color:#6b7080}
-@media (max-width:900px){#homeLand .ftBody,#homeLand .whoG,#homeLand .whoP{grid-template-columns:minmax(0,1fr);gap:22px} #homeLand .whoG{gap:14px} #homeLand .ftStage{height:68vw} #homeLand .ftTabs{gap:6px} #homeLand .ftGo{display:none} #homeLand .feat,#homeLand .who{padding:88px 5vw 56px} #homeLand .ftBody{align-items:start} #homeLand .ftTx{min-height:290px} #homeLand .ftSay{padding:10px 14px}}
-@media (prefers-reduced-motion:reduce){#homeLand .ftPulse{animation:none} #homeLand .ftV{transition:none}}
 #homeLand .items{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 #homeLand .item{border-radius:24px;padding:28px;min-height:300px;position:relative;overflow:hidden}
 #homeLand .item.a{background:linear-gradient(140deg,#fff3ee,#ffe1d8)} #homeLand .item.g{background:linear-gradient(140deg,#eef2ff,#dfe6ff)}
@@ -627,7 +580,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 #dots button{all:unset;white-space:nowrap;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink3);font-weight:700;font-size:12.5px;background:rgba(8,12,24,.6)}
 #dots button.on{color:#07101c;background:var(--ink);border-color:var(--ink)}
 #hint kbd{font-family:inherit;padding:1px 6px;border:1px solid var(--line);border-radius:5px;color:var(--ink2)}
-@media (max-width:1560px){#hint{display:none}}
+@media (max-width:1300px){#hint{display:none}}
 #nav.hide{opacity:0;transition:opacity .6s} #nav.hide:hover{opacity:1}
 #loading{position:fixed;inset:0;display:grid;place-items:center;font-size:18px;color:var(--ink2);z-index:9;background:#070a14;transition:opacity .6s}
 </style>
@@ -664,7 +617,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 <!-- 시작 페이지 — 깔끔한 랜딩 (기본) -->
 <section id="homeLand" class="ov">
     <div class="nav" id="hlNav"><div class="lg">R2U<svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff5a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
-      <a data-to="hlSec">발표 구획</a><a data-to="hlData">근거</a><a data-to="hlFeat">기능</a><a data-to="hlItems">아이템</a><a class="pl" data-i="1">▶ 발표 시작</a></div>
+      <a data-to="hlSec">발표 구획</a><a data-to="hlData">근거</a><a data-to="hlItems">아이템</a><a class="pl" data-i="1">▶ 발표 시작</a></div>
   <div class="hero" id="hlHero">
     <div class="wm">R2U</div>
     <div class="stage2"><img id="hlImg" class="hg" src="home_glasses.png?v=r2u" alt="R2U 안경"><img class="ha" src="home_aed.png" alt="제세동기"></div>
@@ -680,66 +633,17 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   </section>
   <section class="light" id="hlData">
     <div class="k">DATA</div><h2>우리가 찾은 근거</h2><p class="lead2">공공데이터와 논문에서 찾은 숫자예요. ⚠ 일부는 원문 확인 중이에요.</p>
-    <div class="kpi" id="hlKpi"><div><b data-n="31764">0</b><span>2025년 심정지 환자 (명)</span></div><div><b data-n="17" data-s="분">0</b><span>마다 1명 심장이 멈춤</span></div><div><b data-t="4분 vs 7.5분">4분 vs 7.5분</b><span>골든타임 vs 서울 구급대</span></div><div class="o simOnly"><b data-t="2:27">2:27</b><span>R2U로 줄어드는 시간 (시뮬레이션)</span></div></div>
-    <div class="story"><div class="stTag">지금 무슨 일이 일어나고 있나</div><h3>매일 87명의 심장이 멈춥니다</h3>
-      <div class="two">
-        <div><h4>하루 약 87명 중 약 16명은 공공장소에서 쓰러져요</h4>
-          <div class="tlAx"><span>하루 약 87명</span></div><div class="tl day"><div class="seg"><i data-w="100" style="background:#ff5a14"></i></div><div class="seg"><i data-w="100" style="background:#dfe2ea"></i></div>
-            <p><b>약 16명</b>공공장소 (18.7%)</p><p class="end"><b>약 71명</b>그 밖의 장소</p></div></div>
-        <div><h4>골든타임은 4분, 119가 도착하는 데는 보통 9분</h4>
-          <div class="tlAx"><span>신고 0분</span><span>119 도착 9분</span></div><div class="tl"><div class="seg"><i data-w="100" style="background:#ff5a14"></i></div><div class="seg"><i data-w="100" style="background:#9aa0b2"></i></div>
-            <p><b>4분</b>골든타임</p><p class="end"><b>남은 5분</b>현장에 있는 시민만이 채울 수 있어요</p></div></div>
-      </div>
-      <div class="src">2025년 심정지 31,764건 ÷ 365일 · 질병관리청·소방청(2025) · 한국 심폐소생술 가이드라인(2025)<br>9분은 신고부터 도착까지의 중앙값이에요. 심정지만이 아닌 전체 구급활동 기준 · 권혜지·신영전(2025, 2022년 85개 시·군·구)</div></div>
-    <div class="story"><div class="stTag">누구에게 일어나고 있나</div><h3>연령별 심정지 발생 <small style="font-size:.55em;letter-spacing:0;color:#6b7080">전국, 2024년</small></h3>
-      <div class="key"><span><i style="background:#ff5a14"></i>70세 이상 52.9%</span><span><i style="background:#ffb08a"></i>40~60대 39.0%</span><span><i style="background:#d3d7e1"></i>40세 미만 8.0%</span></div>
-      <div class="bars age" id="stAge"></div>
-      <p class="define">심정지의 절반 이상은 70세 이상이지만, 40~60대도 39%입니다. 우리 부모님 세대의 이야기입니다.</p>
-      <div class="src">전국 2024년, 33,034건(나이를 모르는 16건 포함). 가정을 포함한 모든 장소 기준이고, 비율은 건수로 계산했어요 · 질병관리청 「주간 건강과 질병」 2024년 급성심장정지조사 분석</div></div>
-    <div class="story"><div class="stTag">왜 시민이 그 5분을 못 채우나</div><h3>AED는 있는데, 쓰이지 않습니다</h3>
-      <div id="stWhy"></div>
-      <p class="define">심정지 현장의 시민은 AED를 제때 찾지 못하고, 찾아도 정확히 쓰지 못해 골든타임 4분을 놓친다.</p>
-      <div class="src">주황색은 문제인 비율이에요. 세 수치는 서로 다른 조사라 막대끼리 비교할 수 없고, ‘모른다’는 우리 팀의 해석이에요. 99.1%와 79.2%는 100%에서 원래 수치를 뺀 값이에요.<br>0.9% 소방청 품질관리보고서(2025년도, 파이낸셜뉴스 인용) · 20.8% 대구 시민 1,001명 조사(2018) · 63.2% 박시은(2016, 일반인 76명 마네킹 실험)</div></div>
+    <div class="kpi" id="hlKpi"><div><b data-n="31764">0</b><span>2025년 심정지 환자 (명)</span></div><div><b data-n="16" data-s="분">0</b><span>마다 1명 심장이 멈춤</span></div><div><b data-t="4분 vs 7.5분">4분 vs 7.5분</b><span>골든타임 vs 서울 구급대</span></div><div class="o"><b data-t="2:27">2:27</b><span>R2U로 줄어드는 시간 (시뮬레이션)</span></div></div>
     <div class="grid2">
-      <div class="box w2"><h3>연도별 심정지 환자 수</h3><div class="big">31,764<small style="font-size:16px;color:#8a8fa0"> 명 (2025)</small></div><div style="font-size:13px;color:#6b7080">약 17분마다 1명 · 매년 3만 명 이상</div><div class="bars" id="hlYear"></div><div class="src">질병관리청·소방청 급성심장정지조사 (2026.12.03 발표)</div></div>
+      <div class="box w2"><h3>연도별 심정지 환자 수</h3><div class="big">31,764<small style="font-size:16px;color:#8a8fa0"> 명 (2025)</small></div><div style="font-size:13px;color:#6b7080">약 16분마다 1명 · 매년 3만 명 이상</div><div class="bars" id="hlYear"></div><div class="src">질병관리청·소방청 급성심장정지조사 (2026.12.03 발표)</div></div>
       <div class="box"><h3>골든타임 vs 구급대</h3><div class="hb" id="hlEms"></div><div class="src">질병관리청 「가슴 뛰게 하는 4분」 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
-      <div class="box w2"><h3>숫자로 보는 현실</h3><div class="dns" id="hlDn"></div><div class="src">44.1%·15.4% 서울 공공 AED 23,619대 점검, 2013~2017년(Kim 외, Scientific Reports 2022) · 6.1% 전국 2025년, 질병관리청·소방청 · 46.6% 전국 2016~2021년, 목격되고 일반인 CPR도 받은 성인 중 AED를 쓴 234명(미사용 23.0%, 조건을 맞추면 뚜렷한 차이 없음, Heo 외 2024) · −9% 국내 전국 자료(Ko 외 2020, 심폐소생술 가이드라인 2장 인용)</div></div>
+      <div class="box w2"><h3>숫자로 보는 현실</h3><div class="dns" id="hlDn"></div><div class="src">서울교통공사 2026.9 공공데이터 · 소방청 통계연보 · 질병관리청 · 대구 지역 연구(전국 통계 아님)</div></div>
       <div class="box"><h3>생존율 추이</h3><div class="big">9.5%</div><div style="font-size:13px;color:#6b7080">2025 · 여전히 10명 중 1명 미만</div><div class="bars" id="hlSurv" style="height:120px"></div><div class="src">질병관리청 급성심장정지조사</div></div>
-      <!-- 시뮬레이션 카드: 잠시 숨김. 다시 보이려면 CFG.showSim 을 true 로 바꾸고 아래 지하철 카드의 style 도 지우기 -->
-      <div class="box w2 sim simOnly"><h3>첫 제세동까지 걸리는 시간 — 시뮬레이션</h3><div id="hlSim"></div>
+      <div class="box w2 sim"><h3>첫 제세동까지 걸리는 시간 — 시뮬레이션</h3><div id="hlSim"></div>
         <div class="legend"><span><i style="background:#c3c7d2"></i>AI 없음</span><span><i style="background:#ff5a14"></i>AI 안경</span></div>
         <div class="src">환자 0m · 도움자 70m · 제세동기 80m · 논문 숫자를 단계별로 더한 계산 모델 (실제 실험 아님)</div></div>
-      <div class="box" style="grid-column:1/-1"><h3>서울 지하철 제세동기</h3><div class="big">419<small style="font-size:16px;color:#8a8fa0"> 대</small></div><div style="font-size:13px;color:#6b7080;line-height:1.7">1~8호선 240개 역 · 역당 평균 1.75대<br>법적 의무도, 거리·간격 기준도 없음</div><div class="src">서울교통공사 역별 자동심장충격기 설치 현황 (2026.9)</div></div>
+      <div class="box"><h3>서울 지하철 제세동기</h3><div class="big">419<small style="font-size:16px;color:#8a8fa0"> 대</small></div><div style="font-size:13px;color:#6b7080;line-height:1.7">1~8호선 240개 역 · 역당 평균 1.75대<br>법적 의무도, 거리·간격 기준도 없음</div><div class="src">서울교통공사 역별 자동심장충격기 설치 현황 (2026.9)</div></div>
     </div>
-  </section>
-  <!-- 기능 설명: 지금은 vs R2U 5단계 (글은 아래 script 의 FEAT 에서 고치기) -->
-  <section class="feat" id="hlFeat">
-    <h2>한 사람의 심정지에, 시민·119·구급대가 동시에 움직입니다</h2>
-    <div class="ftTabs" id="ftTabs" role="group" aria-label="단계 고르기"></div>
-    <div class="ftBody">
-      <div class="ftStage" id="ftStage">
-        <div class="ftV"><img src="feat_cctv.jpg" alt="" style="filter:grayscale(.75) brightness(.62)"><svg viewBox="0 0 1336 836" preserveAspectRatio="xMidYMid slice" role="img" aria-label="CCTV 화면에서 바닥에 쓰러진 사람의 자세를 AI가 찾아 표시한 모습"><g class="ftPulse"><rect x="470" y="520" width="560" height="200" rx="10" fill="rgba(232,32,46,.14)" stroke="#ff4b55" stroke-width="5"/></g><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M590 628L610 590L618 662Z M610 590L668 556L722 578 M618 662L676 692L738 684 M610 590L782 604 M618 662L784 656 M782 604L784 656 M782 604L880 584L974 606 M784 656L884 668L984 660"/><circle cx="544" cy="630" r="30"/></g><g fill="#ff5a14"><circle cx="610" cy="590" r="10"/><circle cx="618" cy="662" r="10"/><circle cx="668" cy="556" r="10"/><circle cx="722" cy="578" r="10"/><circle cx="676" cy="692" r="10"/><circle cx="738" cy="684" r="10"/><circle cx="782" cy="604" r="10"/><circle cx="784" cy="656" r="10"/><circle cx="880" cy="584" r="10"/><circle cx="974" cy="606" r="10"/><circle cx="884" cy="668" r="10"/><circle cx="984" cy="660" r="10"/></g><rect x="470" y="456" width="300" height="60" rx="8" fill="#e8202e"/><text x="620" y="498" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">쓰러진 사람 감지</text></svg><div class="ftCap">CCTV 화면</div></div>
-        <div class="ftV"><img src="feat_cabinet.jpg" alt="경광등이 켜진 보관함 안의 흰색·주황색 AI 안경과 AED"><div class="ftSay">“도움이 필요합니다. AED와 안경을 챙겨 주세요.”</div></div>
-        <div class="ftV"><img src="feat_view.jpg" alt="안경 너머로 보이는 지하철역. 119 연결 중, 신고 위치까지 18m 표시와 바닥의 화살표"></div>
-        <div class="ftV"><svg viewBox="52 44 700 458" role="img" aria-label="가슴 위에 빨간색으로 표시된 AED 패드 자리 두 곳. 1번은 오른쪽 쇄골 아래, 2번은 왼쪽 겨드랑이 아래" preserveAspectRatio="xMidYMid slice"><path d="M352 0C354 44 350 74 334 92C308 116 250 122 212 148C178 172 168 222 158 290L134 500H226C234 430 244 352 250 292C262 340 270 400 264 500H536C530 400 538 340 550 292C556 352 566 430 574 500H666L642 290C632 222 622 172 588 148C550 122 492 116 466 92C450 74 446 44 448 0Z" fill="#26303a"></path><g fill="none" stroke="#8df0bd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M352 0C354 44 350 74 334 92C308 116 250 122 212 148C178 172 168 222 158 290L134 500M226 500C234 430 244 352 250 292C253 262 251 240 246 222M250 292C262 340 270 400 264 500M328 118C304 122 276 124 252 134M262 262C290 296 350 296 388 262"></path><path d="M352 0C354 44 350 74 334 92C308 116 250 122 212 148C178 172 168 222 158 290L134 500M226 500C234 430 244 352 250 292C253 262 251 240 246 222M250 292C262 340 270 400 264 500M328 118C304 122 276 124 252 134M262 262C290 296 350 296 388 262" transform="matrix(-1 0 0 1 800 0)"></path><path d="M400 150V250M400 300V440" stroke-dasharray="3 9"></path></g><g transform="rotate(-14 318 196)"><rect class="ftPulse" x="279" y="145" width="78" height="102" rx="22" fill="none" stroke="#ff4b55" stroke-width="2"></rect><rect x="288" y="154" width="60" height="84" rx="15" fill="#e8202e"></rect></g><text x="318" y="206" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">1</text><g transform="rotate(12 512 338)"><rect class="ftPulse" x="473" y="287" width="78" height="102" rx="22" fill="none" stroke="#ff4b55" stroke-width="2"></rect><rect x="482" y="296" width="60" height="84" rx="15" fill="#e8202e"></rect></g><text x="512" y="348" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">2</text></svg><div class="ftCap">안경 화면</div><div class="ftGo"><span>전원</span><span class="now">패드</span><span>분석</span><span>전기충격</span><span>가슴압박</span></div><div class="ftSay">“빨간색 자리 두 곳에 패드를 붙이세요.”</div></div>
-        <div class="ftV ftLive"><div class="cam"><svg viewBox="100 0 600 500" role="img" aria-label="가슴 위에 빨간색으로 표시된 AED 패드 자리 두 곳. 1번은 오른쪽 쇄골 아래, 2번은 왼쪽 겨드랑이 아래" preserveAspectRatio="xMidYMid slice"><path d="M352 0C354 44 350 74 334 92C308 116 250 122 212 148C178 172 168 222 158 290L134 500H226C234 430 244 352 250 292C262 340 270 400 264 500H536C530 400 538 340 550 292C556 352 566 430 574 500H666L642 290C632 222 622 172 588 148C550 122 492 116 466 92C450 74 446 44 448 0Z" fill="#26303a"></path><g fill="none" stroke="#8df0bd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M352 0C354 44 350 74 334 92C308 116 250 122 212 148C178 172 168 222 158 290L134 500M226 500C234 430 244 352 250 292C253 262 251 240 246 222M250 292C262 340 270 400 264 500M328 118C304 122 276 124 252 134M262 262C290 296 350 296 388 262"></path><path d="M352 0C354 44 350 74 334 92C308 116 250 122 212 148C178 172 168 222 158 290L134 500M226 500C234 430 244 352 250 292C253 262 251 240 246 222M250 292C262 340 270 400 264 500M328 118C304 122 276 124 252 134M262 262C290 296 350 296 388 262" transform="matrix(-1 0 0 1 800 0)"></path><path d="M400 150V250M400 300V440" stroke-dasharray="3 9"></path></g><g transform="rotate(-14 318 196)"><rect class="ftPulse" x="279" y="145" width="78" height="102" rx="22" fill="none" stroke="#ff4b55" stroke-width="2"></rect><rect x="288" y="154" width="60" height="84" rx="15" fill="#e8202e"></rect></g><text x="318" y="206" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">1</text><g transform="rotate(12 512 338)"><rect class="ftPulse" x="473" y="287" width="78" height="102" rx="22" fill="none" stroke="#ff4b55" stroke-width="2"></rect><rect x="482" y="296" width="60" height="84" rx="15" fill="#e8202e"></rect></g><text x="512" y="348" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">2</text></svg><div class="ftCap">119 상황실·구급차 화면</div></div><dl><div><dt>위치</dt><dd>○○역 지하 2층 승강장</dd></div><div><dt>가슴압박</dt><dd>하고 있음</dd></div><div><dt>AED 패드</dt><dd>2장 부착</dd></div><div><dt>전기충격</dt><dd>1회</dd></div></dl></div>
-      </div>
-      <div class="ftTx" aria-live="polite"><dl><div class="o"><dt>지금은</dt><dd id="ftOld"></dd></div><div class="n"><dt>R2U는</dt><dd id="ftNew"></dd></div></dl><p id="ftMore"></p></div>
-    </div>
-    <p class="ftNote">화면은 이해를 돕는 예시예요. 119 상황실·구급차 실시간 연결은 구현 목표이고, 소방청과 협의가 필요해요.</p>
-  </section>
-  <section class="who" id="hlWho">
-    <h2>돕는 사람 모두에게 힘이 됩니다</h2>
-    <div class="whoG">
-      <div class="box"><h3>시민</h3><b>처음이어도 따라 할 수 있어요</b><p>안경이 순서와 패드 자리를 눈앞에 보여 줘요. 선의의 응급처치는 법으로 보호된다는 것도 음성으로 알려 줘요.</p></div>
-      <div class="box"><h3>119 상황실</h3><b>현장을 직접 보면서 지시해요</b><p>말로만 전해 듣지 않고, 시민이 보는 장면을 같이 보며 다음 할 일을 알려 줘요.</p></div>
-      <div class="box"><h3>구급대원</h3><b>도착하기 전에 준비할 수 있어요</b><p>환자의 정확한 위치와 상태를 구급차 안에서 미리 확인해요.</p></div>
-    </div>
-    <div class="whoP">
-      <div><h3>두 손이 자유로워요</h3><p>전화기를 들지 않아도 돼서 가슴압박을 계속할 수 있어요.</p></div>
-      <div><h3>처치 기록이 남아요</h3><p>가슴압박을 시작한 시각과 전기충격 횟수를 병원에 넘길 수 있어요. 도운 사람의 당시 상황을 보여 주는 자료도 될 수 있어요.</p></div>
-    </div>
-    <div class="src">응급의료법 제5조의2: 고의나 중대한 과실이 없는 선의의 응급처치는 민사책임과 상해에 대한 형사책임을 지지 않고, 사망에 대한 형사책임은 감면돼요.<br>실시간 연결과 기록 전달은 구현 목표예요. 소방청·병원과 협의가 필요해요.</div>
   </section>
   <section id="hlItems">
     <div class="k">ITEMS</div><h2>우리 아이템</h2><p class="lead2">보관함 안에 제세동기와 AI 안경이 함께 있어요.</p>
@@ -779,7 +683,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     <div class="promo g" data-i="4"><img src="home_glasses.png?v=r2u" alt=""><div><small>AD · R2U 안경</small><b>눌러서 써 보세요</b><span>길 · 버튼 · 패드 자리를 눈앞에</span></div></div>
     <div class="alert" data-i="1"><i>특보</i><span id="ptAlert">23:04 ○○역 B2 승강장 심정지 발생</span></div>
     <div class="promo a" data-i="3"><img src="home_aed.png" alt=""><div><small>스마트 제세동기</small><b>가장 가까운 사람을 불러요</b><span>119 자동 신고 · 상황실 연결</span></div></div>
-    <div class="wx"><div><small>골든타임</small><b>4:00</b></div><div><small>서울 구급대 평균</small><b>7:30</b></div><div class="simOnly"><small>R2U 단축</small><b class="o">2:27</b></div></div>
+    <div class="wx"><div><small>골든타임</small><b>4:00</b></div><div><small>서울 구급대 평균</small><b>7:30</b></div><div><small>R2U 단축</small><b class="o">2:27</b></div></div>
     <span class="sw" id="hoSw">↺ 깔끔한 시작 화면</span>
    </div>
   </div>
@@ -868,6 +772,12 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     <div class="ln"><div class="rail"><div class="fill" id="eFill"></div></div><div id="eNodes"></div><div class="amb" id="eAmb">🚑</div></div>
     <div class="rt"><div class="l" id="eRtL">역 도착까지 (예상)</div><div class="n" id="eRt">9:00</div></div>
   </div>
+  <div class="fnShow" id="fnShow">
+    <div class="fnL" id="fnLA"><img alt=""></div><div class="fnL" id="fnLB"><img alt=""></div>
+    <div class="fnFx" id="fnFx"></div>
+    <div class="fcap"><span class="no" id="fnNo"></span><b id="fnT"></b><p id="fnP"></p></div>
+    <div class="fdots" id="fnDots"></div>
+  </div>
   <div class="hdots" id="hDots"></div>
   <div class="hcard" id="hCard"><div class="no" id="hNo"></div><h3 id="hT"></h3><p id="hP"></p></div>
   <div class="boot" id="hBoot">AI 안경 연결 중…</div>
@@ -890,7 +800,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   <div class="sec">03<b>이렇게 작동해요</b></div>
   <div class="card3" id="sCard"><div class="no" id="sNo"></div><h2 id="sT"></h2><p id="sS"></p><div class="ai" id="sAi"></div></div>
   <div class="dots3" id="sSteps"></div>
-  <div id="cmp" class="simOnly">
+  <div id="cmp">
     <h3>첫 제세동까지 걸리는 시간</h3>
     <p>환자 0m · 도움자 70m · 제세동기 80m · 논문 숫자로 계산한 시뮬레이션 (“중간” 경우)</p>
     <div class="row"><div class="lb">AI 없음</div><div class="tr"><i id="cA" style="background:var(--red)"></i></div><div class="v" id="cAv"></div></div>
@@ -919,7 +829,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 </section>
 
 <div id="gt"><span class="l">골든타임</span><span class="n" id="gtN">0:00</span><span class="m">/ 4:00</span></div>
-<div id="nav"><div id="dots"></div><div id="hint"><kbd>1</kbd>~<kbd>4</kbd> 구획 · <kbd>5</kbd> 기능 비교 · <kbd>Esc</kbd> 고르기 화면 · <kbd>→</kbd> 다음 · <kbd>P</kbd> 멈춤 · <kbd>R</kbd> 다시 · <kbd>H</kbd> 길잡이 숨기기 · <kbd>T</kbd> 타이머 처음으로</div></div>
+<div id="nav"><div id="dots"></div><div id="hint"><kbd>1</kbd>~<kbd>4</kbd> 구획 · <kbd>Esc</kbd> 고르기 화면 · <kbd>→</kbd> 다음 · <kbd>P</kbd> 멈춤 · <kbd>R</kbd> 다시 · <kbd>H</kbd> 길잡이 숨기기 · <kbd>T</kbd> 타이머 처음으로</div></div>
 <div id="loading">3D 지하철역을 만드는 중…</div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -930,7 +840,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 /* ───────── 숫자 (팀원 수정 사항은 여기만 고치기) ───────── */
 const CFG = {
   title: [
-    { n:'17분', u:'마다 1명', l:'누군가의 심장이 멈춰요', s:'2025년 심정지 31,764명 · 질병관리청·소방청' },
+    { n:'16분', u:'마다 1명', l:'누군가의 심장이 멈춰요', s:'2025년 심정지 31,764명 · 질병관리청·소방청' },
     { n:'4분', u:' vs 7.5분', l:'골든타임 vs 서울 구급대 평균 도착', s:'소방청 2026 통계연보로 계산' },
     { n:'70%', u:'', l:'제세동기가 딱 1대뿐인 서울 지하철역', s:'서울교통공사 2026.9 · 1~8호선 240개 역' },
     { n:'82%', u:'', l:'승강장에 제세동기가 없는 역', s:'같은 자료 · 근사치' },
@@ -940,7 +850,6 @@ const CFG = {
   dispatchDelay: 90,    // 신고→출동 (신고→도착 중앙값 9분 − 출동→도착 7.5분 으로 맞춘 값)
   toPatient: 120,       // 역 도착 → 승강장 환자 곁까지 2분 (가정, 근거 없음)
   presentLimit: 240,    // 상단 골든타임 타이머 (초)
-  showSim: false,       // 시뮬레이션 수치(2분 27초 단축 등) 보이기. 근거 보강 뒤 true 로 바꾸면 전부 다시 나와요
   noAI: 286,            // AI 없음 "중간" 4분 46초
   withAI: 138,          // AI 안경 "중간" 2분 18초
   saveText: '약 2분 27초 단축',
@@ -955,8 +864,6 @@ const CFG = {
     { k:'검증', t:'AR 안경 연구는 아직 0건', p:'일반인 대상 AR 안내 무작위 연구가 없어요. 지하철 계단·밤 시간 자료도 없어요.', f:'→ 마네킹 실험: 첫 제세동까지 시간 · 압박 끊긴 시간 비교' },
   ],
 };
-
-document.body.classList.toggle('showSim',CFG.showSim);
 
 /* ───────── 기본 3D 준비 ───────── */
 const canvas = document.getElementById('c');
@@ -1234,10 +1141,10 @@ addEventListener('pointerdown',startGT,true);
 const dots=document.getElementById('dots');
 STOPS.forEach((s,i)=>{ const b=document.createElement('button'); b.textContent=s.name; b.onclick=()=>go(i); dots.appendChild(b); });
 const PICK=[
-  { i:3, k:'01', t:'상황실 화면', d:'119 직원이 보는 대형 화면' },
-  { i:4, k:'02', t:'AI 안경 기능', d:'도움자 눈에 보이는 화면' },
-  { i:5, k:'03', t:'작동 설명', d:'단계별 슬라이드'+(CFG.showSim?' · 시간 비교':'') },
-  { i:6, k:'04', t:'현실적인 문제', d:'한계와 해결 방법' },
+  { i:2, k:'01', t:'상황실 화면', d:'119 직원이 보는 대형 화면' },
+  { i:3, k:'02', t:'AI 안경 기능', d:'도움자 눈에 보이는 화면' },
+  { i:4, k:'03', t:'작동 설명', d:'단계별 슬라이드 · 시간 비교' },
+  { i:5, k:'04', t:'현실적인 문제', d:'한계와 해결 방법' },
 ];
 document.getElementById('pick').innerHTML=PICK.map(p=>`<button data-i="${p.i}"><span class="v">✓ 봤음</span><span class="k">${p.k}</span><span class="t">${p.t}</span><span class="d">${p.d}</span></button>`).join('');
 document.querySelectorAll('#pick button').forEach(b=>b.onclick=e=>{ e.stopPropagation(); go(+b.dataset.i); });
@@ -1253,6 +1160,7 @@ function go(i){ cur=Math.max(0,Math.min(STOPS.length-1,i)); const s=STOPS[cur]; 
   const isH=s.id==='hud'; document.getElementById('hud').classList.toggle('noframe',isH);
   document.getElementById('hCard').style.display=document.getElementById('hDots').style.display = isH?'':'none';
   document.getElementById('gIntro').classList.toggle('on',isH); document.getElementById('gIntro').classList.remove('wear');
+  document.getElementById('hud').classList.remove('img'); document.body.classList.remove('fnImg');
   if(isH){ gPhase='intro'; document.getElementById('hud').classList.remove('on'); }
   document.body.classList.toggle('atHome', s.id==='home');
   document.body.classList.toggle('atBeat', s.id==='beat');
@@ -1266,13 +1174,13 @@ function go(i){ cur=Math.max(0,Math.min(STOPS.length-1,i)); const s=STOPS[cur]; 
 function next(){ const id=STOPS[cur].id;
   if(id==='beat'){ if(bPlaying) beatStop(); else beatStart(); }
   else if(id==='monitor'){ if(monStage<6) monGo(monStage+1); else go(HUB); }
-  else if(id==='home'){ if(!featKey(1)) go(SITU); }
+  else if(id==='home') go(SITU);
   else if(id==='situ') go(HUB);
   else if(id==='hub'||id==='home'){ const n=SEC.find(i=>!visited.has(i)); go(n===undefined?END:n); }
   else if(id==='story'){ if(slide<SLIDES.length-1) showSlide(slide+1); else go(HUB); }
   else if(id==='hud'){ if(gPhase==='intro') wearGlasses(); else if(gPhase==='on'){ if(hslide<HSLIDES.length-1) showHudSlide(hslide+1); else go(HUB); } }
   else if(id!=='end') go(HUB); }
-function prev(){ const id=STOPS[cur].id; if(id==='home' && featKey(-1)) return;
+function prev(){ const id=STOPS[cur].id;
   if(id==='monitor' && monStage>1){ monGo(monStage-1); return; }
   if(id==='story' && slide>0) showSlide(slide-1); else if(id==='hud' && gPhase==='on' && hslide>0) showHudSlide(hslide-1); else if(id!=='hub') go(HUB); }
 addEventListener('keydown',e=>{
@@ -1281,7 +1189,6 @@ addEventListener('keydown',e=>{
   else if(['Escape','0','Backspace'].includes(e.key)){ e.preventDefault(); if(cur!==HOME) go(HUB); }
   else if(e.key==='Home'){ go(HOME); }
   else if(e.key>='1'&&e.key<='4') go(SEC[+e.key-1]);
-  else if(e.key==='5') openFeat(0);
   else if(e.key==='p'||e.key==='P') playing=!playing;
   else if(e.key==='r'||e.key==='R') go(cur);
   else if(e.key==='h'||e.key==='H') document.getElementById('nav').classList.toggle('hide');
@@ -1294,7 +1201,7 @@ document.getElementById('cards').innerHTML = CFG.issues.map((c,i)=>`<div class="
 const mmss=s=>{ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
 document.getElementById('cAv').textContent=mmss(CFG.noAI); document.getElementById('cBv').textContent=mmss(CFG.withAI);
 document.getElementById('cSave').textContent=CFG.saveText; document.getElementById('cRange').textContent=CFG.rangeText; document.getElementById('cSrc').textContent=CFG.src;
-document.getElementById('endBig').innerHTML = !CFG.showSim ? `약 <b>17분마다 1명</b>, 매년 3만 명 이상의 심정지<br><span style="font-size:15px;color:var(--ink3)">구급대가 오기 전 시간을 법니다</span>` : `첫 제세동까지 <b>${CFG.saveText.replace(' 단축','')}</b> 단축 (시뮬레이션 “중간” 경우)<br><span style="font-size:15px;color:var(--ink3)">약 17분마다 1명 · 매년 3만 명 이상의 심정지 — 구급대가 오기 전 시간을 법니다</span>`;
+document.getElementById('endBig').innerHTML = `첫 제세동까지 <b>${CFG.saveText.replace(' 단축','')}</b> 단축 (시뮬레이션 “중간” 경우)<br><span style="font-size:15px;color:var(--ink3)">약 16분마다 1명 · 매년 3만 명 이상의 심정지 — 구급대가 오기 전 시간을 법니다</span>`;
 
 /* 01 상황실 기록 */
 const LOG=[   // [시각, 말하는 쪽(ai·s119·fld), 내용, 강조]
@@ -1303,7 +1210,7 @@ const LOG=[   // [시각, 말하는 쪽(ai·s119·fld), 내용, 강조]
   [T.alarm,'ai','제세동기 경보 → 가장 가까운 사람 호출 (10m)'],[T.grab,'fld','도움자 응답 · 제세동기 꺼냄'],[T.glasses,'ai','AI 안경 착용 · 상황실 연결됨'],
   [T.glasses+3,'s119','도움자님, 안경 화살표만 따라가세요. 함께 듣고 있어요'],[T.go,'ai','길 안내 시작 · 환자까지 80m'],[43,'ai','계단 통과 · B1 → B2'],
   [T.arrive,'fld','환자 도착 · 제세동기 전원 켬'],[T.call119+CFG.dispatchDelay,'s119','구급대 출동 지령'],[T.pads,'ai','패드 붙일 자리 표시'],[T.pad2,'ai','패드 2장 부착 확인 ✓'],
-  [T.analyze,'ai','심전도 분석 중 · 모두 손 떼세요'],[T.shockBtn,'ai','쇼크 필요 — 주황 버튼 안내'],[T.shock,'fld','첫 쇼크 완료'+(CFG.showSim?' · 쓰러진 뒤 '+mmss(T.shock):''),'big'],[T.shock+2,'s119','가슴압박 다시 · 구급대 도착까지 안내 계속']
+  [T.analyze,'ai','심전도 분석 중 · 모두 손 떼세요'],[T.shockBtn,'ai','쇼크 필요 — 주황 버튼 안내'],[T.shock,'fld','첫 쇼크 완료 · 쓰러진 뒤 '+mmss(T.shock),'big'],[T.shock+2,'s119','가슴압박 다시 · 구급대 도착까지 안내 계속']
 ];
 let logShown=-1;
 const MSTAGE=[ ['CCTV 감지',-2,4.6], ['119 신고',4.6,9.6], ['도움자 호출',9.6,17.5], ['안경 연결',17.5,24.8], ['길 안내',24.8,60], ['쇼크',60,141] ];
@@ -1425,16 +1332,16 @@ const SLIDES=[
   { t:[18,25],  h:'도움자가 AI 안경을 쓰고 제세동기를 들어요', p:'안경이 119 상황실과 연결돼요.', ai:['안경 연결','상황실 연결'], ps:[] },
   { t:[25,60],  h:'안경 속 화살표가 80m 길을 안내해요', p:'계단까지 헤매지 않아요. 그동안 목격자는 압박을 멈추지 않아요.', ai:['거리 · 방향 화살표','바닥 길 표시'], ps:['목격자: 가슴압박 계속'] },
   { t:[60,138], h:'도착 — 안경이 버튼과 패드 자리를 보여 줘요', p:'전원 → 부착부위 확보 → 패드 → 분석 → 쇼크 버튼', ai:['버튼 위치 표시','패드 자리 표시','손 떼기 경고'], ps:['도움자: 표시대로 누르고 붙이기'] },
-  { t:[138,150],h:CFG.showSim?'첫 쇼크! 쓰러진 뒤 '+mmss(T.shock):'구급대가 오기 전에 첫 쇼크!', p:'이제 압박 박자를 안내하며 구급대를 기다려요.', ai:['압박 박자 110회/분','구급대 진행 알림'], ps:[] },
-  { t:[160,160],cmp:true },   // 시간 비교 (시뮬레이션)
-].filter(S=>CFG.showSim||!S.cmp);
+  { t:[138,150],h:'첫 쇼크! 쓰러진 뒤 '+mmss(T.shock), p:'이제 압박 박자를 안내하며 구급대를 기다려요.', ai:['압박 박자 110회/분','구급대 진행 알림'], ps:[] },
+  { t:[160,160],cmp:true },
+];
 document.getElementById('sSteps').innerHTML=SLIDES.map(()=>'<i></i>').join('');
 function showSlide(i){ slide=i; const S=SLIDES[i]; storyT=S.t[0]; playing=true;
   const card=document.getElementById('sCard'), cmp=document.getElementById('cmp');
   card.style.opacity=S.cmp?0:1; cmp.classList.toggle('on',!!S.cmp);
   ['cA','cB'].forEach(id=>document.getElementById(id).style.width=0);
   if(S.cmp) setTimeout(()=>{ document.getElementById('cA').style.width='100%'; document.getElementById('cB').style.width=(CFG.withAI/CFG.noAI*100)+'%'; },250);
-  else { document.getElementById('sNo').textContent=String(i+1).padStart(2,'0')+' / '+String(SLIDES.filter(x=>!x.cmp).length).padStart(2,'0');
+  else { document.getElementById('sNo').textContent=String(i+1).padStart(2,'0')+' / '+String(SLIDES.length-1).padStart(2,'0');
     document.getElementById('sT').textContent=S.h; document.getElementById('sS').textContent=S.p;
     document.getElementById('sAi').innerHTML=S.ai.map(a=>`<span>AI · ${a}</span>`).join('')+S.ps.map(a=>`<span class="p">${a}</span>`).join(''); }
   [...document.getElementById('sSteps').children].forEach((e,j)=>e.classList.toggle('on',j<=i)); }
@@ -1444,7 +1351,7 @@ const slideSpeed=()=>{ const S=SLIDES[slide]; return Math.max(2,(S.t[1]-S.t[0])/
 const HOME_SLIDES=[
   { k:'우리 팀 아이템 01', h:'<em>AI 안경</em>이<br>길과 패드 자리를 보여 줘요', d:'제세동기 보관함 안에 함께 있는 R2U 안경. 쓰면 119와 연결되고, 환자까지 길 · 버튼 · 패드 붙일 자리를 눈앞에 띄워요.', m:[['80m','길 안내'],['7단계','제세동기 안내'],['0초','압박 끊김']] },
   { k:'우리 팀 아이템 02', h:'<em>제세동기</em>가<br>사람을 불러요', d:'쓰러짐을 알아채면 119에 자동 신고하고, 보관함이 울리며 가장 가까운 사람에게 도움을 청해요.', m:[['419대','서울 지하철 AED'],['70%','1대뿐인 역'],['82%','승강장에 없음']] },
-  { k:'R2U 시스템', h:'골든타임 <em>4분</em>,<br>구급대가 오기 전에', d:'제세동기가 부르고, 안경이 안내하고, 119 상황실이 함께 지켜봐요.'+(CFG.showSim?' 첫 제세동까지 약 2분 27초를 줄여요(시뮬레이션).':''), m:[['17분','마다 1명 심정지'],['7.5분','서울 구급대 평균'],CFG.showSim?['2:27','단축 (중간 경우)']:['31,764명','2025년 심정지']] },
+  { k:'R2U 시스템', h:'골든타임 <em>4분</em>,<br>구급대가 오기 전에', d:'제세동기가 부르고, 안경이 안내하고, 119 상황실이 함께 지켜봐요. 첫 제세동까지 약 2분 27초를 줄여요(시뮬레이션).', m:[['16분','마다 1명 심정지'],['7.5분','서울 구급대 평균'],['2:27','단축 (중간 경우)']] },
 ];
 let homeSlide=0, homeTimer=0;
 document.getElementById('hmDots').innerHTML=HOME_SLIDES.map((_,i)=>`<i data-i="${i}"></i>`).join('');
@@ -1459,7 +1366,7 @@ const ROW=[
   { i:SITU, n:'▶ START', t:'상황 영상', d:'밤 11시 지하철, 쓰러짐부터 쇼크까지', ic:'🎬', g:'linear-gradient(135deg,#7a1020,#e8202a)' },
   { i:3, n:'01', t:'상황실 화면', d:'119 직원이 보는 대형 화면', ic:'🖥️', g:'linear-gradient(135deg,#1d1a5c,#6a5cff)' },
   { i:4, n:'02', t:'AI 안경 기능', d:'도움자 눈에 보이는 화면', ic:'👓', g:'linear-gradient(135deg,#0b4a52,#1fb5c2)' },
-  { i:5, n:'03', t:'작동 설명', d:'단계별 슬라이드'+(CFG.showSim?' · 시간 비교':''), ic:'📊', g:'linear-gradient(135deg,#5a3a05,#e89a1f)' },
+  { i:5, n:'03', t:'작동 설명', d:'단계별 슬라이드 · 시간 비교', ic:'📊', g:'linear-gradient(135deg,#5a3a05,#e89a1f)' },
   { i:6, n:'04', t:'현실적인 문제', d:'한계와 해결 방법', ic:'⚖️', g:'linear-gradient(135deg,#3a1a40,#a04dbf)' },
   { i:2, n:'MENU', t:'구획 고르기', d:'숫자와 함께 보는 고르기 화면', ic:'🧭', g:'linear-gradient(135deg,#1c2433,#4a5874)' },
 ];
@@ -1482,8 +1389,8 @@ document.getElementById('ptSearch').onsubmit=e=>{ e.preventDefault(); const q=do
 document.getElementById('ptQ').addEventListener('keydown',e=>e.stopPropagation());   // 글자 칠 때 발표 단축키가 안 먹게
 // 배너 3장 돌리기
 const PT_BAN=[['아무리 바빠도 딱 4분~','심정지, 아예 모르셔도 됩니다!','AI 안경이 <u>길 · 버튼 · 패드 자리</u>까지 알려 줘요','본 화면은 발표용 예시예요 · 눌러서 상황 영상 보기'],
-  ['17분마다 1명, 누군가의 심장이 멈춥니다','제세동기가 먼저 사람을 불러요','가장 가까운 사람에게 <u>호출 + 119 자동 신고</u>','2025 심정지 31,764명 · 질병관리청·소방청'],
-  ['구급대 평균 7.5분, 골든타임은 4분','첫 제세동 약 2분 27초 단축','논문 숫자로 계산한 <u>시뮬레이션 “중간” 경우</u>','불리하게 28초 · 유리하게 약 4분 27초']].filter(b=>CFG.showSim||!b[1].includes('2분 27초'));
+  ['16분마다 1명, 누군가의 심장이 멈춥니다','제세동기가 먼저 사람을 불러요','가장 가까운 사람에게 <u>호출 + 119 자동 신고</u>','2025 심정지 31,764명 · 질병관리청·소방청'],
+  ['구급대 평균 7.5분, 골든타임은 4분','첫 제세동 약 2분 27초 단축','논문 숫자로 계산한 <u>시뮬레이션 “중간” 경우</u>','불리하게 28초 · 유리하게 약 4분 27초']];
 let ptB=0; function ptBanShow(){ const b=PT_BAN[ptB]; document.getElementById('ptBanK').textContent=b[0]; document.getElementById('ptBanT').textContent=b[1];
   document.getElementById('ptBanS').innerHTML=b[2]; document.getElementById('ptBanN').textContent=b[3]; }
 ptBanShow();
@@ -1493,14 +1400,14 @@ const PT_TICK=['R2U · 제세동기가 가장 가까운 사람을 부르고, 안
 let ptA=0, ptT=0, ptClock=0;
 // R2U 스탠드 타일판 (탭 4개 · 쪽 넘김)
 const PT_TILES=[
-  [ ['🎬 상황 영상','쓰러짐 → 쇼크',SITU],['🖥️ 상황실','119 대형 화면',3],['👓 안경 기능','눌러서 써 보기',4],['📊 작동 설명','슬라이드 '+(CFG.showSim?9:8)+'장',5],['⚖️ 현실 문제','한계와 해결',6],['🧭 구획 고르기','전체 메뉴',HUB],
+  [ ['🎬 상황 영상','쓰러짐 → 쇼크',SITU],['🖥️ 상황실','119 대형 화면',3],['👓 안경 기능','눌러서 써 보기',4],['📊 작동 설명','슬라이드 9장',5],['⚖️ 현실 문제','한계와 해결',6],['🧭 구획 고르기','전체 메뉴',HUB],
     ['⚡ 제세동기 호출','가장 가까운 사람',3],['📍 길 안내','화살표 80m',4],['🩹 패드 자리','몸 위에 표시',4],['🚑 구급대 바','신고 → 인계',4],['🛡️ 법 보호','응급의료법 5조의2',6],['🏁 끝 화면','한 줄 정리',END] ],
   [ ['k','419','서울 지하철 AED'],['k','240','서울교통공사 역'],['k','1.75','역당 평균 대수'],['k','70%','1대뿐인 역'],['k','82%','승강장에 없음'],['k','44','지하 3~5층 대수'],
     ['👓 R2U 안경','카메라·스피커',4],['⚡ 스마트 보관함','경보등·호출',3],['📞 119 연결','영상·위치',3],['🔋 원격 관리','배터리·패드',6],['🔒 개인정보','응급 때만 전송',6],['📦 함께 보관','안경 + 제세동기',4] ],
-  [ ['k','31,764','2025 심정지'],['k','17분','마다 1명'],['k','4분','골든타임'],['k','7.5분','서울 구급대'],['k','18.9%','4분 안 도착'],['k','1%','일반인 제세동'],
+  [ ['k','31,764','2025 심정지'],['k','16분','마다 1명'],['k','4분','골든타임'],['k','7.5분','서울 구급대'],['k','18.9%','4분 안 도착'],['k','1%','일반인 제세동'],
     ['k','2.3m/s','호출된 사람 속도'],['k','79초','도착→첫 쇼크'],['k','53~222초','헤매는 시간'],['k','0~23초','안내로 늘어남'],['k','0초','둘이면 압박 끊김'],['k','0건','AR 무작위 연구'] ],
-  [ ...(CFG.showSim?[['k','2:27','첫 제세동 단축'],['k','28초','불리한 경우'],['k','4:27','유리한 경우'],['k','2:18','AI 안경 쪽 시간'],['k','4:46','AI 없음 (중간)'],['k','0초','압박 끊김'],
-    ['📊 시간 비교','슬라이드 마지막 장',5]]:[['📊 작동 설명','슬라이드 8장',5]]),['🧪 검증 계획','마네킹 실험',6],['📈 근거 대시보드','숫자 · 출처',-1],['🎬 다시 보기','상황 영상',SITU],['🖥️ 상황실','실시간 화면',3],['🏁 끝','정리',END] ],
+  [ ['k','2:27','첫 제세동 단축'],['k','28초','불리한 경우'],['k','4:27','유리한 경우'],['k','2:18','AI 안경 쪽 시간'],['k','4:46','AI 없음 (중간)'],['k','0초','압박 끊김'],
+    ['📊 시간 비교','슬라이드 마지막 장',5],['🧪 검증 계획','마네킹 실험',6],['📈 근거 대시보드','숫자 · 출처',-1],['🎬 다시 보기','상황 영상',SITU],['🖥️ 상황실','실시간 화면',3],['🏁 끝','정리',END] ],
 ];
 let ptTab=0, ptPg=0;
 function ptGrid(){ const page=PT_TILES[(ptTab+ptPg)%PT_TILES.length];
@@ -1514,7 +1421,7 @@ document.getElementById('ptPrev').onclick=e=>{ e.stopPropagation(); ptPg=(ptPg+P
 document.getElementById('ptNext').onclick=e=>{ e.stopPropagation(); ptPg=(ptPg+1)%PT_TILES.length; ptGrid(); };
 ptGrid();
 // 원형 그래프
-const PT_DN=[[70,'제세동기 1대뿐인<br>서울 지하철역','서울교통공사 2026.9','#ff5a14'],[82,'승강장에<br>제세동기 없는 역','같은 자료 · 근사치','#f2a900'],[18.9,'구급대가<br>4분 안에 도착','소방청 2026 통계연보','#2b6cd3'],[1,'한국 일반인<br>제세동 비율','대구 연구 · 전국 아님','#e5383b'],[48,'AI 안경으로 줄어든<br>첫 제세동 시간 비율','2:18 ÷ 4:46 (시뮬레이션)','#1fa37a']].filter(d=>CFG.showSim||d[0]!==48);
+const PT_DN=[[70,'제세동기 1대뿐인<br>서울 지하철역','서울교통공사 2026.9','#ff5a14'],[82,'승강장에<br>제세동기 없는 역','같은 자료 · 근사치','#f2a900'],[18.9,'구급대가<br>4분 안에 도착','소방청 2026 통계연보','#2b6cd3'],[1,'한국 일반인<br>제세동 비율','대구 연구 · 전국 아님','#e5383b'],[48,'AI 안경으로 줄어든<br>첫 제세동 시간 비율','2:18 ÷ 4:46 (시뮬레이션)','#1fa37a']];
 const DC=2*Math.PI*44;
 document.getElementById('ptDonuts').innerHTML=PT_DN.map(d=>`<div class="dn"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="44"/><circle class="fg" cx="52" cy="52" r="44" stroke="${d[3]}" stroke-dasharray="${DC}" stroke-dashoffset="${DC}" data-v="${d[0]}"/><text x="52" y="58">${d[0]}%</text></svg><div class="l">${d[1]}</div><div class="s">${d[2]}</div></div>`).join('');
 function ptDonutsFill(on){ document.querySelectorAll('#ptDonuts .fg').forEach(c=>c.setAttribute('stroke-dashoffset', on ? DC*(1-(+c.dataset.v)/100) : DC)); }
@@ -1530,57 +1437,19 @@ document.getElementById('hlToDark').onclick=e=>{ e.stopPropagation(); setHomeSty
 const HL=document.getElementById('homeLand');
 HL.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); go(+el.dataset.i); }));
 HL.querySelectorAll('[data-to]').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); document.getElementById(el.dataset.to).scrollIntoView({behavior:'smooth'}); }));
-/* 기능 설명 5단계: 이름, 지금은, R2U는, 덧붙이는 말 */
-const FEAT=[
-  ['발견','누군가 볼 때까지 아무도 몰라요','AI CCTV가 쓰러진 사람을 바로 찾아요','목격자가 없어도 구조가 시작돼요.'],
-  ['알림','가까이 있는 사람도 상황을 몰라요','지금 쓸 수 있는 가장 가까운 AED가 울려요','상황을 몰랐던 사람도 소리를 듣고 도울 수 있어요.'],
-  ['이동','환자 위치를 물어보며 찾아가요','안경이 환자에게 가는 길을 보여 줘요','안경을 쓰면 119 상황실과도 자동으로 연결돼요.'],
-  ['처치','사용법을 몰라 망설여요','안경이 사용법을 실시간으로 알려 줘요','순서와 패드 자리가 눈앞에 보여서 누구나 따라 할 수 있어요.'],
-  ['인계','구급대는 대략의 주소와 전화 설명을 듣고 찾아가요','상황실과 구급차가 현장을 실시간으로 봐요','도착하기 전에 정확한 위치와 환자 상태를 알 수 있어요.'],
-];
-let feat=0;
-document.getElementById('ftTabs').innerHTML=FEAT.map((f,i)=>`<button type="button">${i+1} ${f[0]}</button>`).join('');
-const ftBtns=[...document.querySelectorAll('#ftTabs button')], ftViews=[...document.querySelectorAll('#ftStage .ftV')];
-function showFeat(i){ feat=i; const F=FEAT[i];
-  ftBtns.forEach((b,j)=>{ b.classList.toggle('on',j===i); b.classList.toggle('done',j<i); b.setAttribute('aria-pressed',j===i); });
-  ftViews.forEach((v,j)=>v.classList.toggle('on',j===i));
-  ['ftOld','ftNew','ftMore'].forEach((id,k)=>document.getElementById(id).textContent=F[k+1]); }
-ftBtns.forEach((b,i)=>{ b.onclick=e=>{ e.stopPropagation(); showFeat(i); }; b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' ') e.stopPropagation(); }; });
-showFeat(0);
-const hlTo=(id,o={})=>document.getElementById(id).scrollIntoView({behavior:'smooth',...o});
-// 시작 페이지에서 ←/→ : 근거 → 기능 5단계 → 누구에게 좋은가 → 상황 영상. 처리했으면 true
-function featKey(d){ if(homeStyle!=='land') return false;
-  const mid=innerHeight/2, at=['hlData','hlFeat','hlWho'].find(id=>{ const r=document.getElementById(id).getBoundingClientRect(); return r.top<=mid&&r.bottom>mid; });
-  if(at==='hlData'){ if(d<0) return false; showFeat(0); hlTo('hlFeat'); return true; }
-  if(at==='hlFeat'){ const n=feat+d;
-    if(n>=FEAT.length) hlTo('hlWho'); else if(n<0) hlTo('hlData',{block:'end'}); else { showFeat(n); hlTo('hlFeat'); }
-    return true; }
-  if(at==='hlWho'){ if(d>0) go(SITU); else hlTo('hlFeat'); return true; }
-  return false; }
-function openFeat(i){ go(HOME); setHomeStyle('land'); showFeat(i); hlTo('hlFeat',{behavior:'instant'}); }
 const ICONS={play:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>',mon:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 3 2 4-4"/></svg>',gls:'<svg viewBox="0 0 24 24"><circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M10.5 13h3M3.5 12L5 7M20.5 12L19 7"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>',scale:'<svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14M5 8l-3 6a3 3 0 006 0zM19 8l-3 6a3 3 0 006 0z"/></svg>'};
 const HL_CARDS=[[SITU,'00','상황 영상','밤 11시 지하철, 쓰러짐부터 첫 쇼크까지','play','linear-gradient(160deg,#ff6a3d,#c81d2a)'],[3,'01','상황실 화면','119 직원이 보는 대형 관제 화면','mon','linear-gradient(160deg,#6a5cff,#24206e)'],
-  [4,'02','AI 안경 기능','눌러서 써 보는 안경 · 기능 슬라이드','gls','linear-gradient(160deg,#22c7d6,#0b4a5c)'],[5,'03','작동 설명','단계별 슬라이드'+(CFG.showSim?'와 시간 비교':'로 보는 구조 과정'),'chart','linear-gradient(160deg,#ffb547,#a35a00)'],[6,'04','현실적인 문제','한계와 해결 방법','scale','linear-gradient(160deg,#c05ee0,#45175c)']];
+  [4,'02','AI 안경 기능','눌러서 써 보는 안경 · 기능 슬라이드','gls','linear-gradient(160deg,#22c7d6,#0b4a5c)'],[5,'03','작동 설명','단계별 슬라이드와 시간 비교','chart','linear-gradient(160deg,#ffb547,#a35a00)'],[6,'04','현실적인 문제','한계와 해결 방법','scale','linear-gradient(160deg,#c05ee0,#45175c)']];
 document.getElementById('hlCards').innerHTML=HL_CARDS.map(c=>`<button data-i="${c[0]}" style="--g:${c[5]}"><span class="n">${c[1]}</span><span class="t">${c[2]}</span><span class="d">${c[3]}</span><span class="ic">${ICONS[c[4]]}</span><span class="go">보기 →</span></button>`).join('');
 document.querySelectorAll('#hlCards button').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); go(+b.dataset.i); }));
 const YEARS=[[2020,31652],[2021,33235],[2022,35018],[2023,33586],[2024,33034],[2025,31764]];
 document.getElementById('hlYear').innerHTML=YEARS.map(y=>`<div class="c${y[0]===2025?'':' dim'}"><b>${y[1].toLocaleString()}</b><i data-h="${(y[1]-28000)/(36000-28000)*100}"></i><span>${y[0]}</span></div>`).join('');
 document.getElementById('hlSurv').innerHTML=[[2023,8.6],[2024,9.2],[2025,9.5]].map(y=>`<div class="c${y[0]===2025?'':' dim'}"><b>${y[1]}%</b><i data-h="${y[1]/10*100}"></i><span>${y[0]}</span></div>`).join('');
 document.getElementById('hlEms').innerHTML=[['골든타임','4분',4,'#ff5a14'],['서울 구급대','7.5분',7.5,'#9aa0b2'],['전국 구급대','8.0분',8,'#c3c7d2']].map(r=>`<div class="r"><span>${r[0]}</span><div class="tr"><i data-w="${r[2]/8*100}" style="background:${r[3]}"></i></div><b>${r[1]}</b></div>`).join('')+'<div style="font-size:13px;color:#6b7080;margin-top:6px">4분 안에 오는 경우는 <b style="color:#ff5a14">18.9%</b> (5명 중 1명)</div>';
-const AED_NOTE='한 대에 이유가 여러 개일 수 있어 합이 100%를 넘어요.<br>서울 공공 AED 23,619대 점검, 2013~2017년';
-const HL_DN=[[44.1,'24시간 이용은<br>안 되는 AED','#ff5a14',['24시간 이용이 안 되는 이유',[['24시간 들어갈 수 없는 곳에 있음',75.3],['패드가 유효하지 않음',29.3],['기기 고장',7.8],['배터리 문제',6.5]],AED_NOTE,'이유 보기']],[15.4,'바로<br>못 쓰는 AED','#ffb547',['바로 못 쓰는 이유',[['패드가 유효하지 않음',83.7],['기기 고장',22.1],['배터리 문제',17.2]],AED_NOTE,'이유 보기']],[6.1,'일반인 CPR이<br>없을 때 생존율','#3b5bdb',['일반인 CPR 여부에 따른 생존율',[['CPR을 했을 때',15.0],['CPR이 없었을 때',6.1]],'환자 상태가 서로 다른 두 집단을 비교한 값이라, 차이가 모두 CPR 효과는 아니에요.<br>전국 2025년, 질병관리청·소방청','비교 보기']],
-  [46.6,'일반인이 AED를<br>썼을 때 생존율<em>목격되고 CPR도 받은 환자 기준</em>','#1fa37a',['목격되고 CPR도 받은 환자의 생존율',[['AED를 썼을 때 (234명)',46.6],['AED를 안 썼을 때 (35,606명)',23.0]],'단순 비교예요. 나이·장소 같은 조건을 맞추면 뚜렷한 차이가 없었어요(오즈비 1.01, 95% 신뢰구간 0.70~1.44). 옆의 6.1%·15.0%와는 대상이 달라 비교할 수 없어요.<br>전국 2016~2021년, Heo 외(2024)','비교 보기']],
-  [9,'발견 1분 늦을 때마다<br>좋은 뇌 회복 가능성','#e5383b',['발견이 늦을수록 회복이 어려워요',[],'심정지를 알아채는 게 1분 늦을 때마다 뇌 기능이 잘 회복될 가능성이 직전보다 9% 낮아지는 관련이 있었어요. 생존율이 9%라는 뜻이 아니에요.<br>국내 전국 자료, Ko 외(2020), 심폐소생술 가이드라인 2장 인용','설명 보기'],{txt:'−9%'}]];
+const HL_DN=[[70,'제세동기<br>1대뿐인 역','#ff5a14'],[82,'승강장에<br>없는 역','#ffb547'],[18.9,'구급대<br>4분 안 도착','#3b5bdb'],[31.3,'일반인<br>CPR (2023)','#1fa37a'],[1,'일반인<br>제세동 ⚠','#e5383b']];
 const DC2=2*Math.PI*46;
-const dnTip=d=>d[3]?`<span class="more">${d[3][3]}</span><div class="tip" role="tooltip" id="tip${d[0]*10}" style="--c:${d[2]}"><strong>${d[3][0]}</strong>${d[3][1].map(x=>`<div class="rs"><span>${x[0]}</span><b>${x[1].toFixed(1)}%</b><u><i style="width:${x[1]}%"></i></u></div>`).join('')}<small>${d[3][2]}</small></div>`:'';
-document.getElementById('hlDn').innerHTML=HL_DN.map(d=>`<div class="dn2${d[3]?' has':''}"${d[3]?` tabindex="0" aria-describedby="tip${d[0]*10}"`:''}><svg viewBox="0 0 110 110"><circle class="bg" cx="55" cy="55" r="46"/><circle class="fg" cx="55" cy="55" r="46" stroke="${d[2]}" stroke-dasharray="${DC2}" stroke-dashoffset="${DC2}" data-v="${d[0]}"/><text x="55" y="61">${d[4]?.txt||d[0]+'%'}</text></svg><div class="l">${d[1]}</div>${dnTip(d)}</div>`).join('');
-HL.querySelectorAll('.dn2.has').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); el.focus(); }));
+document.getElementById('hlDn').innerHTML=HL_DN.map(d=>`<div class="dn2"><svg viewBox="0 0 110 110"><circle class="bg" cx="55" cy="55" r="46"/><circle class="fg" cx="55" cy="55" r="46" stroke="${d[2]}" stroke-dasharray="${DC2}" stroke-dashoffset="${DC2}" data-v="${d[0]}"/><text x="55" y="61">${d[0]}%</text></svg><div class="l">${d[1]}</div></div>`).join('');
 document.getElementById('hlSim').innerHTML=[['불리하게',172,144,'28초 단축'],['중간',286,138,'약 2분 27초 단축'],['유리하게',415,148,'약 4분 27초 단축']].map(r=>`<div class="row3"><span>${r[0]}</span><div class="pair"><div class="tr"><i data-w="${r[1]/415*100}" style="background:#c3c7d2"></i></div><div class="tr"><i data-w="${r[2]/415*100}" style="background:#ff5a14"></i></div><em>${mmss(r[1])} → ${mmss(r[2])} · ${r[3]}</em></div></div>`).join('');
-/* 문제 정의 막대: 이름, 문제인 비율, 설명, 원래 수치 */
-document.getElementById('stWhy').innerHTML=[['모른다',99.1,'실제 전기충격까지 이어지지 않음','발견자가 AED로 전기충격까지 한 경우는 0.9%'],['못 쓴다',79.2,'AED를 쓸 줄 모름','쓸 줄 아는 사람은 20.8%'],['틀린다',63.2,'패드를 5cm 넘게 벗어나 붙임','권장 위치 기준, 마네킹 실험']].map(r=>`<div class="why"><div><b class="w">${r[0]}</b><span>${r[2]}</span></div><div class="v">${r[1]}%</div><div class="tr"><i data-w="${r[1]}"></i></div><small>${r[3]}</small></div>`).join('');
-/* 연령별 심정지 (전국 2024년): 이름, 건수, 색 */
-const AGES=[['0~9세',299,0],['10대',377,0],['20대',814,0],['30대',1149,0],['40대',2225,1],['50대',4296,1],['60대',6377,1],['70대',6988,2],['80세+',10493,2]];
-document.getElementById('stAge').innerHTML=AGES.map(a=>`<div class="c"><b>${(a[1]/33034*100).toFixed(1)}%</b><em>${a[1].toLocaleString()}건</em><i data-h="${a[1]/10493*78}" style="background:${['#d3d7e1','#ffb08a','#ff5a14'][a[2]]}"></i><span>${a[0]}</span></div>`).join('');
 function hlFill(on){ HL.querySelectorAll('[data-h]').forEach(i=>i.style.height=on?i.dataset.h+'%':0); HL.querySelectorAll('[data-w]').forEach(i=>i.style.width=on?i.dataset.w+'%':0);
   HL.querySelectorAll('.dn2 .fg').forEach(c=>c.setAttribute('stroke-dashoffset',on?DC2*(1-(+c.dataset.v)/100):DC2)); }
 // 구획 카드 접기/펼치기 (평소엔 접힘)
@@ -1594,7 +1463,7 @@ let hlKpiDone=false;
 function hlKpi(){ if(hlKpiDone) return; hlKpiDone=true; HL.querySelectorAll('#hlKpi [data-n]').forEach(b=>{ const n=+b.dataset.n, suf=b.dataset.s||''; const t0=performance.now();
   const step=t=>{ const f=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-f,3); b.textContent=Math.round(n*e).toLocaleString()+suf; if(f<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); }
 document.getElementById('hlTop').addEventListener('click',e=>{ e.stopPropagation(); HL.scrollTo({top:0,behavior:'smooth'}); });
-HL.addEventListener('scroll',()=>{ document.getElementById('hlNav').classList.toggle('scrolled',HL.scrollTop>40); { const f=document.getElementById('hlFeat').getBoundingClientRect(); document.getElementById('hlNav').classList.toggle('dk',f.top<=40&&f.bottom>40); } document.getElementById('hlTop').classList.toggle('show',HL.scrollTop>innerHeight*.8);
+HL.addEventListener('scroll',()=>{ document.getElementById('hlNav').classList.toggle('scrolled',HL.scrollTop>40); document.getElementById('hlTop').classList.toggle('show',HL.scrollTop>innerHeight*.8);
   if(document.getElementById('hlKpi').getBoundingClientRect().top<innerHeight*.85) hlKpi(); const r=document.getElementById('hlData').getBoundingClientRect(); if(r.top<innerHeight*.7) hlFill(true); });
 // 첫 화면: 마우스를 움직이면 그림이 살짝 따라 기울어짐
 const hero=document.getElementById('hlHero'), hlImg=document.getElementById('hlImg');
@@ -1608,10 +1477,13 @@ document.getElementById('ptTick').textContent=PT_TICK[0];
 
 /* 02 안경 기능 슬라이드 — 기능 하나씩, 그 장면을 짧게 되풀이 */
 const HSLIDES=[
-  { t:[T.glasses,T.glasses+5], h:'안경 연결', p:'안경을 쓰면 바로 켜지고 119 상황실과 연결돼요. 목격자가 압박 중인지도 함께 보여요.', hl:'hStat' },
-  { t:[28,46], h:'거리 · 방향 안내', p:'환자까지 남은 거리와 방향 화살표. 바닥에도 길 표시가 떠서 계단까지 헤매지 않아요.', hl:'hNavi' },
-  { t:[28,46], h:'환자 위치 표시', p:'벽이나 층 너머에 있어도 환자가 있는 곳에 🫀 표시와 거리가 따라다녀요.' },
-  { t:[T.arrive,T.chest-.2], h:'전원 버튼 표시', p:'제세동기를 바라보면 누를 버튼에 빛나는 원이 떠요.' },
+  // 실사 컷 (팀이 만든 이미지)
+  { img:'img/fn1.jpg', fx:'det', o:['62%','42%'], h:'AI CCTV가 쓰러짐을 감지', p:'승강장 CCTV 영상을 AI가 보고 있다가, 사람이 쓰러져 움직이지 않으면 바로 알아채요. 동시에 119에 자동 신고해요.' },
+  { img:'img/fn2.jpg', fx:'call', o:['42%','22%'], h:'R2U 보관함이 도움을 요청', p:'보관함 경보등이 켜지고 소리가 울리며, 가장 가까운 사람을 불러요. 안에는 제세동기와 R2U 안경이 함께 있어요.' },
+  { img:'img/fn3.jpg', o:['55%','55%'], h:'안경을 쓰면 길 안내 시작', p:'안경을 쓰는 순간 119 상황실과 연결되고, “제세동기를 들고 출발하세요” 안내와 함께 환자까지 거리가 떠요.' },
+  { img:'img/fn4.jpg', o:['50%','60%'], h:'화살표를 따라 환자에게', p:'바닥에 화살표가 보이고, 남은 거리와 다음 방향(예: 40m 뒤 계단)을 알려 줘요. 아래에는 구급대가 어디쯤인지 늘 보여요.' },
+  { img:'img/fn5.jpg', o:['45%','62%'], h:'도착 — 제세동기 작동법 안내', p:'제세동기를 바라보면 누를 버튼에 빛나는 원이 떠요. 오른쪽 7단계 목록으로 지금 할 일을 알려 줘요.' },
+  // 아직 실사 컷이 없는 단계는 3D 화면으로
   { t:[T.chest,T.pouch-.2], h:'부착부위 확보', p:'패드를 붙일 가슴 부위를 점선으로 보여 줘요. 옷을 걷거나 가위로 자르도록 안내해요.' },
   { t:[T.pads,T.analyze-.2], h:'패드 붙일 자리', p:'오른쪽 빗장뼈 아래 · 왼쪽 옆구리. 몸 위에 정확한 자리가 빛나요.' },
   { t:[T.analyze,T.shockBtn-.2], h:'손 떼기 경고', p:'분석하는 동안 환자 둘레에 빨간 원. 목격자도 잠깐 손을 떼요.' },
@@ -1619,8 +1491,24 @@ const HSLIDES=[
   { t:[T.shock+1,T.shock+14], h:'가슴압박 자리 · 박자', p:'쇼크 뒤 바로 압박. 누를 자리가 110회/분 박자에 맞춰 뛰어요.' },
   { t:[60,130], h:'구급대 진행 바', p:'신고됨 → 출동 → 역 도착 → 환자 인계. 구급대가 어디쯤인지 아래에 늘 보여요.', hl:'ems' },
 ];
+const FN_N=HSLIDES.filter(x=>x.img).length;
+document.getElementById('fnDots').innerHTML=HSLIDES.filter(x=>x.img).map(()=>'<i></i>').join('');
+let fnFlip=false;
+function showFn(i,S){ const hud=document.getElementById('hud'); hud.classList.add('img');
+  fnFlip=!fnFlip; const on=document.getElementById(fnFlip?'fnLA':'fnLB'), off=document.getElementById(fnFlip?'fnLB':'fnLA');
+  const im=on.querySelector('img'); im.src=S.img; im.style.setProperty('--ox',S.o?S.o[0]:'50%'); im.style.setProperty('--oy',S.o?S.o[1]:'50%');
+  on.classList.remove('on'); void on.offsetWidth; on.classList.add('on'); off.classList.remove('on');
+  const cap=document.querySelector('#fnShow .fcap'); cap.style.animation='none'; void cap.offsetWidth; cap.style.animation='';
+  document.getElementById('fnNo').textContent=`R2U 안경 기능 ${i+1} / ${FN_N}`; document.getElementById('fnT').textContent=S.h; document.getElementById('fnP').textContent=S.p;
+  [...document.getElementById('fnDots').children].forEach((d,j)=>d.classList.toggle('on',j<=i));
+  const fx=document.getElementById('fnFx');
+  fx.innerHTML = S.fx==='det' ? '<div class="detBox" style="left:59.5%;top:39%;width:9.5%;height:6.5%"><span>⚠ 쓰러짐 감지 · 119 자동 신고</span></div>'
+    : S.fx==='call' ? '<div class="ring2" style="left:42.4%;top:21%"></div><div class="ring2 b" style="left:42.4%;top:21%"></div><div class="callTag" style="left:47%;top:15%">📢 가장 가까운 분, 도와주세요!</div>' : ''; }
 document.getElementById('hDots').innerHTML=HSLIDES.map(()=>'<i></i>').join('');
-function showHudSlide(i){ hslide=i; const S=HSLIDES[i]; storyT=S.t[0]; playing=true; snap=true;
+function showHudSlide(i){ hslide=i; const S=HSLIDES[i];
+  document.body.classList.toggle('fnImg',!!S.img);
+  if(S.img){ showFn(i,S); return; }
+  document.getElementById('hud').classList.remove('img'); storyT=S.t[0]; playing=true; snap=true;
   document.getElementById('hNo').textContent='안경 기능 '+(i+1)+' / '+HSLIDES.length;
   document.getElementById('hT').textContent=S.h; document.getElementById('hP').textContent=S.p;
   document.querySelectorAll('#hud .hl').forEach(e=>e.classList.remove('hl'));
@@ -1761,10 +1649,10 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000); last=now; clock+=dt;
   const s=STOPS[cur];
   const hOn = s.id==='hud' && gPhase!=='intro' && document.getElementById('hud').classList.contains('on');
-  const sp = s.id==='story' ? slideSpeed() : hOn ? 2.5 : s.speed, t1 = s.id==='story' ? SLIDES[slide].t[1] : hOn ? HSLIDES[hslide].t[1] : s.t1;
+  const sp = s.id==='story' ? slideSpeed() : hOn ? 2.5 : s.speed, t1 = s.id==='story' ? SLIDES[slide].t[1] : hOn ? (HSLIDES[hslide].t?HSLIDES[hslide].t[1]:storyT) : s.t1;
   if(playing && sp) storyT=Math.min(t1, storyT+dt*sp);
   if(s.id==='monitor' && monPlay && monStage>0){ const m=MSTAGE[monStage-1]; storyT=Math.min(m[2], storyT+dt*Math.max(2.2,(m[2]-m[1])/5.5)); if(storyT>=m[2]){ monPlay=false; drawStage(); } }
-  if(hOn && playing && storyT>=t1) storyT=HSLIDES[hslide].t[0];
+  if(hOn && HSLIDES[hslide].t && playing && storyT>=t1) storyT=HSLIDES[hslide].t[0];
   if(s.id==='situ' && storyT>=s.t1){ holdT+=dt; if(holdT>2.5) go(HUB); }
   const view = s.id==='beat' ? beatFrame(now,dt) : s.id==='situ' ? (storyT>=T.glasses?'hud':'story') : s.id==='hud' ? (hOn?'hud':'gintro') : s.id;
   if(s.id!=='beat' && canvas.style.transform){ canvas.style.transform=''; canvas.style.translate=''; }
@@ -1800,7 +1688,6 @@ function frame(now){
 const q=new URLSearchParams(location.search);
 go(+(q.get('s')||0));
 if(q.has('sl')){ if(STOPS[cur].id==='hud'){ gPhase='on'; document.getElementById('hud').classList.add('on'); document.getElementById('gIntro').classList.remove('on'); showHudSlide(+q.get('sl')); } else showSlide(+q.get('sl')); }
-if(q.has('f')) openFeat(Math.max(0,Math.min(FEAT.length-1,(+q.get('f')||1)-1)));   // ?f=3 → 기능 비교 3단계
 if(q.has('t')){ storyT=+q.get('t'); playing=false; }
 document.getElementById('loading').style.opacity=0; setTimeout(()=>document.getElementById('loading').remove(),700);
 requestAnimationFrame(frame);
