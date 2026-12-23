@@ -444,6 +444,17 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #homeLand .dn2{text-align:center;flex:1} #homeLand .dn2 svg{width:100%;max-width:120px}
 #homeLand .dn2 .bg{fill:none;stroke:#eef0f4;stroke-width:11} #homeLand .dn2 .fg{fill:none;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.5s cubic-bezier(.22,1,.36,1)}
 #homeLand .dn2 text{font-size:17px;font-weight:900;text-anchor:middle;fill:#16181d} #homeLand .dn2 .l{font-size:12.5px;font-weight:700;color:#4a4e5a;line-height:1.35;margin-top:4px}
+/* 이유 말풍선 (마우스 올리기 · 키보드 · 터치) */
+#homeLand .dn2.has{position:relative;cursor:help;outline:none;border-radius:14px} #homeLand .dn2.has:focus-visible{box-shadow:0 0 0 2px #ff5a14}
+#homeLand .dn2 .more{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:#f0f1f5;font-size:11.5px;font-weight:800;color:#5a5f6e;white-space:nowrap}
+#homeLand .dn2.has:is(:hover,:focus) .more{background:#16181d;color:#fff}
+#homeLand .tip{position:absolute;z-index:5;left:0;bottom:calc(100% + 10px);width:290px;max-width:66vw;box-sizing:border-box;padding:16px 18px;border-radius:14px;background:#16181d;color:#fff;text-align:left;word-break:keep-all;box-shadow:0 14px 34px rgba(20,24,40,.28);visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .16s,transform .16s,visibility .16s;pointer-events:none}
+#homeLand .dn2.has::before{content:"";position:absolute;z-index:6;left:50%;bottom:calc(100% + 4px);width:14px;height:14px;margin-left:-7px;background:#16181d;transform:rotate(45deg);visibility:hidden;opacity:0;transition:opacity .16s;pointer-events:none}
+#homeLand .dn2.has:is(:hover,:focus) .tip,#homeLand .dn2.has:is(:hover,:focus)::before{visibility:visible;opacity:1} #homeLand .dn2.has:is(:hover,:focus) .tip{transform:none}
+#homeLand .tip strong{display:block;font-size:14.5px;font-weight:900;margin-bottom:10px}
+#homeLand .tip .rs{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13px;font-weight:700;margin-top:8px} #homeLand .tip .rs u{grid-column:1/-1;height:5px;border-radius:3px;background:rgba(255,255,255,.16);text-decoration:none;overflow:hidden} #homeLand .tip .rs u i{display:block;height:100%;border-radius:3px;background:var(--c)}
+#homeLand .tip small{display:block;margin-top:12px;font-size:11.5px;line-height:1.5;color:#b9bdca}
+@media (max-width:900px){#homeLand .grid2{grid-template-columns:minmax(0,1fr)} #homeLand .box.w2{grid-column:auto} #homeLand .dns{flex-wrap:wrap;justify-content:flex-start;gap:18px 0} #homeLand .dn2{flex:0 0 50%} #homeLand .dn2:nth-child(even) .tip{left:auto;right:0}}
 #homeLand .hb{margin-top:14px} #homeLand .hb .r{display:grid;grid-template-columns:118px 1fr 58px;gap:10px;align-items:center;margin:10px 0;font-size:13.5px;font-weight:700;color:#4a4e5a}
 #homeLand .hb .tr{height:18px;border-radius:9px;background:#f0f1f5;overflow:hidden} #homeLand .hb .tr i{display:block;height:100%;width:0;border-radius:9px;transition:width 1.3s cubic-bezier(.22,1,.36,1)}
 #homeLand .hb .r b{text-align:right;font-variant-numeric:tabular-nums}
@@ -560,7 +571,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     <div class="grid2">
       <div class="box w2"><h3>연도별 심정지 환자 수</h3><div class="big">31,764<small style="font-size:16px;color:#8a8fa0"> 명 (2025)</small></div><div style="font-size:13px;color:#6b7080">약 16분마다 1명 · 매년 3만 명 이상</div><div class="bars" id="hlYear"></div><div class="src">질병관리청·소방청 급성심장정지조사 (2026.12.03 발표)</div></div>
       <div class="box"><h3>골든타임 vs 구급대</h3><div class="hb" id="hlEms"></div><div class="src">질병관리청 「가슴 뛰게 하는 4분」 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
-      <div class="box w2"><h3>숫자로 보는 현실</h3><div class="dns" id="hlDn"></div><div class="src">44.1%·15.4% 국내 5년 점검 연구(심폐소생술 가이드라인 2장 인용) · 55% 인천 심정지 출동 지점, 2026년 최근 3개월(아시아투데이 보도) · 31.3% 질병관리청 · 1% 대구 지역 연구 · 55%와 1%는 전국 통계 아님</div></div>
+      <div class="box w2"><h3>숫자로 보는 현실</h3><div class="dns" id="hlDn"></div><div class="src">44.1%·15.4% 서울 공공 AED 23,619대 점검, 2013~2017년(Kim 외, Scientific Reports 2022) · 55% 인천 심정지 출동 지점, 2026년 최근 3개월(아시아투데이 보도) · 31.3% 질병관리청 · 1% 대구 지역 연구 · 31.3% 외에는 지역 자료(전국 통계 아님)</div></div>
       <div class="box"><h3>생존율 추이</h3><div class="big">9.5%</div><div style="font-size:13px;color:#6b7080">2025 · 여전히 10명 중 1명 미만</div><div class="bars" id="hlSurv" style="height:120px"></div><div class="src">질병관리청 급성심장정지조사</div></div>
       <!-- 시뮬레이션 카드: 잠시 숨김. 다시 보이려면 hidden 을 지우고 아래 지하철 카드의 style 도 지우기 -->
       <div class="box w2 sim" hidden><h3>첫 제세동까지 걸리는 시간 — 시뮬레이션</h3><div id="hlSim"></div>
@@ -1328,9 +1339,11 @@ const YEARS=[[2020,31652],[2021,33235],[2022,35018],[2023,33586],[2024,33034],[2
 document.getElementById('hlYear').innerHTML=YEARS.map(y=>`<div class="c${y[0]===2025?'':' dim'}"><b>${y[1].toLocaleString()}</b><i data-h="${(y[1]-28000)/(36000-28000)*100}"></i><span>${y[0]}</span></div>`).join('');
 document.getElementById('hlSurv').innerHTML=[[2023,8.6],[2024,9.2],[2025,9.5]].map(y=>`<div class="c${y[0]===2025?'':' dim'}"><b>${y[1]}%</b><i data-h="${y[1]/10*100}"></i><span>${y[0]}</span></div>`).join('');
 document.getElementById('hlEms').innerHTML=[['골든타임','4분',4,'#ff5a14'],['서울 구급대','7.5분',7.5,'#9aa0b2'],['전국 구급대','8.0분',8,'#c3c7d2']].map(r=>`<div class="r"><span>${r[0]}</span><div class="tr"><i data-w="${r[2]/8*100}" style="background:${r[3]}"></i></div><b>${r[1]}</b></div>`).join('')+'<div style="font-size:13px;color:#6b7080;margin-top:6px">4분 안에 오는 경우는 <b style="color:#ff5a14">18.9%</b> (5명 중 1명)</div>';
-const HL_DN=[[44.1,'24시간 이용은<br>안 되는 AED','#ff5a14'],[15.4,'바로<br>못 쓰는 AED','#ffb547'],[55,'AED가 3분<br>거리 밖 (인천)','#3b5bdb'],[31.3,'일반인<br>CPR (2023)','#1fa37a'],[1,'일반인<br>제세동 ⚠','#e5383b']];
+const HL_DN=[[44.1,'24시간 이용은<br>안 되는 AED','#ff5a14',['24시간 이용이 안 되는 이유',[['24시간 들어갈 수 없는 곳에 있음',75.3],['패드가 유효하지 않음',29.3],['기기 고장',7.8],['배터리 문제',6.5]]]],[15.4,'바로<br>못 쓰는 AED','#ffb547',['바로 못 쓰는 이유',[['패드가 유효하지 않음',83.7],['기기 고장',22.1],['배터리 문제',17.2]]]],[55,'AED가 3분<br>거리 밖 (인천)','#3b5bdb'],[31.3,'일반인<br>CPR (2023)','#1fa37a'],[1,'일반인<br>제세동 ⚠','#e5383b']];
 const DC2=2*Math.PI*46;
-document.getElementById('hlDn').innerHTML=HL_DN.map(d=>`<div class="dn2"><svg viewBox="0 0 110 110"><circle class="bg" cx="55" cy="55" r="46"/><circle class="fg" cx="55" cy="55" r="46" stroke="${d[2]}" stroke-dasharray="${DC2}" stroke-dashoffset="${DC2}" data-v="${d[0]}"/><text x="55" y="61">${d[0]}%</text></svg><div class="l">${d[1]}</div></div>`).join('');
+const dnTip=d=>d[3]?`<span class="more">이유 보기</span><div class="tip" role="tooltip" id="tip${d[0]*10}" style="--c:${d[2]}"><strong>${d[3][0]}</strong>${d[3][1].map(x=>`<div class="rs"><span>${x[0]}</span><b>${x[1]}%</b><u><i style="width:${x[1]}%"></i></u></div>`).join('')}<small>한 대에 이유가 여러 개일 수 있어 합이 100%를 넘어요.<br>서울 공공 AED 23,619대 점검, 2013~2017년</small></div>`:'';
+document.getElementById('hlDn').innerHTML=HL_DN.map(d=>`<div class="dn2${d[3]?' has':''}"${d[3]?` tabindex="0" aria-describedby="tip${d[0]*10}"`:''}><svg viewBox="0 0 110 110"><circle class="bg" cx="55" cy="55" r="46"/><circle class="fg" cx="55" cy="55" r="46" stroke="${d[2]}" stroke-dasharray="${DC2}" stroke-dashoffset="${DC2}" data-v="${d[0]}"/><text x="55" y="61">${d[0]}%</text></svg><div class="l">${d[1]}</div>${dnTip(d)}</div>`).join('');
+HL.querySelectorAll('.dn2.has').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); el.focus(); }));
 document.getElementById('hlSim').innerHTML=[['불리하게',172,144,'28초 단축'],['중간',286,138,'약 2분 27초 단축'],['유리하게',415,148,'약 4분 27초 단축']].map(r=>`<div class="row3"><span>${r[0]}</span><div class="pair"><div class="tr"><i data-w="${r[1]/415*100}" style="background:#c3c7d2"></i></div><div class="tr"><i data-w="${r[2]/415*100}" style="background:#ff5a14"></i></div><em>${mmss(r[1])} → ${mmss(r[2])} · ${r[3]}</em></div></div>`).join('');
 /* 현상·문제 정의 점 그래프 */
 const stDots=(n,on)=>Array.from({length:n},(_,i)=>`<i${i<on?' class="on"':''}></i>`).join('');
