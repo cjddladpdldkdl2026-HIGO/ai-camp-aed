@@ -144,9 +144,7 @@ const STEPS=[
   [{ img:'img/fn5.jpg?v=clean2', o:['45%','62%'],
      ar:'<div class="ar ring" style="left:47.8%;top:67.6%;width:58px;height:58px"></div><div class="ar tag" style="left:47.8%;top:62%">① 전원 버튼</div><div class="ar ring beat" style="left:54.5%;top:47%;width:64px;height:64px"></div><div class="ar tag g" style="left:38%;top:33%">✓ 가슴압박 중 · 110회/분</div>',
      ui:ST+'<div class="msg"><span class="no">1</span>초록 전원 버튼을 누르세요<small>그다음 부착부위 확보 → 패드 붙이기</small></div>'+stp(0)+ems(1,'역 도착까지','7:30') }],
-  [{ img:'img/fn5.jpg?v=clean2', o:['55%','45%'],
-     ar:'<div class="ar ring beat" style="left:54.5%;top:47%;width:64px;height:64px"></div>',
-     ui:'<div class="chips"><span>📍 ○○역 B2 승강장 3-2</span><span>⏱ 쓰러진 뒤 2:18 · 첫 쇼크 1회</span><span>🫀 가슴압박 진행 중</span><span>👓 시민 안경 화면 공유 중</span></div>'+stp(6)+ems(2.85,'환자 인계까지','0:40') }],
+  null,   // 6 인계: 그림 준비 중 (빈칸)
 ];
 let k=0, sub=0, clock0=0;
 const $=id=>document.getElementById(id);
@@ -156,17 +154,17 @@ const tabs=[...$('tabs').children];
 tabs.forEach((b,i)=>b.onclick=()=>show(i,0));
 function fit(){ const st=$('stage'), W=st.clientWidth, H=st.clientHeight, s=Math.max(W/1344,H/756), ph=$('ph'); ph.style.width=1344*s+'px'; ph.style.height=756*s+'px'; }
 addEventListener('resize',fit);
-function show(i,j){ k=i; sub=j; const S=STEPS[i][j], F=FEAT[i];
+function show(i,j){ k=i; sub=j; const S=STEPS[i]?STEPS[i][j]:{img:'',o:['50%','50%'],ar:'',ui:''}, F=FEAT[i];
   tabs.forEach((b,n)=>{ b.classList.toggle('on',n===i); b.classList.toggle('done',n<i); });
   $('old').textContent=F[1]; $('new').textContent=F[2]; $('more').textContent=F[3];
-  $('sub').innerHTML = STEPS[i].length>1 ? STEPS[i].map((_,n)=>`<i class="${n<=j?'on':''}"></i>`).join('') : '';
-  const ph=$('ph'); $('img').src=S.img; ph.style.setProperty('--ox',S.o[0]); ph.style.setProperty('--oy',S.o[1]);
+  $('sub').innerHTML = STEPS[i]&&STEPS[i].length>1 ? STEPS[i].map((_,n)=>`<i class="${n<=j?'on':''}"></i>`).join('') : '';
+  const ph=$('ph'); $('img').src=S.img; $('img').style.visibility=S.img?'':'hidden'; ph.style.setProperty('--ox',S.o[0]); ph.style.setProperty('--oy',S.o[1]);
   $('ar').innerHTML=S.ar; $('ui').innerHTML=S.ui;
   ph.classList.remove('kb','fade'); void ph.offsetWidth; ph.classList.add('kb','fade');
   $('ui').classList.remove('fade'); void $('ui').offsetWidth; $('ui').classList.add('fade');
   clock0=performance.now(); fit(); }
-function next(){ if(sub<STEPS[k].length-1) show(k,sub+1); else if(k<FEAT.length-1) show(k+1,0); }
-function prev(){ if(sub>0) show(k,sub-1); else if(k>0) show(k-1,STEPS[k-1].length-1); }
+function next(){ if(STEPS[k]&&sub<STEPS[k].length-1) show(k,sub+1); else if(k<FEAT.length-1) show(k+1,0); }
+function prev(){ if(sub>0) show(k,sub-1); else if(k>0) show(k-1,STEPS[k-1]?STEPS[k-1].length-1:0); }
 addEventListener('keydown',e=>{
   if(e.key===' '||e.key==='ArrowRight'){ e.preventDefault(); next(); }
   else if(e.key==='ArrowLeft'){ e.preventDefault(); prev(); }
