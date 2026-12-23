@@ -680,7 +680,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   </section>
   <section class="light" id="hlData">
     <div class="k">DATA</div><h2>우리가 찾은 근거</h2><p class="lead2">공공데이터와 논문에서 찾은 숫자예요. ⚠ 일부는 원문 확인 중이에요.</p>
-    <div class="kpi" id="hlKpi"><div><b data-n="31764">0</b><span>2025년 심정지 환자 (명)</span></div><div><b data-n="16" data-s="분">0</b><span>마다 1명 심장이 멈춤</span></div><div><b data-t="4분 vs 7.5분">4분 vs 7.5분</b><span>골든타임 vs 서울 구급대</span></div><div class="o simOnly"><b data-t="2:27">2:27</b><span>R2U로 줄어드는 시간 (시뮬레이션)</span></div></div>
+    <div class="kpi" id="hlKpi"><div><b data-n="31764">0</b><span>2025년 심정지 환자 (명)</span></div><div><b data-n="17" data-s="분">0</b><span>마다 1명 심장이 멈춤</span></div><div><b data-t="4분 vs 7.5분">4분 vs 7.5분</b><span>골든타임 vs 서울 구급대</span></div><div class="o simOnly"><b data-t="2:27">2:27</b><span>R2U로 줄어드는 시간 (시뮬레이션)</span></div></div>
     <div class="story"><div class="stTag">지금 무슨 일이 일어나고 있나</div><h3>매일 87명의 심장이 멈춥니다</h3>
       <div class="two">
         <div><h4>하루 약 87명 중 약 16명은 공공장소에서 쓰러져요</h4>
@@ -701,7 +701,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
       <p class="define">심정지 현장의 시민은 AED를 제때 찾지 못하고, 찾아도 정확히 쓰지 못해 골든타임 4분을 놓친다.</p>
       <div class="src">주황색은 문제인 비율이에요. 세 수치는 서로 다른 조사라 막대끼리 비교할 수 없고, ‘모른다’는 우리 팀의 해석이에요. 99.1%와 79.2%는 100%에서 원래 수치를 뺀 값이에요.<br>0.9% 소방청 품질관리보고서(2025년도, 파이낸셜뉴스 인용) · 20.8% 대구 시민 1,001명 조사(2018) · 63.2% 박시은(2016, 일반인 76명 마네킹 실험)</div></div>
     <div class="grid2">
-      <div class="box w2"><h3>연도별 심정지 환자 수</h3><div class="big">31,764<small style="font-size:16px;color:#8a8fa0"> 명 (2025)</small></div><div style="font-size:13px;color:#6b7080">약 16분마다 1명 · 매년 3만 명 이상</div><div class="bars" id="hlYear"></div><div class="src">질병관리청·소방청 급성심장정지조사 (2026.12.03 발표)</div></div>
+      <div class="box w2"><h3>연도별 심정지 환자 수</h3><div class="big">31,764<small style="font-size:16px;color:#8a8fa0"> 명 (2025)</small></div><div style="font-size:13px;color:#6b7080">약 17분마다 1명 · 매년 3만 명 이상</div><div class="bars" id="hlYear"></div><div class="src">질병관리청·소방청 급성심장정지조사 (2026.12.03 발표)</div></div>
       <div class="box"><h3>골든타임 vs 구급대</h3><div class="hb" id="hlEms"></div><div class="src">질병관리청 「가슴 뛰게 하는 4분」 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
       <div class="box w2"><h3>숫자로 보는 현실</h3><div class="dns" id="hlDn"></div><div class="src">44.1%·15.4% 서울 공공 AED 23,619대 점검, 2013~2017년(Kim 외, Scientific Reports 2022) · 6.1% 전국 2025년, 질병관리청·소방청 · 46.6% 전국 2016~2021년, 목격되고 일반인 CPR도 받은 성인 중 AED를 쓴 234명(미사용 23.0%, 조건을 맞추면 뚜렷한 차이 없음, Heo 외 2024) · −9% 국내 전국 자료(Ko 외 2020, 심폐소생술 가이드라인 2장 인용)</div></div>
       <div class="box"><h3>생존율 추이</h3><div class="big">9.5%</div><div style="font-size:13px;color:#6b7080">2025 · 여전히 10명 중 1명 미만</div><div class="bars" id="hlSurv" style="height:120px"></div><div class="src">질병관리청 급성심장정지조사</div></div>
@@ -930,7 +930,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 /* ───────── 숫자 (팀원 수정 사항은 여기만 고치기) ───────── */
 const CFG = {
   title: [
-    { n:'16분', u:'마다 1명', l:'누군가의 심장이 멈춰요', s:'2025년 심정지 31,764명 · 질병관리청·소방청' },
+    { n:'17분', u:'마다 1명', l:'누군가의 심장이 멈춰요', s:'2025년 심정지 31,764명 · 질병관리청·소방청' },
     { n:'4분', u:' vs 7.5분', l:'골든타임 vs 서울 구급대 평균 도착', s:'소방청 2026 통계연보로 계산' },
     { n:'70%', u:'', l:'제세동기가 딱 1대뿐인 서울 지하철역', s:'서울교통공사 2026.9 · 1~8호선 240개 역' },
     { n:'82%', u:'', l:'승강장에 제세동기가 없는 역', s:'같은 자료 · 근사치' },
@@ -1294,7 +1294,7 @@ document.getElementById('cards').innerHTML = CFG.issues.map((c,i)=>`<div class="
 const mmss=s=>{ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
 document.getElementById('cAv').textContent=mmss(CFG.noAI); document.getElementById('cBv').textContent=mmss(CFG.withAI);
 document.getElementById('cSave').textContent=CFG.saveText; document.getElementById('cRange').textContent=CFG.rangeText; document.getElementById('cSrc').textContent=CFG.src;
-document.getElementById('endBig').innerHTML = !CFG.showSim ? `약 <b>16분마다 1명</b>, 매년 3만 명 이상의 심정지<br><span style="font-size:15px;color:var(--ink3)">구급대가 오기 전 시간을 법니다</span>` : `첫 제세동까지 <b>${CFG.saveText.replace(' 단축','')}</b> 단축 (시뮬레이션 “중간” 경우)<br><span style="font-size:15px;color:var(--ink3)">약 16분마다 1명 · 매년 3만 명 이상의 심정지 — 구급대가 오기 전 시간을 법니다</span>`;
+document.getElementById('endBig').innerHTML = !CFG.showSim ? `약 <b>17분마다 1명</b>, 매년 3만 명 이상의 심정지<br><span style="font-size:15px;color:var(--ink3)">구급대가 오기 전 시간을 법니다</span>` : `첫 제세동까지 <b>${CFG.saveText.replace(' 단축','')}</b> 단축 (시뮬레이션 “중간” 경우)<br><span style="font-size:15px;color:var(--ink3)">약 17분마다 1명 · 매년 3만 명 이상의 심정지 — 구급대가 오기 전 시간을 법니다</span>`;
 
 /* 01 상황실 기록 */
 const LOG=[   // [시각, 말하는 쪽(ai·s119·fld), 내용, 강조]
@@ -1444,7 +1444,7 @@ const slideSpeed=()=>{ const S=SLIDES[slide]; return Math.max(2,(S.t[1]-S.t[0])/
 const HOME_SLIDES=[
   { k:'우리 팀 아이템 01', h:'<em>AI 안경</em>이<br>길과 패드 자리를 보여 줘요', d:'제세동기 보관함 안에 함께 있는 R2U 안경. 쓰면 119와 연결되고, 환자까지 길 · 버튼 · 패드 붙일 자리를 눈앞에 띄워요.', m:[['80m','길 안내'],['7단계','제세동기 안내'],['0초','압박 끊김']] },
   { k:'우리 팀 아이템 02', h:'<em>제세동기</em>가<br>사람을 불러요', d:'쓰러짐을 알아채면 119에 자동 신고하고, 보관함이 울리며 가장 가까운 사람에게 도움을 청해요.', m:[['419대','서울 지하철 AED'],['70%','1대뿐인 역'],['82%','승강장에 없음']] },
-  { k:'R2U 시스템', h:'골든타임 <em>4분</em>,<br>구급대가 오기 전에', d:'제세동기가 부르고, 안경이 안내하고, 119 상황실이 함께 지켜봐요.'+(CFG.showSim?' 첫 제세동까지 약 2분 27초를 줄여요(시뮬레이션).':''), m:[['16분','마다 1명 심정지'],['7.5분','서울 구급대 평균'],CFG.showSim?['2:27','단축 (중간 경우)']:['31,764명','2025년 심정지']] },
+  { k:'R2U 시스템', h:'골든타임 <em>4분</em>,<br>구급대가 오기 전에', d:'제세동기가 부르고, 안경이 안내하고, 119 상황실이 함께 지켜봐요.'+(CFG.showSim?' 첫 제세동까지 약 2분 27초를 줄여요(시뮬레이션).':''), m:[['17분','마다 1명 심정지'],['7.5분','서울 구급대 평균'],CFG.showSim?['2:27','단축 (중간 경우)']:['31,764명','2025년 심정지']] },
 ];
 let homeSlide=0, homeTimer=0;
 document.getElementById('hmDots').innerHTML=HOME_SLIDES.map((_,i)=>`<i data-i="${i}"></i>`).join('');
@@ -1482,7 +1482,7 @@ document.getElementById('ptSearch').onsubmit=e=>{ e.preventDefault(); const q=do
 document.getElementById('ptQ').addEventListener('keydown',e=>e.stopPropagation());   // 글자 칠 때 발표 단축키가 안 먹게
 // 배너 3장 돌리기
 const PT_BAN=[['아무리 바빠도 딱 4분~','심정지, 아예 모르셔도 됩니다!','AI 안경이 <u>길 · 버튼 · 패드 자리</u>까지 알려 줘요','본 화면은 발표용 예시예요 · 눌러서 상황 영상 보기'],
-  ['16분마다 1명, 누군가의 심장이 멈춥니다','제세동기가 먼저 사람을 불러요','가장 가까운 사람에게 <u>호출 + 119 자동 신고</u>','2025 심정지 31,764명 · 질병관리청·소방청'],
+  ['17분마다 1명, 누군가의 심장이 멈춥니다','제세동기가 먼저 사람을 불러요','가장 가까운 사람에게 <u>호출 + 119 자동 신고</u>','2025 심정지 31,764명 · 질병관리청·소방청'],
   ['구급대 평균 7.5분, 골든타임은 4분','첫 제세동 약 2분 27초 단축','논문 숫자로 계산한 <u>시뮬레이션 “중간” 경우</u>','불리하게 28초 · 유리하게 약 4분 27초']].filter(b=>CFG.showSim||!b[1].includes('2분 27초'));
 let ptB=0; function ptBanShow(){ const b=PT_BAN[ptB]; document.getElementById('ptBanK').textContent=b[0]; document.getElementById('ptBanT').textContent=b[1];
   document.getElementById('ptBanS').innerHTML=b[2]; document.getElementById('ptBanN').textContent=b[3]; }
@@ -1497,7 +1497,7 @@ const PT_TILES=[
     ['⚡ 제세동기 호출','가장 가까운 사람',3],['📍 길 안내','화살표 80m',4],['🩹 패드 자리','몸 위에 표시',4],['🚑 구급대 바','신고 → 인계',4],['🛡️ 법 보호','응급의료법 5조의2',6],['🏁 끝 화면','한 줄 정리',END] ],
   [ ['k','419','서울 지하철 AED'],['k','240','서울교통공사 역'],['k','1.75','역당 평균 대수'],['k','70%','1대뿐인 역'],['k','82%','승강장에 없음'],['k','44','지하 3~5층 대수'],
     ['👓 R2U 안경','카메라·스피커',4],['⚡ 스마트 보관함','경보등·호출',3],['📞 119 연결','영상·위치',3],['🔋 원격 관리','배터리·패드',6],['🔒 개인정보','응급 때만 전송',6],['📦 함께 보관','안경 + 제세동기',4] ],
-  [ ['k','31,764','2025 심정지'],['k','16분','마다 1명'],['k','4분','골든타임'],['k','7.5분','서울 구급대'],['k','18.9%','4분 안 도착'],['k','1%','일반인 제세동'],
+  [ ['k','31,764','2025 심정지'],['k','17분','마다 1명'],['k','4분','골든타임'],['k','7.5분','서울 구급대'],['k','18.9%','4분 안 도착'],['k','1%','일반인 제세동'],
     ['k','2.3m/s','호출된 사람 속도'],['k','79초','도착→첫 쇼크'],['k','53~222초','헤매는 시간'],['k','0~23초','안내로 늘어남'],['k','0초','둘이면 압박 끊김'],['k','0건','AR 무작위 연구'] ],
   [ ...(CFG.showSim?[['k','2:27','첫 제세동 단축'],['k','28초','불리한 경우'],['k','4:27','유리한 경우'],['k','2:18','AI 안경 쪽 시간'],['k','4:46','AI 없음 (중간)'],['k','0초','압박 끊김'],
     ['📊 시간 비교','슬라이드 마지막 장',5]]:[['📊 작동 설명','슬라이드 8장',5]]),['🧪 검증 계획','마네킹 실험',6],['📈 근거 대시보드','숫자 · 출처',-1],['🎬 다시 보기','상황 영상',SITU],['🖥️ 상황실','실시간 화면',3],['🏁 끝','정리',END] ],
