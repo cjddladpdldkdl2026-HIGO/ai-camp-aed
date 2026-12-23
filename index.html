@@ -660,6 +660,7 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
 #homeLand .why b.w{font-size:22px;font-weight:900;color:#16181d;margin-right:12px} #homeLand .why span{font-size:15px;font-weight:700;color:#4a4e5a} #homeLand .why .v{font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:#16181d}
 #homeLand .why .tr{grid-column:1/-1;height:28px;border-radius:8px;background:#f0f1f5;overflow:hidden} #homeLand .why .tr i{display:block;height:100%;width:0;border-radius:8px;background:#ff5a14;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
 #homeLand .why small{grid-column:1/-1;font-size:13px;color:#6b7080}
+#homeLand #stGuide .src{font-size:14px;line-height:1.7;padding-top:18px;border-top:1px solid #eceef3} #homeLand #stGuide .src b{color:#16181d;margin-right:6px} #homeLand .story .src a{color:inherit;text-decoration:underline}
 #homeLand .define{margin:26px 0 0;padding:20px 24px;border-radius:14px;background:#16181d;color:#fff;font-size:clamp(17px,1.5vw,21px);font-weight:800;line-height:1.55}
 @media (max-width:900px){#homeLand .story{padding:22px 18px} #homeLand .story .two{grid-template-columns:1fr;gap:34px} #homeLand .why b.w{display:block}}
 /* 시뮬레이션 수치: CFG.showSim 이 true 일 때만 보임 */
@@ -929,12 +930,17 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
       </div>
       <div class="src">2025년 심정지 31,764건 ÷ 365일 · 질병관리청·소방청(2025) · 한국 심폐소생술 가이드라인(2025)<br>8분은 전국 구급대 평균 도착 시간(8.0분)이에요 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
     <div class="grid2 numRow">
-      <div class="box full fold" id="hlDnBox"><h3 class="foldH">숫자로 보는 현실<button type="button" class="foldB" aria-expanded="false" aria-controls="hlDn">펼치기 ▾</button></h3><div class="dns" id="hlDn"></div><div class="src">56.8% 경기도 한 도시 아파트 주민 308명 조사, 2023~2024년(한국응급구조학회지 28권 3호, 전국 통계 아님) · 43.3% 교육받지 않은 대학생 30명 마네킹 실험(Bang 외 2020) · 6.1% 전국 2025년, 질병관리청·소방청 · −9% 국내 전국 자료(Ko 외 2020, 심폐소생술 가이드라인 2장 인용)</div></div>
+      <div class="box full fold" id="hlDnBox"><h3 class="foldH">숫자로 보는 현실<button type="button" class="foldB" aria-expanded="false" aria-controls="hlDn">펼치기 ▾</button></h3><div class="dns" id="hlDn"></div><div class="src">56.8% 경기도 한 도시 아파트 주민 308명 조사, 2023~2024년(한국응급구조학회지 28권 3호, 전국 통계 아님) · 43.3% 정식 교육을 받지 않은 대학생 30명 마네킹 실험(Bang 외 2020) · 6.1% 전국 2025년, 질병관리청·소방청 · −9% 국내 전국 자료(Ko 외 2020, 심폐소생술 가이드라인 2장 인용)</div></div>
     </div>
     <div class="story"><div class="stTag">왜 시민이 그 4분을 못 채우나</div><h3>AED는 있는데, 쓰이지 않습니다</h3>
       <div id="stWhy"></div>
       <p class="define">심정지 현장의 시민은 AED를 제때 찾지 못하고, 찾아도 정확히 쓰지 못해 골든타임 4분을 놓친다.</p>
-      <div class="src">주황색은 문제인 비율이에요. 패드 실험은 앞의 두 수치와 다른 연구라 막대끼리 크기를 비교할 수 없어요.<br>위치 인지율·교육 이수율: 2025 한국 심폐소생술 가이드라인 10장(2024년 국내 수치) · 패드 위치: 박시은(2016)</div></div>
+      <div class="src">주황색은 문제인 비율이에요. 패드 실험은 앞의 두 수치와 다른 연구라 막대끼리 크기를 비교할 수 없어요.<br>위치 인지율·교육 이수율: 2025 한국 심폐소생술 가이드라인 10장(2024년 국내 수치) · 패드 위치: 박시은(2016), 한국응급구조학회지 20권 1호 83~94쪽 (<a href="https://doi.org/10.14408/KJEMS.2016.20.1.083" target="_blank" rel="noopener">원문</a>)</div></div>
+    <!-- 위 카드의 '틀린다'를 뒷받침하는 근거: 안내 방식별 비교 (Bang 외 2020) -->
+    <div class="story" id="stGuide"><div class="stTag">그럼 무엇이 도움이 되나</div><h3>눈으로 보며 안내하면 덜 틀려요</h3>
+      <h4>패드를 틀린 위치에 붙인 사람의 비율</h4>
+      <div id="stGd"></div>
+      <div class="src"><b>출처</b> Bang JY 외, 「Can Mobile Videocall Assist Laypersons’ Use of Automated External Defibrillators? A Randomized Simulation Study and Qualitative Analysis」, BioMed Research International, 2020권, 논문번호 4069749, 표 3 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7604583" target="_blank" rel="noopener">원문 보기</a><br><b>실험</b> 정식 교육을 받지 않은 대학생 90명을 30명씩 무작위로 나눈 모의실험이에요. 위의 63.2%(박시은 2016)와는 참가자와 판정 기준이 다른 별도 연구예요.<br><b>함께 볼 점</b> AED 도착부터 전기충격까지는 영상통화 안내가 평균 106.7초로, 안내 없음 84.2초보다 길었어요. 영상통화로 한 실험이고, AI 안경을 시험한 결과는 아니에요.</div></div>
     <div class="grid2">
       <!-- 시뮬레이션 카드: 잠시 숨김. 다시 보이려면 CFG.showSim 을 true 로 바꾸기 -->
       <div class="box w2 sim simOnly"><h3>첫 제세동까지 걸리는 시간 — 시뮬레이션</h3><div id="hlSim"></div>
@@ -1945,7 +1951,7 @@ if(document.getElementById('hlSurv'))document.getElementById('hlSurv').innerHTML
 if(document.getElementById('hlEms'))document.getElementById('hlEms').innerHTML=[['골든타임','4분',4,'#ff5a14'],['서울 구급대','7.5분',7.5,'#9aa0b2'],['전국 구급대','8.0분',8,'#c3c7d2']].map(r=>`<div class="r"><span>${r[0]}</span><div class="tr"><i data-w="${r[2]/8*100}" style="background:${r[3]}"></i></div><b>${r[1]}</b></div>`).join('')+'<div style="font-size:13px;color:#6b7080;margin-top:6px">4분 안에 오는 경우는 <b style="color:#ff5a14">18.9%</b> (5명 중 1명)</div>';
 const HL_DN=[
   [56.8,'단지 안 AED 위치를<br>모르는 주민<em>경기도 한 도시 조사</em>','#8b5cf6',['우리 단지 AED, 어디 있는지 아세요?',[['위치를 모름 (175명)',56.8],['위치를 앎 (133명)',43.2]],'아파트 10개 단지 주민 308명 조사, 2023~2024년. 경기도 한 도시의 결과라 전국 통계가 아니에요.<br>한국응급구조학회지 28권 3호(2024)','자세히 보기']],
-  [43.3,'안내 없이 붙인 패드,<br>위치가 틀린 비율<em>대학생 마네킹 실험</em>','#1fa37a',['눈으로 보며 안내하면 덜 틀려요',[['안내 없음 (30명 중 13명)',43.3],['음성통화 안내 (30명 중 8명)',26.7],['영상통화 안내 (30명 중 1명)',3.3]],'패드를 틀린 위치에 붙인 비율이에요. 다만 전기충격까지 걸린 시간은 영상 안내가 106.7초로, 안내 없음 84.2초보다 길었어요.<br>교육받지 않은 대학생 90명, Bang 외(2020)','비교 보기']],
+  [43.3,'안내 없이 붙인 패드,<br>위치가 틀린 비율<em>대학생 마네킹 실험</em>','#1fa37a',['눈으로 보며 안내하면 덜 틀려요',[['안내 없음 (30명 중 13명)',43.3],['음성통화 안내 (30명 중 8명)',26.7],['영상통화 안내 (30명 중 1명)',3.3]],'패드를 틀린 위치에 붙인 비율이에요. 다만 전기충격까지 걸린 시간은 영상 안내가 106.7초로, 안내 없음 84.2초보다 길었어요.<br>정식 교육을 받지 않은 대학생 90명, Bang 외(2020)','비교 보기']],
   [6.1,'일반인 CPR이<br>없을 때 생존율','#3b5bdb',['일반인 CPR 여부에 따른 생존율',[['CPR을 했을 때',15.0],['CPR이 없었을 때',6.1]],'환자 상태가 서로 다른 두 집단을 비교한 값이라, 차이가 모두 CPR 효과는 아니에요.<br>전국 2025년, 질병관리청·소방청','비교 보기']],
   [9,'발견 1분 늦을 때마다<br>좋은 뇌 회복 가능성','#e5383b',['발견이 늦을수록 회복이 어려워요',[],'<b class="m">심정지를 알아채는 게 1분 늦을 때마다 뇌 기능이 잘 회복될 가능성이 직전보다 9% 낮아지는 관련이 있었어요.</b>생존율이 9%라는 뜻이 아니에요.<br>국내 전국 자료, Ko 외(2020), 심폐소생술 가이드라인 2장 인용','설명 보기'],{drop:9}]];
 const DC2=2*Math.PI*46;
@@ -1960,6 +1966,7 @@ HL.querySelectorAll('.dn2.has').forEach(el=>el.addEventListener('click',e=>{ e.s
 document.getElementById('hlSim').innerHTML=[['불리하게',172,144,'28초 단축'],['중간',286,138,'약 2분 27초 단축'],['유리하게',415,148,'약 4분 27초 단축']].map(r=>`<div class="row3"><span>${r[0]}</span><div class="pair"><div class="tr"><i data-w="${r[1]/415*100}" style="background:#c3c7d2"></i></div><div class="tr"><i data-w="${r[2]/415*100}" style="background:#ff5a14"></i></div><em>${mmss(r[1])} → ${mmss(r[2])} · ${r[3]}</em></div></div>`).join('');
 /* 문제 정의 막대: 이름, 문제인 비율, 설명, 원래 수치 */
 document.getElementById('stWhy').innerHTML=[['모른다',50,'AED 설치 위치를 모름','2024년 설치 위치 인지율 50%를 100%에서 뺀 값','약 '],['못 쓴다',63.8,'AED 교육을 받지 않음','2024년 AED 교육 이수율 36.2%를 100%에서 뺀 값'],['틀린다',63.2,'왼쪽 아래 패드를 권장 위치에서 5cm 넘게 벗어나 붙임','일반인 76명 중 48명, 마네킹 실험, 2016년 발표']].map(r=>`<div class="why"><div><b class="w">${r[0]}</b><span>${r[2]}</span></div><div class="v">${r[4]||''}${r[1]}%</div><div class="tr"><i data-w="${r[1]}"></i></div><small>${r[3]}</small></div>`).join('');
+document.getElementById('stGd').innerHTML=[['안내 없음',43.3,13],['음성통화 안내',26.7,8],['영상통화 안내',3.3,1]].map(r=>`<div class="why"><div><b class="w">${r[0]}</b><span>30명 중 ${r[2]}명</span></div><div class="v">${r[1]}%</div><div class="tr"><i data-w="${r[1]}"></i></div></div>`).join('');
 function hlFill(on){ HL.querySelectorAll('[data-h]').forEach(i=>i.style.height=on?i.dataset.h+'%':0); HL.querySelectorAll('[data-w]').forEach(i=>i.style.width=on?i.dataset.w+'%':0);
   HL.querySelectorAll('.dn2 .fg').forEach(c=>c.setAttribute('stroke-dashoffset',on?DC2*(1-(+c.dataset.v)/100):DC2)); }
 // 스크롤하면 떠오르며 나타나기 · 핵심 숫자 올라가기 · 메뉴 바탕 · 맨 위로
