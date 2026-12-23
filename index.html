@@ -579,6 +579,9 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
 /* 숫자 카드 말풍선 (.tip 모양은 원형 그래프와 같음) */
 #homeLand .box.num.has{position:relative;cursor:help;outline:none} #homeLand .box.num.has:is(:hover,:focus){border-color:#ff5a14} #homeLand .box.num.has:is(:hover,:focus) .tip{visibility:visible;opacity:1;transform:none}
 #homeLand .box.num .more{display:inline-block;margin-left:6px;padding:3px 9px;border-radius:999px;background:#f0f1f5;font-size:11.5px;font-weight:800;color:#5a5f6e;white-space:nowrap} #homeLand .box.num.has:is(:hover,:focus) .more{background:#16181d;color:#fff}
+/* 말풍선 안 링크를 누를 수 있게: 열려 있을 때만 마우스를 받고, 카드와의 틈은 ::after 로 이어 줌 */
+#homeLand .box.num.has:is(:hover,:focus,:focus-within) .tip{pointer-events:auto;visibility:visible;opacity:1;transform:none} #homeLand .box.num .tip::after{content:"";position:absolute;left:0;right:0;top:-16px;bottom:-16px;z-index:-1}
+#homeLand .box.num .tip a{color:#ffb38f;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
 #homeLand .box.num .src a{color:inherit;text-decoration:underline}
 #homeLand .box.num.has.dn .tip{bottom:auto;top:calc(100% + 10px)} @media (min-width:901px){#homeLand .box.num.has .tip{left:auto;right:0}}
 #homeLand .box.num{display:flex;flex-direction:column} #homeLand .box.num .big{font-size:clamp(52px,4.6vw,76px);margin:auto 0 4px;line-height:1} #homeLand .box.num .big small{font-size:.38em;color:#8a8fa0;margin-left:4px} #homeLand .box.num .sub{font-size:14px;color:#6b7080;margin-bottom:auto} #homeLand .box.num .src{margin-top:18px}
@@ -917,7 +920,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
       <div class="box num"><h3>2025년 심정지 환자 수</h3><div class="big">31,764<small> 명</small></div><div class="sub">약 17분마다 1명 · 매년 3만 명 이상</div><div class="src">질병관리청·소방청 급성심장정지조사 (2026.12.03 발표)</div></div>
       <div class="box num"><h3>2025년 심정지 환자 생존율</h3><div class="big">9.5<small>%</small></div><div class="sub">여전히 10명 중 1명 미만</div><div class="src">질병관리청 급성심장정지조사</div></div>
       <div class="box num has" tabindex="0" aria-describedby="tipAed"><h3>발견자가 AED로 전기충격까지 한 비율</h3><div class="big">0.9<small>%</small></div><div class="sub">AED 패드를 붙인 비율은 4.0% <span class="more">설명 보기</span></div><div class="src">소방청 2025년도 품질관리보고서 (<a href="https://www.fnnews.com/news/202609271145524382" target="_blank" rel="noopener">파이낸셜뉴스 인용</a>)</div>
-        <div class="tip" role="tooltip" id="tipAed" style="--c:#ff5a14"><strong>100명 중 1명도 안 돼요</strong><div class="rs"><span>AED 패드를 붙임</span><b>4.0%</b><u><i style="width:4%"></i></u></div><div class="rs"><span>실제 전기충격까지 함</span><b>0.9%</b><u><i style="width:.9%"></i></u></div><small>심정지를 발견한 사람이 AED로 실제 전기충격까지 한 비율이에요. AED를 "제대로 쓴 비율"과는 다른 숫자예요.<br>출처: 소방청 「2025년도 119구급서비스 품질관리보고서」를 인용한 파이낸셜뉴스 기사(2026.9.28)<br><span style="word-break:break-all">www.fnnews.com/news/202609271145524382</span></small></div></div>
+        <div class="tip" role="tooltip" id="tipAed" style="--c:#ff5a14"><strong>100명 중 1명도 안 돼요</strong><div class="rs"><span>AED 패드를 붙임</span><b>4.0%</b><u><i style="width:4%"></i></u></div><div class="rs"><span>실제 전기충격까지 함</span><b>0.9%</b><u><i style="width:.9%"></i></u></div><small>심정지를 발견한 사람이 AED로 실제 전기충격까지 한 비율이에요. AED를 "제대로 쓴 비율"과는 다른 숫자예요.<br>출처: 소방청 「2025년도 119구급서비스 품질관리보고서」를 인용한 파이낸셜뉴스 기사(2026.9.28)<br><a href="https://www.fnnews.com/news/202609271145524382" target="_blank" rel="noopener">www.fnnews.com/news/202609271145524382</a></small></div></div>
     </div>
     <div class="story"><div class="stTag">지금 무슨 일이 일어나고 있나</div><h3>하루 약 87명 중 약 16명은 공공장소에서 쓰러져요</h3>
       <div class="two stack">
