@@ -565,9 +565,19 @@ body.atBeat #gt{display:none}
 #homeLand .dn2.has:is(:hover,:focus) .tip,#homeLand .dn2.has:is(:hover,:focus)::before{visibility:visible;opacity:1} #homeLand .dn2.has:is(:hover,:focus) .tip{transform:none}
 #homeLand .tip strong{display:block;font-size:14.5px;font-weight:900;margin-bottom:10px}
 #homeLand .tip .rs{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13px;font-weight:700;margin-top:8px} #homeLand .tip .rs u{grid-column:1/-1;height:5px;border-radius:3px;background:rgba(255,255,255,.16);text-decoration:none;overflow:hidden} #homeLand .tip .rs u i{display:block;height:100%;border-radius:3px;background:color-mix(in srgb,var(--c) 70%,#fff)}
+#homeLand .tip .m{display:block;margin-bottom:8px;font-size:13px;font-weight:800;color:#fff}
 #homeLand .tip small{display:block;margin-top:12px;font-size:11.5px;line-height:1.5;color:#b9bdca}
 @media (max-width:900px){#homeLand .grid2{grid-template-columns:minmax(0,1fr)} #homeLand .box.w2{grid-column:auto} #homeLand .dns{flex-wrap:wrap;justify-content:flex-start;gap:18px 0} #homeLand .dn2{flex:0 0 50%} #homeLand .dn2:nth-child(even) .tip{left:auto;right:0}}
-@media (min-width:901px){#homeLand .dn2:nth-child(n+4) .tip{left:auto;right:0}}
+/* 발표용 큰 말풍선: 뒤쪽 심사위원도 읽을 수 있게. 위쪽 자리가 모자라면 .dn 이 붙어 아래로 열림 */
+@media (min-width:901px){#homeLand .dn2:nth-child(n+4) .tip{left:auto;right:0}
+#homeLand .tip{width:min(600px,46vw);padding:28px 32px;border-radius:22px;bottom:calc(100% + 14px)}
+#homeLand .dn2.has::before{width:22px;height:22px;margin-left:-11px}
+#homeLand .tip strong{font-size:clamp(23px,2vw,30px);margin-bottom:16px;letter-spacing:-.02em}
+#homeLand .tip .rs{font-size:clamp(20px,1.7vw,25px);font-weight:800;gap:6px 18px;margin-top:14px;align-items:end} #homeLand .tip .rs b{font-size:1.2em;font-weight:900;line-height:1.1}
+#homeLand .tip .rs u{height:11px;border-radius:6px} #homeLand .tip .rs u i{border-radius:6px}
+#homeLand .tip .m{font-size:clamp(20px,1.7vw,25px);line-height:1.45;margin-bottom:14px}
+#homeLand .tip small{font-size:clamp(16px,1.25vw,19px);margin-top:20px;color:#d3d6e0}
+#homeLand .dn2.has.dn .tip{bottom:auto;top:calc(100% + 14px)} #homeLand .dn2.has.dn::before{bottom:auto;top:calc(100% + 4px)}}
 #homeLand .dn2 .l em{display:block;margin-top:3px;font-style:normal;font-size:11.5px;color:#6b7080}
 #homeLand .hb{margin-top:14px} #homeLand .hb .r{display:grid;grid-template-columns:118px 1fr 58px;gap:10px;align-items:center;margin:10px 0;font-size:13.5px;font-weight:700;color:#4a4e5a}
 #homeLand .hb .tr{height:18px;border-radius:9px;background:#f0f1f5;overflow:hidden} #homeLand .hb .tr i{display:block;height:100%;width:0;border-radius:9px;transition:width 1.3s cubic-bezier(.22,1,.36,1)}
@@ -1598,10 +1608,13 @@ document.getElementById('hlEms').innerHTML=[['골든타임','4분',4,'#ff5a14'],
 const AED_NOTE='한 대에 이유가 여러 개일 수 있어 합이 100%를 넘어요.<br>서울 공공 AED 23,619대 점검, 2013~2017년';
 const HL_DN=[[44.1,'24시간 이용은<br>안 되는 AED','#ff5a14',['24시간 이용이 안 되는 이유',[['24시간 들어갈 수 없는 곳에 있음',75.3],['패드가 유효하지 않음',29.3],['기기 고장',7.8],['배터리 문제',6.5]],AED_NOTE,'이유 보기']],[15.4,'바로<br>못 쓰는 AED','#ffb547',['바로 못 쓰는 이유',[['패드가 유효하지 않음',83.7],['기기 고장',22.1],['배터리 문제',17.2]],AED_NOTE,'이유 보기']],[6.1,'일반인 CPR이<br>없을 때 생존율','#3b5bdb',['일반인 CPR 여부에 따른 생존율',[['CPR을 했을 때',15.0],['CPR이 없었을 때',6.1]],'환자 상태가 서로 다른 두 집단을 비교한 값이라, 차이가 모두 CPR 효과는 아니에요.<br>전국 2025년, 질병관리청·소방청','비교 보기']],
   [46.6,'일반인이 AED를<br>썼을 때 생존율<em>목격되고 CPR도 받은 환자 기준</em>','#1fa37a',['목격되고 CPR도 받은 환자의 생존율',[['AED를 썼을 때 (234명)',46.6],['AED를 안 썼을 때 (35,606명)',23.0]],'단순 비교예요. 나이·장소 같은 조건을 맞추면 뚜렷한 차이가 없었어요(오즈비 1.01, 95% 신뢰구간 0.70~1.44). 옆의 6.1%·15.0%와는 대상이 달라 비교할 수 없어요.<br>전국 2016~2021년, Heo 외(2024)','비교 보기']],
-  [9,'발견 1분 늦을 때마다<br>좋은 뇌 회복 가능성','#e5383b',['발견이 늦을수록 회복이 어려워요',[],'심정지를 알아채는 게 1분 늦을 때마다 뇌 기능이 잘 회복될 가능성이 직전보다 9% 낮아지는 관련이 있었어요. 생존율이 9%라는 뜻이 아니에요.<br>국내 전국 자료, Ko 외(2020), 심폐소생술 가이드라인 2장 인용','설명 보기'],{txt:'−9%'}]];
+  [9,'발견 1분 늦을 때마다<br>좋은 뇌 회복 가능성','#e5383b',['발견이 늦을수록 회복이 어려워요',[],'<b class="m">심정지를 알아채는 게 1분 늦을 때마다 뇌 기능이 잘 회복될 가능성이 직전보다 9% 낮아지는 관련이 있었어요.</b>생존율이 9%라는 뜻이 아니에요.<br>국내 전국 자료, Ko 외(2020), 심폐소생술 가이드라인 2장 인용','설명 보기'],{txt:'−9%'}]];
 const DC2=2*Math.PI*46;
 const dnTip=d=>d[3]?`<span class="more">${d[3][3]}</span><div class="tip" role="tooltip" id="tip${d[0]*10}" style="--c:${d[2]}"><strong>${d[3][0]}</strong>${d[3][1].map(x=>`<div class="rs"><span>${x[0]}</span><b>${x[1].toFixed(1)}%</b><u><i style="width:${x[1]}%"></i></u></div>`).join('')}<small>${d[3][2]}</small></div>`:'';
 document.getElementById('hlDn').innerHTML=HL_DN.map(d=>`<div class="dn2${d[3]?' has':''}"${d[3]?` tabindex="0" aria-describedby="tip${d[0]*10}"`:''}><svg viewBox="0 0 110 110"><circle class="bg" cx="55" cy="55" r="46"/><circle class="fg" cx="55" cy="55" r="46" stroke="${d[2]}" stroke-dasharray="${DC2}" stroke-dashoffset="${DC2}" data-v="${d[0]}"/><text x="55" y="61">${d[4]?.txt||d[0]+'%'}</text></svg><div class="l">${d[1]}</div>${dnTip(d)}</div>`).join('');
+// 말풍선이 화면 위로 잘리면 아래로 열기 (아래가 더 좁으면 그대로 위)
+const tipSide=el=>{ const b=el.getBoundingClientRect(), up=b.top-70, down=innerHeight-b.bottom; el.classList.toggle('dn', up<el.querySelector('.tip').offsetHeight+14 && down>up); };
+HL.querySelectorAll('.dn2.has').forEach(el=>['pointerenter','focus'].forEach(t=>el.addEventListener(t,()=>tipSide(el))));
 HL.querySelectorAll('.dn2.has').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); el.focus(); }));
 document.getElementById('hlSim').innerHTML=[['불리하게',172,144,'28초 단축'],['중간',286,138,'약 2분 27초 단축'],['유리하게',415,148,'약 4분 27초 단축']].map(r=>`<div class="row3"><span>${r[0]}</span><div class="pair"><div class="tr"><i data-w="${r[1]/415*100}" style="background:#c3c7d2"></i></div><div class="tr"><i data-w="${r[2]/415*100}" style="background:#ff5a14"></i></div><em>${mmss(r[1])} → ${mmss(r[2])} · ${r[3]}</em></div></div>`).join('');
 /* 문제 정의 막대: 이름, 문제인 비율, 설명, 원래 수치 */
