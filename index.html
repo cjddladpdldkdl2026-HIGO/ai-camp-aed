@@ -532,11 +532,10 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
 #homeLand .nav::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(20,24,40,.06);opacity:0;transition:opacity .3s;z-index:-1}
 #homeLand .nav.scrolled::before{opacity:1}
 #homeLand .nav>*{position:relative;top:32px}
-#homeLand .nav.dk::before{background:rgba(15,17,22,.92);box-shadow:none} #homeLand .nav.dk a{color:#dfe2ea} #homeLand .nav.dk .pl{background:#fff;color:#16181d!important}
+#homeLand .nav.dk::before{background:rgba(15,17,22,.92);box-shadow:none} #homeLand .nav.dk a{color:#dfe2ea}
 #homeLand .nav .lg{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:900;color:#ff5a14;margin-right:auto}
 #homeLand .nav .lg svg{width:34px;height:18px}
 #homeLand .nav a{color:#3a3d46;cursor:pointer;text-decoration:none} #homeLand .nav a:hover{color:#ff5a14}
-#homeLand .nav .pl{padding:8px 16px;border-radius:999px;background:#16181d;color:#fff!important}
 #homeLand .lb{position:absolute;left:4vw;bottom:7vh;max-width:380px}
 #homeLand .lb small{font-size:12px;font-weight:800;letter-spacing:.14em;color:#8a8fa0}
 #homeLand .lb p{font-size:24px;font-weight:900;line-height:1.35;letter-spacing:-.02em;margin:8px 0 18px}
@@ -585,7 +584,7 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
 #homeLand .totop.show{opacity:1;pointer-events:auto}
 @media (max-width:1050px){ #homeLand .grid2{grid-template-columns:1fr} #homeLand .box.w2{grid-column:auto} #homeLand .items{grid-template-columns:1fr}
   #homeLand .cards{grid-template-columns:repeat(2,1fr)} #homeLand .kpi{grid-template-columns:repeat(2,1fr)} #homeLand .ha{display:none} #homeLand .rb{display:none}
-  #homeLand .hg{width:86vw;top:52%} #homeLand .nav a:not(.pl){display:none} #homeLand .dns{flex-wrap:wrap} #homeLand .dn2{flex:0 0 30%} }
+  #homeLand .hg{width:86vw;top:52%} #homeLand .nav a{display:none} #homeLand .dns{flex-wrap:wrap} #homeLand .dn2{flex:0 0 30%} }
 #homeLand .grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 #homeLand .box{background:#fff;border:1px solid #e8e9ef;border-radius:20px;padding:22px 24px;box-shadow:0 2px 10px rgba(20,24,40,.04)}
 #homeLand .box.w2{grid-column:span 2}
@@ -881,7 +880,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 <!-- 시작 페이지 — 깔끔한 랜딩 (기본) -->
 <section id="homeLand" class="ov">
     <div class="nav" id="hlNav"><div class="lg">R2U<svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff5a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
-      <a data-to="hlSec">발표 구획</a><a data-to="hlData">근거</a><a data-to="hlFeat">기능</a><a data-to="hlUse">범용성</a><a class="pl" data-i="1">▶ 발표 시작</a></div>
+      <a data-to="hlData">근거</a><a data-to="hlFeat">기능</a><a data-to="hlUse">범용성</a></div>
   <div class="hero" id="hlHero">
     <div class="wm">R2U</div>
     <div class="stage2"><img id="hlImg" class="hg" src="home_glasses.png?v=r2u" alt="R2U 안경"><img class="ha" src="home_aed.png" alt="제세동기"></div>
