@@ -210,6 +210,27 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #hud .ems .amb{position:absolute;top:-4px;transform:translateX(-50%);font-size:20px;filter:drop-shadow(0 0 6px rgba(255,200,58,.8))}
 #hud .ems .rt{text-align:right;color:#ffe7a3} #hud .ems .rt .l{font-size:11.5px;font-weight:700;opacity:.8}
 #hud .ems .rt .n{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+#hud.noframe .frame{display:none}
+#hud .hcard{position:absolute;left:5vw;top:30vh;width:min(330px,27vw);background:rgba(2,20,28,.78);border:1.5px solid rgba(255,210,58,.6);border-radius:16px;
+  padding:14px 18px;color:#e9feff;transition:opacity .3s;text-shadow:none}
+#hud .hcard .no{font-size:12px;font-weight:900;letter-spacing:.12em;color:#ffd23a}
+#hud .hcard h3{margin:6px 0 6px;font-size:22px;letter-spacing:-.01em}
+#hud .hcard p{margin:0;font-size:14px;line-height:1.55;color:#bfeff5}
+#hud .hdots{position:absolute;left:5vw;top:calc(30vh - 16px);display:flex;gap:5px}
+#hud .hdots i{width:22px;height:4px;border-radius:4px;background:rgba(255,255,255,.18)} #hud .hdots i.on{background:#ffd23a}
+#hud .hl{box-shadow:0 0 0 3px #ffd23a,0 0 26px rgba(255,210,58,.65)!important}
+/* 02 첫 장면: 떠 있는 3D 안경 */
+#gIntro{background:radial-gradient(ellipse 55% 60% at 50% 48%,rgba(7,10,20,.35),rgba(7,10,20,.88) 75%)}
+#gIntro .t{position:absolute;left:50%;top:13vh;transform:translateX(-50%);text-align:center}
+#gIntro .t b{display:block;font-size:clamp(30px,3.4vw,46px);font-weight:900;letter-spacing:-.02em}
+#gIntro .t b em{font-style:normal;color:#ff7a1a}
+#gIntro .t span{font-size:15px;color:var(--ink2)}
+#gIntro .hint{position:absolute;left:50%;bottom:16vh;transform:translateX(-50%);padding:10px 22px;border-radius:999px;font-size:16px;font-weight:800;
+  background:rgba(255,122,26,.16);border:1.5px solid rgba(255,122,26,.7);color:#ffd9bd;animation:pulse2 1.6s ease-in-out infinite}
+@keyframes pulse2{50%{box-shadow:0 0 0 10px rgba(255,122,26,0),0 0 24px rgba(255,122,26,.5)}}
+#gIntro .feat{position:absolute;font-size:13px;font-weight:800;color:#cfe8ff;padding:5px 11px;border-radius:9px;background:rgba(8,12,24,.7);border:1px solid var(--line)}
+#gIntro.wear .hint,#gIntro.wear .feat,#gIntro.wear .t{opacity:0;transition:opacity .3s}
+#gFlash{position:fixed;inset:0;background:radial-gradient(circle,rgba(94,240,255,.0),rgba(94,240,255,.55));opacity:0;pointer-events:none;z-index:4}
 #hud .boot{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:900;letter-spacing:.1em;opacity:0;transition:opacity .4s;text-shadow:0 0 14px rgba(94,240,255,.8)}
 #hud .flash{position:absolute;inset:0;background:#fff;opacity:0}
 
@@ -257,6 +278,55 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #end .big{font-size:20px;color:var(--ink2)} #end .big b{font-size:44px;color:var(--green);margin:0 6px}
 
 /* 아래 길잡이 */
+/* 시작 페이지 (웹 메인 화면) */
+#home{pointer-events:none;background:linear-gradient(90deg,rgba(6,8,16,.96) 0,rgba(6,8,16,.85) 40%,rgba(6,8,16,.55) 70%,rgba(6,8,16,.6) 100%),linear-gradient(0deg,rgba(6,8,16,.98) 0,rgba(6,8,16,0) 38%)}
+#home .bar{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:28px;padding:0 4vw;pointer-events:auto;background:linear-gradient(180deg,rgba(6,8,16,.9),transparent)}
+#home .logo{font-size:30px;font-weight:900;letter-spacing:-.02em;color:#fff;display:flex;align-items:center;gap:6px}
+#home .logo em{font-style:normal;color:#ff6a1a}
+#home .logo svg{width:44px;height:22px}
+#home .bar a{color:var(--ink2);font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+#home .bar a:hover,#home .bar a.on{color:#fff}
+#home .bar .r{margin-left:auto;font-size:12.5px;color:var(--ink3)}
+#home .hero{position:absolute;left:4vw;top:17vh;width:min(560px,44vw);pointer-events:auto}
+#home .kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:800;letter-spacing:.06em;color:#ffb38a}
+#home .kick i{width:22px;height:3px;background:#ff6a1a;border-radius:3px}
+#home h1{font-size:clamp(36px,4.4vw,62px);line-height:1.08;letter-spacing:-.03em;margin:14px 0 14px;font-weight:900;transition:opacity .35s}
+#home h1 em{font-style:normal;background:linear-gradient(90deg,#ff6a1a,#ffb547);-webkit-background-clip:text;background-clip:text;color:transparent}
+#home .desc{font-size:17px;line-height:1.6;color:#c9cfe0;margin:0 0 18px;min-height:3.2em;transition:opacity .35s}
+#home .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+#home .meta span{font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e6e9f5}
+#home .meta span b{color:#ffb547;margin-right:4px}
+#home .cta{display:flex;gap:10px}
+#home .cta button{all:unset;cursor:pointer;padding:13px 26px;border-radius:10px;font-size:17px;font-weight:900;transition:transform .15s}
+#home .cta button:hover{transform:scale(1.04)}
+#home .cta .play{background:#fff;color:#0b0e18} #home .cta .more{background:rgba(120,130,160,.35);color:#fff}
+#home .sdots{display:flex;gap:8px;margin-top:22px}
+#home .sdots i{width:26px;height:4px;border-radius:4px;background:rgba(255,255,255,.22);cursor:pointer;transition:background .3s}
+#home .sdots i.on{background:#ff6a1a}
+#home .rowT{position:absolute;left:4vw;bottom:calc(14px + 132px + 12px);font-size:18px;font-weight:900;pointer-events:none}
+#home .rowT small{font-size:12px;color:var(--ink3);font-weight:700;margin-left:8px;letter-spacing:.1em}
+#home .row{position:absolute;left:4vw;right:4vw;bottom:14px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;pointer-events:auto}
+#home .row button{all:unset;cursor:pointer;position:relative;height:132px;border-radius:12px;overflow:hidden;padding:14px 16px;box-sizing:border-box;
+  background:var(--g);border:1px solid rgba(255,255,255,.12);transition:transform .2s,box-shadow .2s}
+#home .row button:hover{transform:scale(1.06);box-shadow:0 12px 30px rgba(0,0,0,.6);z-index:2}
+#home .row .n{font-size:12px;font-weight:900;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+#home .row .t{display:block;font-size:18px;font-weight:900;margin-top:6px;color:#fff}
+#home .row .d{display:block;font-size:12px;color:rgba(255,255,255,.78);margin-top:4px;line-height:1.4}
+#home .row .ic{position:absolute;right:10px;bottom:4px;font-size:44px;opacity:.35}
+#home .stage{position:absolute;right:2vw;top:9vh;width:min(50vw,820px);height:62vh;pointer-events:none}
+#home .stage img{position:absolute;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));transition:all .9s cubic-bezier(.22,1,.36,1)}
+#home .stage .halo{position:absolute;left:50%;top:50%;width:70%;height:80%;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,106,26,.28),rgba(232,32,42,.12) 40%,transparent 70%);filter:blur(10px);animation:halo 5s ease-in-out infinite}
+@keyframes halo{50%{transform:translate(-50%,-50%) scale(1.08);opacity:.8}}
+#home .stage .pAed{height:86%;left:52%;top:6%;animation:floatA 6s ease-in-out infinite}
+#home .stage .pGls{width:72%;left:2%;top:46%;animation:floatG 5s ease-in-out infinite}
+@keyframes floatA{50%{translate:0 -14px}} @keyframes floatG{50%{translate:0 -18px;rotate:-2deg}}
+#home .stage[data-s="0"] .pGls{width:80%;left:6%;top:42%;z-index:2} #home .stage[data-s="0"] .pAed{height:70%;left:60%;top:2%;opacity:.85}
+#home .stage[data-s="1"] .pAed{height:96%;left:34%;top:0;z-index:2} #home .stage[data-s="1"] .pGls{width:50%;left:4%;top:62%;opacity:.85}
+#home .stage[data-s="2"] .pAed{height:82%;left:52%;top:6%} #home .stage[data-s="2"] .pGls{width:70%;left:0;top:50%;z-index:2}
+#home .stage .tagA,#home .stage .tagG{position:absolute;font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;background:rgba(8,12,24,.75);border:1px solid rgba(255,255,255,.18);transition:all .9s}
+#home .stage .tagA{right:2%;top:2%} #home .stage .tagG{left:6%;bottom:4%}
+body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 #nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:10px 22px;
   font-size:12.5px;color:var(--ink3);pointer-events:auto;z-index:5}
 #dots{display:flex;gap:8px}
@@ -272,7 +342,32 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 <canvas id="c"></canvas>
 <div id="labels"></div>
 
-<!-- 상황 영상 (맨 처음) -->
+<!-- 시작 페이지 (웹 메인 화면 — 맨 처음) -->
+<section id="home" class="ov">
+  <div class="bar">
+    <div class="logo"><em>AID</em><svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff6a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+    <a class="on">홈</a><a id="hmStart">발표</a><a id="hmPick">구획</a><a href="dashboard.html" target="_blank">근거 대시보드</a>
+    <span class="r">AI 캠프 「직접 그리는 AI 시티」 · 2026</span>
+  </div>
+  <div class="hero">
+    <div class="kick"><i></i><span id="hmKick">우리 팀 아이템 01</span></div>
+    <h1 id="hmTitle"></h1>
+    <p class="desc" id="hmDesc"></p>
+    <div class="meta" id="hmMeta"></div>
+    <div class="cta"><button class="play" id="hmPlay">▶ 발표 시작</button><button class="more" id="hmMore">구획 고르기</button></div>
+    <div class="sdots" id="hmDots"></div>
+  </div>
+  <div class="stage" id="hmStage">
+    <div class="halo"></div>
+    <img class="pAed" src="home_aed.png" alt="제세동기">
+    <img class="pGls" src="home_glasses.png" alt="AID 안경">
+    <div class="tagA">⚡ 스마트 제세동기</div><div class="tagG">👓 AID 안경</div>
+  </div>
+  <div class="rowT">발표 구획<small>SECTIONS</small></div>
+  <div class="row" id="hmRow"></div>
+</section>
+
+<!-- 상황 영상 -->
 <section id="situ" class="ov">
   <div class="bars"></div>
   <div class="where" id="vWhere">● 상황 재현 · 23:04 · ○○역 B2 승강장</div>
@@ -337,9 +432,22 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
     <div class="ln"><div class="rail"><div class="fill" id="eFill"></div></div><div id="eNodes"></div><div class="amb" id="eAmb">🚑</div></div>
     <div class="rt"><div class="l" id="eRtL">역 도착까지 (예상)</div><div class="n" id="eRt">9:00</div></div>
   </div>
+  <div class="hdots" id="hDots"></div>
+  <div class="hcard" id="hCard"><div class="no" id="hNo"></div><h3 id="hT"></h3><p id="hP"></p></div>
   <div class="boot" id="hBoot">AI 안경 연결 중…</div>
   <div class="flash" id="hFlash"></div>
 </section>
+
+<!-- 02 첫 장면: 떠 있는 3D 안경 (누르면 씌워짐) -->
+<section id="gIntro" class="ov">
+  <div class="sec">02<b>AI 안경 기능</b></div>
+  <div class="t"><b><em>AID</em> 안경</b><span>제세동기 보관함 안에 함께 있는 AI 안경</span></div>
+  <div class="feat" style="left:52vw;top:60vh">📷 카메라 · 119로 영상 전송</div>
+  <div class="feat" style="left:63vw;top:33vh">🔘 버튼 · 스피커</div>
+  <div class="feat" style="left:22vw;top:63vh">👓 렌즈에 안내 화면</div>
+  <div class="hint">👆 안경을 눌러 써 보세요</div>
+</section>
+<div id="gFlash"></div>
 
 <!-- 03 작동 설명 슬라이드 -->
 <section id="story" class="ov">
@@ -378,9 +486,10 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="nav"><div id="dots"></div><div id="hint"><kbd>1</kbd>~<kbd>4</kbd> 구획 · <kbd>Esc</kbd> 고르기 화면 · <kbd>→</kbd> 다음 · <kbd>P</kbd> 멈춤 · <kbd>R</kbd> 다시 · <kbd>H</kbd> 길잡이 숨기기 · <kbd>T</kbd> 타이머 처음으로</div></div>
 <div id="loading">3D 지하철역을 만드는 중…</div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /* ───────── 숫자 (팀원 수정 사항은 여기만 고치기) ───────── */
 const CFG = {
@@ -508,6 +617,96 @@ const chevs=[]; for(let d=1.5; d<PATH_LEN-0.5; d+=2.2){ const {p,dir}=pathAt(d);
   m.rotation.x=-Math.PI/2; const g=new THREE.Group(); g.add(m); g.position.copy(p); g.position.y+= (p.y>0.1&&p.y<6.9)?0.35:0.06;
   g.rotation.y=Math.atan2(-dir.z,dir.x); scene.add(g); chevs.push({g,m,d}); }
 
+/* ───────── 02 AID 안경 3D 모델 (팀원 샘플을 보고 만든 모양) ───────── */
+const gScene=new THREE.Scene(), gCam=new THREE.PerspectiveCamera(32,1,.01,50); gCam.position.set(0,0,4.2);
+gScene.add(new THREE.HemisphereLight(0xffffff,0x556677,2.2));
+const gKey=new THREE.DirectionalLight(0xffffff,3.2); gKey.position.set(2,3,4); gScene.add(gKey);
+const gRim=new THREE.DirectionalLight(0xffb27a,1.2); gRim.position.set(-3,1,-2); gScene.add(gRim);
+const glasses=new THREE.Group(); gScene.add(glasses);
+gScene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;   // 반사용 조명
+{ // 팀원 샘플을 보고 만든 입체 3D 안경: 흰 윗테 · 테 없는 아랫선 · 휘어진 다리 + 주황 끝 · 카메라 · 버튼 · 스피커 · AID 로고
+  const WH=new THREE.MeshPhysicalMaterial({color:0xffffff,emissive:0x8a8e95,roughness:.35,clearcoat:.6,clearcoatRoughness:.25});
+  const OR=new THREE.MeshPhysicalMaterial({color:0xff6a1a,emissive:0x5a1e00,roughness:.5,clearcoat:.2});
+  const BK=new THREE.MeshPhysicalMaterial({color:0x111316,roughness:.25,clearcoat:1});
+  const MT=new THREE.MeshStandardMaterial({color:0xb8bec6,metalness:.9,roughness:.25});
+  const LENS=new THREE.MeshPhysicalMaterial({color:0xeaf6ff,roughness:.02,metalness:0,transmission:.92,thickness:.02,ior:1.5,transparent:true,opacity:.55,clearcoat:1,side:THREE.DoubleSide});
+  const RIM=new THREE.MeshPhysicalMaterial({color:0xf4fbff,roughness:.05,transmission:.6,transparent:true,opacity:.7,clearcoat:1});
+  const add=(geo,mat,parent=glasses)=>{ const m=new THREE.Mesh(geo,mat); parent.add(m); return m; };
+  const rrect=(x0,y0,x1,y1,[tl,tr,br,bl])=>{ const sh=new THREE.Shape(); sh.moveTo(x0+bl,y0); sh.lineTo(x1-br,y0); sh.quadraticCurveTo(x1,y0,x1,y0+br);
+    sh.lineTo(x1,y1-tr); sh.quadraticCurveTo(x1,y1,x1-tr,y1); sh.lineTo(x0+tl,y1); sh.quadraticCurveTo(x0,y1,x0,y1-tl); sh.lineTo(x0,y0+bl); sh.quadraticCurveTo(x0,y0,x0+bl,y0); return sh; };
+  const ext=(shape,depth,bev=.018)=>new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:4,curveSegments:24});
+  [-1,1].forEach(sd=>{
+    const half=new THREE.Group(); half.rotation.y=-sd*.07; glasses.add(half);
+    const cx=sd*.53;
+    const lens=sd<0 ? rrect(-.47,-.33,.45,.25,[.05,.03,.16,.22]) : rrect(-.45,-.33,.47,.25,[.03,.05,.22,.16]);
+    const lm=add(new THREE.ShapeGeometry(lens,32),LENS,half); lm.position.set(cx,0,0);
+    const pts=lens.getPoints(80).map(p=>new THREE.Vector3(p.x+cx,p.y,0));
+    add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),200,.007,8,true),RIM,half);
+    const hudL=add(new THREE.PlaneGeometry(.2,.022),new THREE.MeshBasicMaterial({color:0x7dffb5,transparent:true,opacity:.75,toneMapped:false}),half);
+    hudL.position.set(cx+sd*.05,.09,.012); hudL.userData.hud=1;
+        const hinge=add(ext(rrect(-.07,-.085,.07,.085,[.04,.04,.045,.045]),.2,.035),WH); hinge.position.set(sd*1.06,.27,-.24);
+    const arm=add(new THREE.CylinderGeometry(.006,.006,.12,8),MT,half); arm.position.set(sd*.1,.08,.02); arm.rotation.z=sd*.5;
+    const pad=add(new THREE.SphereGeometry(.045,20,16),new THREE.MeshPhysicalMaterial({color:0xd6dadf,roughness:.5,transmission:.3,transparent:true,opacity:.95}),half);
+    pad.scale.set(.55,1.25,.45); pad.position.set(sd*.085,-.02,.04); pad.rotation.z=-sd*.25;
+    const sec=rrect(-.032,-.075,.032,.075,[.03,.03,.03,.03]);
+    const p0=new THREE.Vector3(sd*1.09,.27,-.2);
+    const wPath=new THREE.CatmullRomCurve3([p0,new THREE.Vector3(sd*1.1,.268,-.55),new THREE.Vector3(sd*1.1,.26,-1.0),new THREE.Vector3(sd*1.095,.255,-1.18)]);
+    add(new THREE.ExtrudeGeometry(sec,{steps:60,bevelEnabled:false,extrudePath:wPath}),WH);
+    const oPath=new THREE.CatmullRomCurve3([new THREE.Vector3(sd*1.095,.255,-1.17),new THREE.Vector3(sd*1.09,.25,-1.42),new THREE.Vector3(sd*1.085,.18,-1.6),new THREE.Vector3(sd*1.08,.02,-1.7)]);
+    add(new THREE.ExtrudeGeometry(rrect(-.036,-.08,.036,.08,[.034,.034,.034,.034]),{steps:60,bevelEnabled:false,extrudePath:oPath}),OR);
+    if(sd<0) for(let i=0;i<9;i++){ const g=add(new THREE.BoxGeometry(.012,.07,.012),new THREE.MeshStandardMaterial({color:0xd44a00,roughness:.8})); g.position.set(sd*1.128,.245,-1.22-i*.025); }
+    if(sd>0){
+      const cam=add(ext(rrect(-.06,-.06,.06,.06,[.028,.028,.028,.028]),.03,.012),BK); cam.position.set(1.04,.26,-.0);
+      const lensC=add(new THREE.CylinderGeometry(.03,.03,.02,28),new THREE.MeshPhysicalMaterial({color:0x1a2a55,roughness:.05,metalness:.3,clearcoat:1})); lensC.rotation.x=Math.PI/2; lensC.position.set(1.04,.26,.05);
+      add(new THREE.TorusGeometry(.033,.007,8,28),MT).position.set(1.04,.26,.055);
+      const bt=add(new THREE.CapsuleGeometry(.026,.075,6,16),OR); bt.rotation.x=Math.PI/2; bt.position.set(1.15,.26,-.38);
+      const dot=new THREE.SphereGeometry(.006,6,6), dk=new THREE.MeshBasicMaterial({color:0x2a2e33});
+      for(let r=0;r<4;r++) for(let c=0;c<7;c++){ const d=add(dot,dk); d.position.set(1.15,.235+r*.016,-.52-c*.016); }
+      const led=add(new THREE.SphereGeometry(.009,10,10),new THREE.MeshBasicMaterial({color:0x39ff7a,toneMapped:false})); led.position.set(1.152,.26,-.66); led.userData.led=1;
+      const cv=document.createElement('canvas'); cv.width=512; cv.height=128; const x=cv.getContext('2d');
+      x.fillStyle='#3b4351'; x.font='bold 92px Arial'; x.fillText('AID',10,96); x.strokeStyle='#ff5f0f'; x.lineWidth=9; x.lineJoin='round';
+      x.beginPath(); x.moveTo(215,64); x.lineTo(265,64); x.lineTo(285,24); x.lineTo(308,104); x.lineTo(328,64); x.lineTo(392,64); x.stroke();
+      const logo=add(new THREE.PlaneGeometry(.3,.075),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));
+      logo.rotation.y=Math.PI/2; logo.position.set(1.151,.258,-.88);
+    }
+  });
+  { // 하나로 이어진 윗테: 바깥 끝은 둥글게 내려오고, 가운데(코 위)는 살짝 내려감
+    const b=new THREE.Shape();
+    b.moveTo(-1.12,.2); b.lineTo(-1.12,.29); b.quadraticCurveTo(-1.12,.37,-1.02,.37);
+    b.lineTo(-.24,.37); b.quadraticCurveTo(-.1,.37,-.06,.33); b.quadraticCurveTo(0,.315,.06,.33); b.quadraticCurveTo(.1,.37,.24,.37);
+    b.lineTo(1.02,.37); b.quadraticCurveTo(1.12,.37,1.12,.29); b.lineTo(1.12,.2);
+    b.quadraticCurveTo(1.1,.19,1.0,.215); b.lineTo(.16,.215); b.quadraticCurveTo(.06,.215,.04,.255); b.quadraticCurveTo(0,.27,-.04,.255);
+    b.quadraticCurveTo(-.06,.215,-.16,.215); b.lineTo(-1.0,.215); b.quadraticCurveTo(-1.1,.19,-1.12,.2);
+    add(new THREE.ExtrudeGeometry(b,{depth:.1,bevelEnabled:true,bevelThickness:.035,bevelSize:.03,bevelSegments:5,curveSegments:24}),WH).position.set(0,0,-.1);
+    add(new THREE.SphereGeometry(.012,10,10),M(0x8a9099)).position.set(-1.0,.33,.0);  // 왼쪽 위 작은 점(센서)
+  }
+  add(new THREE.BoxGeometry(.12,.012,.012),MT).position.set(0,.2,.0);
+  const cv=document.createElement('canvas'); cv.width=cv.height=128; const x=cv.getContext('2d'); const g=x.createRadialGradient(64,64,0,64,64,64);
+  g.addColorStop(0,'rgba(94,240,255,.35)'); g.addColorStop(1,'rgba(94,240,255,0)'); x.fillStyle=g; x.fillRect(0,0,128,128);
+  const glow=new THREE.Mesh(new THREE.PlaneGeometry(2.8,.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false}));
+  glow.rotation.x=-Math.PI/2; glow.position.set(0,-.62,0); glow.userData.glow=1; gScene.add(glow);
+  glasses.children.forEach(c=>c.position.z+=.8);   // 돌 때 가운데를 중심으로 돌게 (다리 길이만큼 앞으로)
+}
+let gPhase='intro', gWearT=0; const gFixY=new URLSearchParams(location.search).has('gy')?+new URLSearchParams(location.search).get('gy'):null;   // 확인용: ?gy=각도   // intro → wear → on
+const gRay=new THREE.Raycaster(), gMouse=new THREE.Vector2();
+function wearGlasses(){ if(gPhase!=='intro') return; gPhase='wear'; gWearT=0; document.getElementById('gIntro').classList.add('wear'); }
+canvas.addEventListener('pointerdown',e=>{ if(STOPS[cur]?.id!=='hud'||gPhase!=='intro') return;
+  gMouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1); gRay.setFromCamera(gMouse,gCam);
+  if(gRay.intersectObject(glasses,true).length || (Math.abs(gMouse.x)<.45 && Math.abs(gMouse.y)<.4)) wearGlasses(); });
+function updGlasses(dt,clock){
+  const gl=gScene.children.find(c=>c.userData.glow); if(gl){ gl.visible=gPhase==='intro'; gl.material.opacity=.6+.3*Math.sin(clock*1.6); gl.scale.x=1-Math.sin(clock*1.6)*.08; }
+  if(gPhase==='intro'){ glasses.position.set(0,Math.sin(clock*1.6)*.08,0); glasses.rotation.set(.16+Math.sin(clock*.9)*.05, gFixY??clock*.4, Math.sin(clock*1.1)*.03); /* 천천히 빙글빙글 */ glasses.scale.setScalar(.68*Math.min(1,(innerWidth/innerHeight)/1.5)); }
+  else if(gPhase==='wear'){ gWearT+=dt; const f=ease(clamp01(gWearT/1.3));
+    const ry=glasses.rotation.y, back=Math.round((ry-Math.PI)/(2*Math.PI))*2*Math.PI+Math.PI;   // 다리(귀걸이) 쪽이 나를 보게 뒤로 돌림
+    const tf=ease(clamp01(gWearT/.55)), mf=ease(clamp01((gWearT-.35)/.95));
+    glasses.rotation.set(lerp(glasses.rotation.x,-.04,tf),lerp(ry,back,tf),0);
+    glasses.position.set(0,lerp(glasses.position.y,-.06,mf),lerp(0,4.5,mf));   // 다리는 얼굴 양옆으로 지나가고 렌즈가 눈앞에
+    document.getElementById('gFlash').style.opacity = gWearT>1.0 ? clamp01(1-(gWearT-1.0)/0.6) : clamp01((gWearT-.7)/.3);
+    if(gWearT>1.25 && !document.getElementById('hud').classList.contains('on')){ document.getElementById('hud').classList.add('on'); document.getElementById('gIntro').classList.remove('on'); showHudSlide(0); }
+    if(gWearT>1.7){ gPhase='on'; document.getElementById('gFlash').style.opacity=0; } }
+  glasses.traverse(c=>{ if(c.userData.hud) c.material.opacity=.45+.4*Math.sin(clock*4); if(c.userData.led) c.visible=Math.sin(clock*5)>-.3; });
+}
+
 /* ───────── 이야기 시간표 (초, 쓰러진 순간 = 0) ───────── */
 const T = { detect:3, call119:5, alarm:10, grab:15, glasses:18, go:25, arrive:60, chest:66, pouch:76, pads:84, pad1:90, pad2:96, analyze:100, shockBtn:125, shock:CFG.withAI };
 const EMS = [ ['신고됨',T.call119], ['구급대 출동',T.call119+CFG.dispatchDelay], ['역 도착',T.call119+CFG.dispatchDelay+CFG.ems], ['환자 인계',T.call119+CFG.dispatchDelay+CFG.ems+CFG.toPatient] ];
@@ -577,18 +776,19 @@ function drawLabels(show){ LABELS.forEach(l=>{ if(!show){ l.el.style.opacity=0; 
 
 /* ───────── 화면 구성: 상황 영상 → 고르기 화면 → 원하는 구획 ───────── */
 const STOPS=[
+  { id:'home',    name:'홈',             t0:-3, t1:-3 },
   { id:'situ',    name:'상황 영상',      t0:-3, t1:178, speed:3.5 },
   { id:'hub',     name:'고르기',         t0:-3, t1:-3 },
   { id:'monitor', name:'01 상황실',      t0:-2, t1:150, speed:4 },
-  { id:'hud',     name:'02 안경 기능',   t0:T.glasses, t1:175, speed:3.5 },
+  { id:'hud',     name:'02 안경 기능',   t0:-3, t1:-3 },
   { id:'story',   name:'03 작동 설명',   t0:-3, t1:-3 },
   { id:'issues',  name:'04 현실 문제',   t0:170, t1:170 },
   { id:'end',     name:'끝',             t0:170, t1:170 },
 ];
-const SEC=[2,3,4,5], HUB=1, END=6;          // 숫자 키 1~4 → 구획
+const SEC=[3,4,5,6], HUB=2, END=7, SITU=1, HOME=0;          // 숫자 키 1~4 → 구획
 const visited=new Set();
-let cur=0, storyT=-3, playing=true, gtStart=null, slide=0, holdT=0;
-const startGT=()=>{ if(gtStart===null) gtStart=performance.now(); };
+let cur=0, storyT=-3, playing=true, gtStart=null, slide=0, hslide=0, holdT=0;
+const startGT=()=>{ if(gtStart===null && cur!==HOME) gtStart=performance.now(); };   // 홈에서는 타이머가 안 감
 addEventListener('keydown',e=>{ if(e.key==='t'||e.key==='T'){ gtStart=null; return; } startGT(); }, true);
 addEventListener('pointerdown',startGT,true);
 const dots=document.getElementById('dots');
@@ -601,32 +801,41 @@ const PICK=[
 ];
 document.getElementById('pick').innerHTML=PICK.map(p=>`<button data-i="${p.i}"><span class="v">✓ 봤음</span><span class="k">${p.k}</span><span class="t">${p.t}</span><span class="d">${p.d}</span></button>`).join('');
 document.querySelectorAll('#pick button').forEach(b=>b.onclick=e=>{ e.stopPropagation(); go(+b.dataset.i); });
-document.getElementById('again').onclick=e=>{ e.stopPropagation(); go(0); };
+document.getElementById('again').onclick=e=>{ e.stopPropagation(); go(SITU); };
 document.getElementById('toEnd').onclick=e=>{ e.stopPropagation(); go(END); };
 function go(i){ cur=Math.max(0,Math.min(STOPS.length-1,i)); const s=STOPS[cur]; storyT=s.t0; playing=true; logShown=-1; holdT=0;
   if(SEC.includes(cur)) visited.add(cur);
   STOPS.forEach((x,j)=>document.getElementById(x.id).classList.toggle('on',j===cur));
   [...dots.children].forEach((b,j)=>b.classList.toggle('on',j===cur));
   document.querySelectorAll('#pick button').forEach(b=>b.classList.toggle('done',visited.has(+b.dataset.i)));
-  document.getElementById('hSec').innerHTML = cur===0 ? '상황 재현<b>AI 안경 시야</b>' : '02<b>AI 안경 기능</b>';
-  if(s.id==='story') showSlide(0); }
+  document.getElementById('hSec').innerHTML = cur===SITU ? '상황 재현<b>AI 안경 시야</b>' : '02<b>AI 안경 기능</b>';
+  if(s.id==='story') showSlide(0);
+  const isH=s.id==='hud'; document.getElementById('hud').classList.toggle('noframe',isH);
+  document.getElementById('hCard').style.display=document.getElementById('hDots').style.display = isH?'':'none';
+  document.getElementById('gIntro').classList.toggle('on',isH); document.getElementById('gIntro').classList.remove('wear');
+  if(isH){ gPhase='intro'; document.getElementById('hud').classList.remove('on'); }
+  document.body.classList.toggle('atHome', s.id==='home');
+  if(s.id!=='home' && gtStart===null) gtStart=performance.now(); }
 function next(){ const id=STOPS[cur].id;
-  if(id==='situ') go(HUB);
-  else if(id==='hub'){ const n=SEC.find(i=>!visited.has(i)); go(n===undefined?END:n); }
+  if(id==='home') go(SITU);
+  else if(id==='situ') go(HUB);
+  else if(id==='hub'||id==='home'){ const n=SEC.find(i=>!visited.has(i)); go(n===undefined?END:n); }
   else if(id==='story'){ if(slide<SLIDES.length-1) showSlide(slide+1); else go(HUB); }
+  else if(id==='hud'){ if(gPhase==='intro') wearGlasses(); else if(gPhase==='on'){ if(hslide<HSLIDES.length-1) showHudSlide(hslide+1); else go(HUB); } }
   else if(id!=='end') go(HUB); }
 function prev(){ const id=STOPS[cur].id;
-  if(id==='story' && slide>0) showSlide(slide-1); else if(id!=='hub') go(HUB); }
+  if(id==='story' && slide>0) showSlide(slide-1); else if(id==='hud' && gPhase==='on' && hslide>0) showHudSlide(hslide-1); else if(id!=='hub') go(HUB); }
 addEventListener('keydown',e=>{
   if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){ e.preventDefault(); next(); }
   else if(['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); prev(); }
-  else if(['Escape','0','Backspace'].includes(e.key)){ e.preventDefault(); go(HUB); }
+  else if(['Escape','0','Backspace'].includes(e.key)){ e.preventDefault(); if(cur!==HOME) go(HUB); }
+  else if(e.key==='Home'){ go(HOME); }
   else if(e.key>='1'&&e.key<='4') go(SEC[+e.key-1]);
   else if(e.key==='p'||e.key==='P') playing=!playing;
   else if(e.key==='r'||e.key==='R') go(cur);
   else if(e.key==='h'||e.key==='H') document.getElementById('nav').classList.toggle('hide');
 });
-canvas.addEventListener('click',()=>next());
+canvas.addEventListener('click',()=>{ if(STOPS[cur].id==='hud'&&gPhase==='intro') return; next(); });
 
 /* ───────── 고정 글 채우기 ───────── */
 document.getElementById('titleStats').innerHTML = CFG.title.map(s=>`<div class="stat"><div class="n">${s.n}<small>${s.u}</small></div><div class="l">${s.l}</div><div class="s">${s.s}</div></div>`).join('');
@@ -771,6 +980,55 @@ function showSlide(i){ slide=i; const S=SLIDES[i]; storyT=S.t[0]; playing=true;
   [...document.getElementById('sSteps').children].forEach((e,j)=>e.classList.toggle('on',j<=i)); }
 const slideSpeed=()=>{ const S=SLIDES[slide]; return Math.max(2,(S.t[1]-S.t[0])/9); };
 
+/* 시작 페이지 내용 */
+const HOME_SLIDES=[
+  { k:'우리 팀 아이템 01', h:'<em>AI 안경</em>이<br>길과 패드 자리를 보여 줘요', d:'제세동기 보관함 안에 함께 있는 AID 안경. 쓰면 119와 연결되고, 환자까지 길 · 버튼 · 패드 붙일 자리를 눈앞에 띄워요.', m:[['80m','길 안내'],['7단계','제세동기 안내'],['0초','압박 끊김']] },
+  { k:'우리 팀 아이템 02', h:'<em>제세동기</em>가<br>사람을 불러요', d:'쓰러짐을 알아채면 119에 자동 신고하고, 보관함이 울리며 가장 가까운 사람에게 도움을 청해요.', m:[['419대','서울 지하철 AED'],['70%','1대뿐인 역'],['82%','승강장에 없음']] },
+  { k:'AID 시스템', h:'골든타임 <em>4분</em>,<br>구급대가 오기 전에', d:'제세동기가 부르고, 안경이 안내하고, 119 상황실이 함께 지켜봐요. 첫 제세동까지 약 2분 27초를 줄여요(시뮬레이션).', m:[['16분','마다 1명 심정지'],['7.5분','서울 구급대 평균'],['2:27','단축 (중간 경우)']] },
+];
+let homeSlide=0, homeTimer=0;
+document.getElementById('hmDots').innerHTML=HOME_SLIDES.map((_,i)=>`<i data-i="${i}"></i>`).join('');
+document.querySelectorAll('#hmDots i').forEach(d=>d.onclick=e=>{ e.stopPropagation(); showHome(+d.dataset.i); });
+function showHome(i){ homeSlide=(i+HOME_SLIDES.length)%HOME_SLIDES.length; homeTimer=0; const H=HOME_SLIDES[homeSlide];
+  document.getElementById('hmKick').textContent=H.k; document.getElementById('hmTitle').innerHTML=H.h; document.getElementById('hmDesc').textContent=H.d;
+  document.getElementById('hmMeta').innerHTML=H.m.map(m=>`<span><b>${m[0]}</b>${m[1]}</span>`).join('');
+  document.querySelectorAll('#hmDots i').forEach((d,j)=>d.classList.toggle('on',j===homeSlide));
+  document.getElementById('hmStage').dataset.s=homeSlide; }
+showHome(0);
+const ROW=[
+  { i:SITU, n:'▶ START', t:'상황 영상', d:'밤 11시 지하철, 쓰러짐부터 쇼크까지', ic:'🎬', g:'linear-gradient(135deg,#7a1020,#e8202a)' },
+  { i:3, n:'01', t:'상황실 화면', d:'119 직원이 보는 대형 화면', ic:'🖥️', g:'linear-gradient(135deg,#1d1a5c,#6a5cff)' },
+  { i:4, n:'02', t:'AI 안경 기능', d:'도움자 눈에 보이는 화면', ic:'👓', g:'linear-gradient(135deg,#0b4a52,#1fb5c2)' },
+  { i:5, n:'03', t:'작동 설명', d:'단계별 슬라이드 · 시간 비교', ic:'📊', g:'linear-gradient(135deg,#5a3a05,#e89a1f)' },
+  { i:6, n:'04', t:'현실적인 문제', d:'한계와 해결 방법', ic:'⚖️', g:'linear-gradient(135deg,#3a1a40,#a04dbf)' },
+  { i:2, n:'MENU', t:'구획 고르기', d:'숫자와 함께 보는 고르기 화면', ic:'🧭', g:'linear-gradient(135deg,#1c2433,#4a5874)' },
+];
+document.getElementById('hmRow').innerHTML=ROW.map(r=>`<button data-i="${r.i}" style="--g:${r.g}"><span class="n">${r.n}</span><span class="t">${r.t}</span><span class="d">${r.d}</span><span class="ic">${r.ic}</span></button>`).join('');
+document.querySelectorAll('#hmRow button').forEach(b=>b.onclick=e=>{ e.stopPropagation(); go(+b.dataset.i); });
+['hmPlay','hmStart'].forEach(id=>document.getElementById(id).onclick=e=>{ e.stopPropagation(); go(SITU); });
+['hmMore','hmPick'].forEach(id=>document.getElementById(id).onclick=e=>{ e.stopPropagation(); go(HUB); });
+
+/* 02 안경 기능 슬라이드 — 기능 하나씩, 그 장면을 짧게 되풀이 */
+const HSLIDES=[
+  { t:[T.glasses,T.glasses+5], h:'안경 연결', p:'안경을 쓰면 바로 켜지고 119 상황실과 연결돼요. 목격자가 압박 중인지도 함께 보여요.', hl:'hStat' },
+  { t:[28,46], h:'거리 · 방향 안내', p:'환자까지 남은 거리와 방향 화살표. 바닥에도 길 표시가 떠서 계단까지 헤매지 않아요.', hl:'hNavi' },
+  { t:[28,46], h:'환자 위치 표시', p:'벽이나 층 너머에 있어도 환자가 있는 곳에 🫀 표시와 거리가 따라다녀요.' },
+  { t:[T.arrive,T.chest-.2], h:'전원 버튼 표시', p:'제세동기를 바라보면 누를 버튼에 빛나는 원이 떠요.' },
+  { t:[T.chest,T.pouch-.2], h:'부착부위 확보', p:'패드를 붙일 가슴 부위를 점선으로 보여 줘요. 옷을 걷거나 가위로 자르도록 안내해요.' },
+  { t:[T.pads,T.analyze-.2], h:'패드 붙일 자리', p:'오른쪽 빗장뼈 아래 · 왼쪽 옆구리. 몸 위에 정확한 자리가 빛나요.' },
+  { t:[T.analyze,T.shockBtn-.2], h:'손 떼기 경고', p:'분석하는 동안 환자 둘레에 빨간 원. 목격자도 잠깐 손을 떼요.' },
+  { t:[T.shockBtn,T.shock-.3], h:'쇼크 버튼 표시', p:'주황 쇼크 버튼이 빨갛게 깜빡여요. 모두 떨어졌는지 확인해요.' },
+  { t:[T.shock+1,T.shock+14], h:'가슴압박 자리 · 박자', p:'쇼크 뒤 바로 압박. 누를 자리가 110회/분 박자에 맞춰 뛰어요.' },
+  { t:[60,130], h:'구급대 진행 바', p:'신고됨 → 출동 → 역 도착 → 환자 인계. 구급대가 어디쯤인지 아래에 늘 보여요.', hl:'ems' },
+];
+document.getElementById('hDots').innerHTML=HSLIDES.map(()=>'<i></i>').join('');
+function showHudSlide(i){ hslide=i; const S=HSLIDES[i]; storyT=S.t[0]; playing=true; snap=true;
+  document.getElementById('hNo').textContent='안경 기능 '+(i+1)+' / '+HSLIDES.length;
+  document.getElementById('hT').textContent=S.h; document.getElementById('hP').textContent=S.p;
+  document.querySelectorAll('#hud .hl').forEach(e=>e.classList.remove('hl'));
+  if(S.hl) (document.getElementById(S.hl)||document.querySelector('#hud .'+S.hl)).classList.add('hl');
+  [...document.getElementById('hDots').children].forEach((e,j)=>e.classList.toggle('on',j<=i)); }
+
 /* 상황 영상 자막 (안경을 쓰기 전까지, 3인칭) */
 const SUBS=[
   [-99,'23:04 · 사람이 거의 없는 승강장',''],
@@ -787,7 +1045,8 @@ function updSitu(t){ let k=0; SUBS.forEach((c,i)=>{ if(t>=c[0]) k=i; });
 const camPos=new THREE.Vector3(5,20,-60), camLook=new THREE.Vector3(2,3,4), wantPos=new THREE.Vector3(), wantLook=new THREE.Vector3();
 function cameraWant(id,t,clock){
   let k=1.6;
-  if(id==='hub'){ const a=clock*.06; wantPos.set(4+Math.sin(a)*10,13,-34); wantLook.set(4,3,5); }
+  if(id==='gintro'){ wantPos.set(14,8.7,8.3); wantLook.set(-10,7.6,8.4); }
+  else if(id==='hub'){ const a=clock*.06; wantPos.set(4+Math.sin(a)*10,13,-34); wantLook.set(4,3,5); }
   else if(id==='monitor'){ const D=Math.max(40, 84*innerHeight/(0.828*mapW)); wantPos.set(2,D*.95,4-D*.3); wantLook.set(2,1,4.5); }
   else if(id==='hud'){ k=6;
     const hp=helper.g.position;
@@ -813,10 +1072,13 @@ let last=performance.now(), clock=0, snap=true, mapW=600;
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000); last=now; clock+=dt;
   const s=STOPS[cur];
-  const sp = s.id==='story' ? slideSpeed() : s.speed, t1 = s.id==='story' ? SLIDES[slide].t[1] : s.t1;
+  const hOn = s.id==='hud' && gPhase!=='intro' && document.getElementById('hud').classList.contains('on');
+  const sp = s.id==='story' ? slideSpeed() : hOn ? 2.5 : s.speed, t1 = s.id==='story' ? SLIDES[slide].t[1] : hOn ? HSLIDES[hslide].t[1] : s.t1;
   if(playing && sp) storyT=Math.min(t1, storyT+dt*sp);
+  if(hOn && playing && storyT>=t1) storyT=HSLIDES[hslide].t[0];
   if(s.id==='situ' && storyT>=s.t1){ holdT+=dt; if(holdT>2.5) go(HUB); }
-  const view = s.id==='situ' ? (storyT>=T.glasses?'hud':'story') : s.id;
+  const view = s.id==='situ' ? (storyT>=T.glasses?'hud':'story') : s.id==='hud' ? (hOn?'hud':'gintro') : s.id;
+  if(s.id==='home'){ homeTimer+=dt; if(homeTimer>7) showHome(homeSlide+1); }
   applyStory(storyT, clock);
   // 상황실: 3D 장면을 오른쪽 지도 칸 안에 맞춤
   if(view==='monitor'){ const r=document.getElementById('mMap').getBoundingClientRect(); mapW=Math.max(200,r.width-92);
@@ -838,13 +1100,14 @@ function frame(now){
   const fov = view==='hud'?62:45; if(camera.fov!==fov){ camera.fov=fov; camera.updateProjectionMatrix(); }
   scene.fog.near = s.id==='issues'||s.id==='end' ? 30 : 70; scene.fog.far = view==='monitor' ? 500 : 160;
   renderer.render(scene,camera);
+  if(s.id==='hud' && gPhase!=='on'){ updGlasses(dt,clock); gCam.aspect=innerWidth/innerHeight; gCam.updateProjectionMatrix(); renderer.autoClear=false; renderer.clearDepth(); renderer.render(gScene,gCam); renderer.autoClear=true; }
   drawLabels(view==='monitor'||view==='story'||view==='hub');
   requestAnimationFrame(frame);
 }
 // 주소 뒤에 ?s=2&t=40 을 붙이면 그 구획·그 시간에서 멈춘 채로 열려요 (연습·확인용)
 const q=new URLSearchParams(location.search);
 go(+(q.get('s')||0));
-if(q.has('sl')) showSlide(+q.get('sl'));
+if(q.has('sl')){ if(STOPS[cur].id==='hud'){ gPhase='on'; document.getElementById('hud').classList.add('on'); document.getElementById('gIntro').classList.remove('on'); showHudSlide(+q.get('sl')); } else showSlide(+q.get('sl')); }
 if(q.has('t')){ storyT=+q.get('t'); playing=false; }
 document.getElementById('loading').style.opacity=0; setTimeout(()=>document.getElementById('loading').remove(),700);
 requestAnimationFrame(frame);
