@@ -50,25 +50,25 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 
 /* 01 상황실 화면 — 서울 안전통합상황실 대형 화면 느낌 */
 #monitor{padding:58px 18px 50px}
-#monitor .wall{position:relative;height:100%;border-radius:46px 46px 46px 120px;box-shadow:0 0 40px rgba(120,90,255,.35)}
-#monitor .wall::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;z-index:4;pointer-events:none;
+#monitor .wall,#homeOps .wall{position:relative;height:100%;border-radius:46px 46px 46px 120px;box-shadow:0 0 40px rgba(120,90,255,.35)}
+#monitor .wall::before,#homeOps .wall::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;z-index:4;pointer-events:none;
   background:linear-gradient(120deg,#22e6ff 0%,#6a5cff 35%,#b04dff 60%,#ff6fd8 100%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-#monitor .in{position:relative;height:100%;border-radius:44px 44px 44px 118px;
+#monitor .in,#homeOps .in{position:relative;height:100%;border-radius:44px 44px 44px 118px;
   display:grid;grid-template-columns:minmax(380px,44%) 1fr;gap:18px;padding:18px 22px 16px 30px}
-#monitor .L,#monitor .R>*:not(.map),#monitor .led,#monitor .pages{position:relative;z-index:2}
-#monitor .led,#monitor .pages{position:absolute;z-index:3}
-#monitor .led{position:absolute;left:30px;top:16px;font-family:"Consolas",monospace;font-size:30px;font-weight:700;letter-spacing:.06em;color:#e8ecff;text-shadow:0 0 10px rgba(200,210,255,.7)}
-#monitor .pages{position:absolute;right:24px;top:14px;display:flex;gap:4px}
-#monitor .pages i{font-style:normal;width:24px;height:28px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#d9defa;border:1px solid rgba(255,255,255,.25)}
-#monitor .pages i.on{background:#33e08a;color:#07101c;border-color:#33e08a}
-#monitor .L{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;padding-top:44px;min-width:0}
-#monitor .ttl{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
-#monitor .ttl b{background:linear-gradient(90deg,#3cf0a0,#2bd4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-#monitor .ttl span{font-size:20px;color:#9fb4ff;font-weight:700;margin-left:6px}
-#monitor .sub{font-size:12.5px;color:var(--ink2);margin-top:-4px}
-#monitor .grp{font-size:13px;font-weight:800;color:#cfd6ff;display:flex;align-items:center;gap:10px;margin-top:2px}
-#monitor .grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(94,240,255,.6),transparent)}
+#monitor .L,#monitor .R>*:not(.map),#monitor .led,#monitor .pages,#homeOps .L,#homeOps .R>*:not(.map),#homeOps .led,#homeOps .pages{position:relative;z-index:2}
+#monitor .led,#monitor .pages,#homeOps .led,#homeOps .pages{position:absolute;z-index:3}
+#monitor .led,#homeOps .led{position:absolute;left:30px;top:16px;font-family:"Consolas",monospace;font-size:30px;font-weight:700;letter-spacing:.06em;color:#e8ecff;text-shadow:0 0 10px rgba(200,210,255,.7)}
+#monitor .pages,#homeOps .pages{position:absolute;right:24px;top:14px;display:flex;gap:4px}
+#monitor .pages i,#homeOps .pages i{font-style:normal;width:24px;height:28px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#d9defa;border:1px solid rgba(255,255,255,.25)}
+#monitor .pages i.on,#homeOps .pages i.on{background:#33e08a;color:#07101c;border-color:#33e08a}
+#monitor .L,#homeOps .L{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;padding-top:44px;min-width:0}
+#monitor .ttl,#homeOps .ttl{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+#monitor .ttl b,#homeOps .ttl b{background:linear-gradient(90deg,#3cf0a0,#2bd4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#monitor .ttl span,#homeOps .ttl span{font-size:20px;color:#9fb4ff;font-weight:700;margin-left:6px}
+#monitor .sub,#homeOps .sub{font-size:12.5px;color:var(--ink2);margin-top:-4px}
+#monitor .grp,#homeOps .grp{font-size:13px;font-weight:800;color:#cfd6ff;display:flex;align-items:center;gap:10px;margin-top:2px}
+#monitor .grp::after,#homeOps .grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(94,240,255,.6),transparent)}
 .vbars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end}
 .vb{text-align:center}
 .vb .p{font-size:15px;font-weight:900}
@@ -93,18 +93,18 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .flow .ln.on{background:linear-gradient(90deg,#3cf0a0,#2bd4ff)}
 .flow .ln span{position:absolute;left:50%;top:-20px;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;padding:1px 7px;border-radius:999px;background:#1d2350;color:#bfc6ff}
 .flow .ln.on span{background:#0f6a52;color:#d8fff0}
-#monitor .R{display:flex;flex-direction:column;gap:8px;padding-top:44px;min-width:0}
+#monitor .R,#homeOps .R{display:flex;flex-direction:column;gap:8px;padding-top:44px;min-width:0}
 .pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pills span{padding:5px 16px;border-radius:999px;border:1.5px solid rgba(94,240,255,.55);color:#dff6ff;font-size:13px;font-weight:700}
 .pills span.on{background:#20d0d8;color:#06202a;border-color:#20d0d8;font-weight:900}
 .pills .tog{margin-left:auto;display:flex;border-radius:999px;background:#1a2042;padding:3px}
 .pills .tog span{border:none;padding:3px 12px;color:#9aa3d8}
 .pills .tog span.on{background:#e8ecff;color:#141a3a}
-#monitor .map{flex:1;position:relative;z-index:1;box-shadow:0 0 0 4000px #0a0d22,0 0 18px rgba(34,230,255,.35),inset 0 0 30px rgba(34,230,255,.12);border:2px solid #22e6ff;display:grid;grid-template-columns:1fr 92px;min-height:0}
-#monitor .map .live{position:absolute;left:10px;top:8px;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--red)}
-#monitor .map .leg{grid-column:2;background:rgba(10,30,60,.82);border-left:2px solid #22e6ff;display:flex;flex-direction:column}
-#monitor .map .leg div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#cfe8ff;border-bottom:1px solid rgba(34,230,255,.25);text-align:center}
-#monitor .map .leg b{font-size:15px;color:#fff}
+#monitor .map,#homeOps .map{flex:1;position:relative;z-index:1;box-shadow:0 0 0 4000px #0a0d22,0 0 18px rgba(34,230,255,.35),inset 0 0 30px rgba(34,230,255,.12);border:2px solid #22e6ff;display:grid;grid-template-columns:1fr 92px;min-height:0}
+#monitor .map .live,#homeOps .map .live{position:absolute;left:10px;top:8px;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--red)}
+#monitor .map .leg,#homeOps .map .leg{grid-column:2;background:rgba(10,30,60,.82);border-left:2px solid #22e6ff;display:flex;flex-direction:column}
+#monitor .map .leg div,#homeOps .map .leg div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#cfe8ff;border-bottom:1px solid rgba(34,230,255,.25);text-align:center}
+#monitor .map .leg b,#homeOps .map .leg b{font-size:15px;color:#fff}
 #monitor .lg{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:12px;max-height:92px;overflow:hidden}
 #monitor .lg div{display:flex;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:slide .45s ease both}
 #monitor .lg time{color:var(--amber);font-weight:800;font-variant-numeric:tabular-nums}
@@ -326,6 +326,69 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #home .stage[data-s="2"] .pAed{height:82%;left:52%;top:6%} #home .stage[data-s="2"] .pGls{width:70%;left:0;top:50%;z-index:2}
 #home .stage .tagA,#home .stage .tagG{position:absolute;font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;background:rgba(8,12,24,.75);border:1px solid rgba(255,255,255,.18);transition:all .9s}
 #home .stage .tagA{right:2%;top:2%} #home .stage .tagG{left:6%;bottom:4%}
+/* 시작 페이지 — 밝은 포털 스타일 */
+#homeOps{background:#f4f5f7;color:#222;overflow:auto} #homeOps.on{pointer-events:auto}
+#homeOps .pt{max-width:1240px;margin:0 auto;padding:0 24px 24px;pointer-events:auto}
+#homeOps a{color:#555;text-decoration:none;cursor:pointer} #homeOps a:hover{color:#ff5a14;text-decoration:underline}
+#homeOps .dim{color:#aaa!important;cursor:default!important;text-decoration:none!important}
+#homeOps .top{display:flex;gap:22px;justify-content:center;font-size:14px;padding:10px 0 4px}
+#homeOps .top .sp{flex:0 0 40px}
+#homeOps .hd2{display:flex;align-items:center;gap:24px;padding:6px 0 14px}
+#homeOps .lg{display:flex;align-items:center;gap:6px} #homeOps .lg b{font-size:34px;font-weight:900;color:#ff5a14;letter-spacing:-.02em}
+#homeOps .lg svg{width:40px;height:20px} #homeOps .lg small{font-size:12px;color:#888;font-weight:700;margin-left:4px}
+#homeOps .srch{flex:1;max-width:620px;display:flex;border:2px solid #ff5a14;border-radius:999px;overflow:hidden;background:#fff}
+#homeOps .srch input{flex:1;border:0;outline:0;padding:11px 18px;font-size:15px;font-family:inherit}
+#homeOps .srch button{border:0;background:#ff5a14;color:#fff;font-size:17px;padding:0 18px;cursor:pointer}
+#homeOps .cols{display:grid;grid-template-columns:1fr 330px;gap:22px}
+#homeOps .ban{position:relative;height:150px;border-radius:12px;overflow:hidden;background:linear-gradient(90deg,#fff3ea,#fff 30%,#fff 70%,#fdeceb);border:1px solid #e4e6ea;display:flex;align-items:center;cursor:pointer}
+#homeOps .ban img{height:84%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));transition:transform .4s}
+#homeOps .ban:hover img{transform:scale(1.05)}
+#homeOps .ban .bl{width:30%;margin-left:2%} #homeOps .ban .br{width:16%;margin-right:3%}
+#homeOps .bc{flex:1;text-align:center} #homeOps .bc small{display:block;font-size:15px;color:#444}
+#homeOps .bc b{display:block;font-size:32px;font-weight:900;letter-spacing:-.03em;color:#111;margin:2px 0}
+#homeOps .bc span{display:block;font-size:17px;color:#333} #homeOps .bc span u{text-decoration:none;color:#ff5a14;font-weight:900}
+#homeOps .bc em{display:block;font-style:normal;font-size:11px;color:#999;margin-top:4px}
+#homeOps .ban .ad{position:absolute;right:8px;top:6px;font-style:normal;font-size:10px;font-weight:900;color:#fff;background:#ff5a14;padding:2px 6px;border-radius:4px}
+#homeOps .stand{margin-top:16px;background:#fff;border:1px solid #e4e6ea;border-radius:12px;padding:14px 18px 8px}
+#homeOps .tabs{display:flex;gap:16px;align-items:baseline;font-size:18px;color:#999;font-weight:700}
+#homeOps .tabs>*{cursor:pointer} #homeOps .tabs .on{color:#111;font-weight:900}
+#homeOps .tick{display:flex;gap:14px;align-items:center;background:#f6f7f9;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px;color:#444}
+#homeOps .tick .sel{color:#333;font-weight:700;padding-right:12px;border-right:1px solid #ddd}
+#homeOps .tick .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#homeOps .tick .r{color:#bbb} #homeOps .tick .r b{color:#111;cursor:pointer}
+#homeOps .grid{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid #e9eaee;border-radius:8px;overflow:hidden}
+#homeOps .grid div{height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-right:1px solid #eef0f3;border-bottom:1px solid #eef0f3;font-size:14px;font-weight:800;color:#222;cursor:pointer;transition:background .15s;text-align:center;padding:0 6px}
+#homeOps .grid div:hover{background:#fff4ec} #homeOps .grid div small{font-size:11px;color:#888;font-weight:600}
+#homeOps .grid div.k b{font-size:17px;color:#ff5a14} #homeOps .grid div.x{cursor:default}
+#homeOps .pg{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 0 4px;font-size:14px;color:#2b6cd3;position:relative}
+#homeOps .pg button{width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:20px;cursor:pointer;color:#444}
+#homeOps .pg .vw{position:absolute;right:0;color:#bbb;font-size:18px;display:flex;gap:10px} #homeOps .pg .vw .on{color:#2b6cd3}
+#homeOps .charts{margin-top:16px;background:#fff;border:1px solid #e4e6ea;border-radius:12px;padding:14px 18px}
+#homeOps .ch-h{font-size:17px;font-weight:900} #homeOps .ch-h small{font-size:12px;color:#999;font-weight:600;margin-left:8px}
+#homeOps .donuts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+#homeOps .dn{text-align:center} #homeOps .dn svg{width:104px;height:104px}
+#homeOps .dn .bg{fill:none;stroke:#eef0f3;stroke-width:12} #homeOps .dn .fg{fill:none;stroke-width:12;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1)}
+#homeOps .dn text{font-size:17px;font-weight:900;text-anchor:middle;fill:#111} #homeOps .dn .l{font-size:12.5px;font-weight:700;color:#444;line-height:1.35} #homeOps .dn .s{font-size:10.5px;color:#aaa}
+#homeOps .side>*{margin-bottom:14px}
+#homeOps .login{background:#fff;border:1px solid #e4e6ea;border-radius:12px;padding:18px 20px;text-align:center}
+#homeOps .login p{margin:0 0 12px;font-size:15px;color:#333}
+#homeOps .login button{width:100%;border:0;border-radius:8px;background:#ff5a14;color:#fff;font-size:18px;font-weight:800;padding:15px;cursor:pointer;font-family:inherit}
+#homeOps .login button b{font-weight:900;margin-right:6px} #homeOps .login button:hover{background:#ec4c08}
+#homeOps .lk{display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:13.5px}
+#homeOps .promo{display:flex;align-items:center;gap:10px;border-radius:12px;padding:14px;cursor:pointer;overflow:hidden;transition:transform .2s}
+#homeOps .promo:hover{transform:translateY(-2px)}
+#homeOps .promo img{width:42%;max-height:96px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+#homeOps .promo small{display:block;font-size:11px;font-weight:800;opacity:.8} #homeOps .promo b{display:block;font-size:18px;font-weight:900;margin:2px 0}
+#homeOps .promo span{font-size:12.5px;opacity:.9}
+#homeOps .promo.g{background:linear-gradient(135deg,#1b2a5c,#2f56c9);color:#fff} #homeOps .promo.a{background:linear-gradient(135deg,#fff,#ffe9e6);border:1px solid #f3d3cf;color:#222}
+#homeOps .promo.a img{width:26%}
+#homeOps .alert{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e4e6ea;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:800;cursor:pointer}
+#homeOps .alert i{font-style:normal;background:#ff3b3b;color:#fff;font-size:12.5px;padding:3px 10px;border-radius:999px;animation:blink 1.2s infinite}
+#homeOps .wx{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid #e4e6ea;border-radius:12px;padding:12px;text-align:center}
+#homeOps .wx small{display:block;font-size:11px;color:#888} #homeOps .wx b{font-size:20px;font-weight:900} #homeOps .wx .o{color:#ff5a14}
+#homeOps .sw{display:inline-block;cursor:pointer;font-size:12px;font-weight:700;color:#888;padding:4px 10px;border:1px solid #ddd;border-radius:999px;background:#fff}
+#home .sw{margin-left:12px;cursor:pointer;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(32,208,216,.15);color:#bff6fa;border:1px solid rgba(32,208,216,.5)}
+#home:not(.on) *,#homeOps:not(.on) *{pointer-events:none!important}
 body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 #nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:10px 22px;
   font-size:12.5px;color:var(--ink3);pointer-events:auto;z-index:5}
@@ -347,7 +410,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   <div class="bar">
     <div class="logo"><em>AID</em><svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff6a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
     <a class="on">홈</a><a id="hmStart">발표</a><a id="hmPick">구획</a><a href="dashboard.html" target="_blank">근거 대시보드</a>
-    <span class="r">AI 캠프 「직접 그리는 AI 시티」 · 2026</span>
+    <span class="r">AI 캠프 「직접 그리는 AI 시티」 · 2026</span><span class="sw" id="hmSw">밝은 포털 스타일로 보기 ↺</span>
   </div>
   <div class="hero">
     <div class="kick"><i></i><span id="hmKick">우리 팀 아이템 01</span></div>
@@ -365,6 +428,40 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   </div>
   <div class="rowT">발표 구획<small>SECTIONS</small></div>
   <div class="row" id="hmRow"></div>
+</section>
+
+<!-- 시작 페이지 — 밝은 포털 스타일 (다른 방식) -->
+<section id="homeOps" class="ov">
+ <div class="pt">
+  <div class="top"><a data-i="1">상황 영상</a><a data-i="3">상황실</a><a data-i="4">안경 기능</a><a data-i="5">작동 설명</a><a data-i="6">현실 문제</a><a data-i="2">구획</a><a href="dashboard.html" target="_blank">근거 대시보드</a><a data-i="7">끝</a><span class="sp"></span><a class="dim">AI CITY LAB</a></div>
+  <div class="hd2">
+    <div class="lg"><b>AID</b><svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff5a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><small>골든타임 지킴이</small></div>
+    <form class="srch" id="ptSearch"><input id="ptQ" placeholder="구획 이름을 입력해 보세요 (예: 안경, 상황실, 문제)"><button>🔍</button></form>
+  </div>
+  <div class="cols">
+   <div class="main">
+    <div class="ban" id="ptBan">
+      <img class="bl" src="home_glasses.png" alt=""><div class="bc"><small id="ptBanK"></small><b id="ptBanT"></b><span id="ptBanS"></span><em id="ptBanN"></em></div><img class="br" src="home_aed.png" alt="">
+      <i class="ad">AID</i>
+    </div>
+    <div class="stand">
+      <div class="tabs" id="ptTabs"><b data-t="0" class="on">AID 스탠드</b><span data-t="1">장비</span><span data-t="2">근거</span><span data-t="3">효과</span></div>
+      <div class="tick"><span class="sel">전체 구획 ▾</span><span class="t" id="ptTick"></span><span class="r"><a data-i="2">구획 고르기</a> | <b data-i="1">발표 시작</b></span></div>
+      <div class="grid" id="ptGrid"></div>
+      <div class="pg"><button id="ptPrev">‹</button><span>AID 더보기 <b id="ptPgN">1</b>/<span id="ptPgT">3</span></span><button id="ptNext">›</button><span class="vw"><i>☰</i><i class="on">▦</i></span></div>
+    </div>
+    <div class="charts"><div class="ch-h">숫자로 보는 AID <small>원형 그래프 · 출처는 근거 대시보드</small></div><div class="donuts" id="ptDonuts"></div></div>
+   </div>
+   <div class="side">
+    <div class="login"><p>AID를 더 안전하고 빠르게 체험하세요</p><button id="ptGo"><b>AID</b> 발표 시작</button><div class="lk"><a data-i="2">구획 고르기</a><a href="dashboard.html" target="_blank">근거 대시보드</a><a class="dim">팀 소개</a></div></div>
+    <div class="promo g" data-i="4"><img src="home_glasses.png" alt=""><div><small>AD · AID 안경</small><b>눌러서 써 보세요</b><span>길 · 버튼 · 패드 자리를 눈앞에</span></div></div>
+    <div class="alert" data-i="1"><i>특보</i><span id="ptAlert">23:04 ○○역 B2 승강장 심정지 발생</span></div>
+    <div class="promo a" data-i="3"><img src="home_aed.png" alt=""><div><small>스마트 제세동기</small><b>가장 가까운 사람을 불러요</b><span>119 자동 신고 · 상황실 연결</span></div></div>
+    <div class="wx"><div><small>골든타임</small><b>4:00</b></div><div><small>서울 구급대 평균</small><b>7:30</b></div><div><small>AID 단축</small><b class="o">2:27</b></div></div>
+    <span class="sw" id="hoSw">↺ 어두운 기본 스타일</span>
+   </div>
+  </div>
+ </div>
 </section>
 
 <!-- 상황 영상 -->
@@ -815,6 +912,8 @@ function go(i){ cur=Math.max(0,Math.min(STOPS.length-1,i)); const s=STOPS[cur]; 
   document.getElementById('gIntro').classList.toggle('on',isH); document.getElementById('gIntro').classList.remove('wear');
   if(isH){ gPhase='intro'; document.getElementById('hud').classList.remove('on'); }
   document.body.classList.toggle('atHome', s.id==='home');
+  document.getElementById('homeOps').classList.toggle('on', s.id==='home' && homeOps);
+  if(s.id==='home' && homeOps){ document.getElementById('home').classList.remove('on'); setTimeout(()=>ptDonutsFill(true),150); }
   if(s.id!=='home' && gtStart===null) gtStart=performance.now(); }
 function next(){ const id=STOPS[cur].id;
   if(id==='home') go(SITU);
@@ -1008,6 +1107,63 @@ document.querySelectorAll('#hmRow button').forEach(b=>b.onclick=e=>{ e.stopPropa
 ['hmPlay','hmStart'].forEach(id=>document.getElementById(id).onclick=e=>{ e.stopPropagation(); go(SITU); });
 ['hmMore','hmPick'].forEach(id=>document.getElementById(id).onclick=e=>{ e.stopPropagation(); go(HUB); });
 
+/* 시작 페이지 — 밝은 포털 스타일 */
+let homeOps = new URLSearchParams(location.search).get('home')!=='dark';   // 기본은 밝은 포털 스타일 (?home=dark 면 어두운 스타일)
+const goBtn=(el)=>el.addEventListener('click',e=>{ const i=el.dataset.i; if(i===undefined) return; e.stopPropagation(); e.preventDefault(); go(+i); });
+document.querySelectorAll('#homeOps [data-i]').forEach(goBtn);
+document.getElementById('ptGo').onclick=e=>{ e.stopPropagation(); go(SITU); };
+document.getElementById('ptBan').onclick=e=>{ e.stopPropagation(); go(SITU); };
+// 검색: 구획 이름이 들어 있으면 그 구획으로
+document.getElementById('ptSearch').onsubmit=e=>{ e.preventDefault(); const q=document.getElementById('ptQ').value;
+  const map=[['영상',SITU],['상황',3],['안경',4],['작동',5],['설명',5],['문제',6],['현실',6],['구획',HUB],['끝',END]];
+  const hit=map.find(m=>q.includes(m[0])); if(hit) go(hit[1]); else document.getElementById('ptQ').value='찾는 구획이 없어요 — 안경 · 상황실 · 문제 …'; };
+document.getElementById('ptQ').addEventListener('keydown',e=>e.stopPropagation());   // 글자 칠 때 발표 단축키가 안 먹게
+// 배너 3장 돌리기
+const PT_BAN=[['아무리 바빠도 딱 4분~','심정지, 아예 모르셔도 됩니다!','AI 안경이 <u>길 · 버튼 · 패드 자리</u>까지 알려 줘요','본 화면은 발표용 예시예요 · 눌러서 상황 영상 보기'],
+  ['16분마다 1명, 누군가의 심장이 멈춥니다','제세동기가 먼저 사람을 불러요','가장 가까운 사람에게 <u>호출 + 119 자동 신고</u>','2025 심정지 31,764명 · 질병관리청·소방청'],
+  ['구급대 평균 7.5분, 골든타임은 4분','첫 제세동 약 2분 27초 단축','논문 숫자로 계산한 <u>시뮬레이션 “중간” 경우</u>','불리하게 28초 · 유리하게 약 4분 27초']];
+let ptB=0; function ptBanShow(){ const b=PT_BAN[ptB]; document.getElementById('ptBanK').textContent=b[0]; document.getElementById('ptBanT').textContent=b[1];
+  document.getElementById('ptBanS').innerHTML=b[2]; document.getElementById('ptBanN').textContent=b[3]; }
+ptBanShow();
+// 특보 줄 돌리기
+const PT_ALERT=['23:04 ○○역 B2 승강장 심정지 발생 — 상황 영상 보기','23:04:05 119 자동 신고 · 위치 전송 완료','23:04:10 제세동기가 가장 가까운 사람 호출 (10m)'];
+const PT_TICK=['AID · 제세동기가 가장 가까운 사람을 부르고, 안경이 길을 안내합니다','서울 지하철역 10곳 중 7곳은 제세동기가 1대뿐','구급대가 4분 안에 오는 경우는 5명 중 1명(18.9%)','안경은 보관함 안 제세동기 옆에 함께 있어요'];
+let ptA=0, ptT=0, ptClock=0;
+// AID 스탠드 타일판 (탭 4개 · 쪽 넘김)
+const PT_TILES=[
+  [ ['🎬 상황 영상','쓰러짐 → 쇼크',SITU],['🖥️ 상황실','119 대형 화면',3],['👓 안경 기능','눌러서 써 보기',4],['📊 작동 설명','슬라이드 9장',5],['⚖️ 현실 문제','한계와 해결',6],['🧭 구획 고르기','전체 메뉴',HUB],
+    ['⚡ 제세동기 호출','가장 가까운 사람',3],['📍 길 안내','화살표 80m',4],['🩹 패드 자리','몸 위에 표시',4],['🚑 구급대 바','신고 → 인계',4],['🛡️ 법 보호','응급의료법 5조의2',6],['🏁 끝 화면','한 줄 정리',END] ],
+  [ ['k','419','서울 지하철 AED'],['k','240','서울교통공사 역'],['k','1.75','역당 평균 대수'],['k','70%','1대뿐인 역'],['k','82%','승강장에 없음'],['k','44','지하 3~5층 대수'],
+    ['👓 AID 안경','카메라·스피커',4],['⚡ 스마트 보관함','경보등·호출',3],['📞 119 연결','영상·위치',3],['🔋 원격 관리','배터리·패드',6],['🔒 개인정보','응급 때만 전송',6],['📦 함께 보관','안경 + 제세동기',4] ],
+  [ ['k','31,764','2025 심정지'],['k','16분','마다 1명'],['k','4분','골든타임'],['k','7.5분','서울 구급대'],['k','18.9%','4분 안 도착'],['k','1%','일반인 제세동'],
+    ['k','2.3m/s','호출된 사람 속도'],['k','79초','도착→첫 쇼크'],['k','53~222초','헤매는 시간'],['k','0~23초','안내로 늘어남'],['k','0초','둘이면 압박 끊김'],['k','0건','AR 무작위 연구'] ],
+  [ ['k','2:27','첫 제세동 단축'],['k','28초','불리한 경우'],['k','4:27','유리한 경우'],['k','2:18','AI 안경 쪽 시간'],['k','4:46','AI 없음 (중간)'],['k','0초','압박 끊김'],
+    ['📊 시간 비교','슬라이드 마지막 장',5],['🧪 검증 계획','마네킹 실험',6],['📈 근거 대시보드','숫자 · 출처',-1],['🎬 다시 보기','상황 영상',SITU],['🖥️ 상황실','실시간 화면',3],['🏁 끝','정리',END] ],
+];
+let ptTab=0, ptPg=0;
+function ptGrid(){ const page=PT_TILES[(ptTab+ptPg)%PT_TILES.length];
+  const g=document.getElementById('ptGrid');
+  g.innerHTML=page.map(t=> t[0]==='k' ? `<div class="k x"><b>${t[1]}</b><small>${t[2]}</small></div>` : `<div data-i="${t[2]}">${t[0]}<small>${t[1]}</small></div>`).join('');
+  g.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); const i=+el.dataset.i; if(i<0) window.open('dashboard.html','_blank'); else go(i); }));
+  document.getElementById('ptPgN').textContent=ptPg+1; document.getElementById('ptPgT').textContent=PT_TILES.length; }
+document.querySelectorAll('#ptTabs [data-t]').forEach(t=>t.onclick=e=>{ e.stopPropagation(); ptTab=+t.dataset.t; ptPg=0;
+  document.querySelectorAll('#ptTabs [data-t]').forEach(x=>x.classList.toggle('on',x===t)); ptGrid(); });
+document.getElementById('ptPrev').onclick=e=>{ e.stopPropagation(); ptPg=(ptPg+PT_TILES.length-1)%PT_TILES.length; ptGrid(); };
+document.getElementById('ptNext').onclick=e=>{ e.stopPropagation(); ptPg=(ptPg+1)%PT_TILES.length; ptGrid(); };
+ptGrid();
+// 원형 그래프
+const PT_DN=[[70,'제세동기 1대뿐인<br>서울 지하철역','서울교통공사 2026.9','#ff5a14'],[82,'승강장에<br>제세동기 없는 역','같은 자료 · 근사치','#f2a900'],[18.9,'구급대가<br>4분 안에 도착','소방청 2026 통계연보','#2b6cd3'],[1,'한국 일반인<br>제세동 비율','대구 연구 · 전국 아님','#e5383b'],[48,'AI 안경으로 줄어든<br>첫 제세동 시간 비율','2:18 ÷ 4:46 (시뮬레이션)','#1fa37a']];
+const DC=2*Math.PI*44;
+document.getElementById('ptDonuts').innerHTML=PT_DN.map(d=>`<div class="dn"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="44"/><circle class="fg" cx="52" cy="52" r="44" stroke="${d[3]}" stroke-dasharray="${DC}" stroke-dashoffset="${DC}" data-v="${d[0]}"/><text x="52" y="58">${d[0]}%</text></svg><div class="l">${d[1]}</div><div class="s">${d[2]}</div></div>`).join('');
+function ptDonutsFill(on){ document.querySelectorAll('#ptDonuts .fg').forEach(c=>c.setAttribute('stroke-dashoffset', on ? DC*(1-(+c.dataset.v)/100) : DC)); }
+function setHomeOps(v){ homeOps=v; if(cur===HOME){ document.getElementById('home').classList.toggle('on',!v); document.getElementById('homeOps').classList.toggle('on',v); ptDonutsFill(false); if(v) setTimeout(()=>ptDonutsFill(true),150); } }
+document.getElementById('hmSw').onclick=e=>{ e.stopPropagation(); setHomeOps(true); };
+document.getElementById('hoSw').onclick=e=>{ e.stopPropagation(); setHomeOps(false); };
+function updHomeOps(dt){ ptClock+=dt;
+  if(ptClock>5){ ptClock=0; ptB=(ptB+1)%PT_BAN.length; ptBanShow(); ptA=(ptA+1)%PT_ALERT.length; document.getElementById('ptAlert').textContent=PT_ALERT[ptA];
+    ptT=(ptT+1)%PT_TICK.length; document.getElementById('ptTick').textContent=PT_TICK[ptT]; } }
+document.getElementById('ptTick').textContent=PT_TICK[0];
+
 /* 02 안경 기능 슬라이드 — 기능 하나씩, 그 장면을 짧게 되풀이 */
 const HSLIDES=[
   { t:[T.glasses,T.glasses+5], h:'안경 연결', p:'안경을 쓰면 바로 켜지고 119 상황실과 연결돼요. 목격자가 압박 중인지도 함께 보여요.', hl:'hStat' },
@@ -1087,7 +1243,8 @@ function frame(now){
   const k=cameraWant(view, storyT, clock);
   const f=snap?1:1-Math.exp(-dt*k); snap=false; camPos.lerp(wantPos,f); camLook.lerp(wantLook,f);
   camera.position.copy(camPos); camera.lookAt(camLook);
-  if(view==='monitor') updMonitor(storyT);
+  if(s.id==='monitor') updMonitor(storyT);
+  if(s.id==='home' && homeOps) updHomeOps(dt);
   if(view==='hud') updHud(storyT, clock);
   if(s.id==='situ') updSitu(storyT);
   // 상단 골든타임 타이머: 첫 조작부터 4:00 까지, 다 되면 멈추고 빨강
