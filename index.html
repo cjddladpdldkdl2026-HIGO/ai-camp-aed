@@ -472,21 +472,19 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #homeLand .story h4{margin:0 0 12px;font-size:16px;font-weight:800;line-height:1.45;color:#16181d}
 #homeLand .story .src{font-size:12px;line-height:1.6;color:#6b7080;margin-top:20px}
 #homeLand .story .two{display:grid;grid-template-columns:1fr 1.25fr;gap:48px}
-#homeLand .story .three{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-#homeLand .dots{display:grid;gap:5px} #homeLand .dots i{aspect-ratio:1;border-radius:50%;background:#dfe2ea} #homeLand .dots i.on{background:#ff5a14}
-#homeLand .dots.d87{grid-template-columns:repeat(15,1fr);max-width:420px} #homeLand .dots.d100{grid-template-columns:repeat(20,1fr);max-width:360px}
-#homeLand .story .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px;font-weight:700;color:#4a4e5a}
-#homeLand .story .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#dfe2ea} #homeLand .story .key i.on{background:#ff5a14}
 #homeLand .tl{display:grid;grid-template-columns:4fr 5fr;gap:2px;margin-top:8px}
+#homeLand .tl.day{grid-template-columns:minmax(0,18.7fr) minmax(0,81.3fr)} #homeLand .tl.day p{white-space:nowrap}
 #homeLand .tl .seg{height:44px;background:#f0f1f5;overflow:hidden} #homeLand .tl .seg:first-child{border-radius:8px 0 0 8px} #homeLand .tl .seg:nth-child(2){border-radius:0 8px 8px 0}
 #homeLand .tl .seg i{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
 #homeLand .tl p{margin:10px 0 0;font-size:14px;line-height:1.5;color:#4a4e5a} #homeLand .tl p b{display:block;font-size:22px;font-weight:900;color:#16181d}
 #homeLand .tl .end{text-align:right}
 #homeLand .tlAx{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#6b7080;margin-top:20px}
-#homeLand .why b.w{display:block;font-size:20px;font-weight:900;color:#16181d} #homeLand .why .v{font-size:40px;font-weight:900;letter-spacing:-.02em;line-height:1.2;color:#16181d}
-#homeLand .why p{margin:0 0 14px;font-size:14px;line-height:1.5;color:#4a4e5a;min-height:3em}
+#homeLand .why{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 20px} #homeLand .why+.why{margin-top:26px}
+#homeLand .why b.w{font-size:22px;font-weight:900;color:#16181d;margin-right:12px} #homeLand .why span{font-size:15px;font-weight:700;color:#4a4e5a} #homeLand .why .v{font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:#16181d}
+#homeLand .why .tr{grid-column:1/-1;height:28px;border-radius:8px;background:#f0f1f5;overflow:hidden} #homeLand .why .tr i{display:block;height:100%;width:0;border-radius:8px;background:#ff5a14;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+#homeLand .why small{grid-column:1/-1;font-size:13px;color:#6b7080}
 #homeLand .define{margin:26px 0 0;padding:20px 24px;border-radius:14px;background:#16181d;color:#fff;font-size:clamp(17px,1.5vw,21px);font-weight:800;line-height:1.55}
-@media (max-width:900px){#homeLand .story{padding:22px 18px} #homeLand .story .two,#homeLand .story .three{grid-template-columns:1fr;gap:34px} #homeLand .why p{min-height:0}}
+@media (max-width:900px){#homeLand .story{padding:22px 18px} #homeLand .story .two{grid-template-columns:1fr;gap:34px} #homeLand .why b.w{display:block}}
 #homeLand .items{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 #homeLand .item{border-radius:24px;padding:28px;min-height:300px;position:relative;overflow:hidden}
 #homeLand .item.a{background:linear-gradient(140deg,#fff3ee,#ffe1d8)} #homeLand .item.g{background:linear-gradient(140deg,#eef2ff,#dfe6ff)}
@@ -558,17 +556,18 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     <div class="k">DATA</div><h2>우리가 찾은 근거</h2><p class="lead2">공공데이터와 논문에서 찾은 숫자예요. ⚠ 일부는 원문 확인 중이에요.</p>
     <div class="story"><div class="stTag">지금 무슨 일이 일어나고 있나</div><h3>매일 87명의 심장이 멈춥니다</h3>
       <div class="two">
-        <div><h4>하루 약 87명 중 약 16명은 공공장소에서 쓰러져요</h4><div class="dots d87" id="stDay" role="img" aria-label="점 87개 중 16개가 공공장소 심정지"></div>
-          <div class="key"><span><i class="on"></i>공공장소 약 16명 (18.7%)</span><span><i></i>그 밖의 장소</span></div></div>
+        <div><h4>하루 약 87명 중 약 16명은 공공장소에서 쓰러져요</h4>
+          <div class="tlAx"><span>하루 약 87명</span></div><div class="tl day"><div class="seg"><i data-w="100" style="background:#ff5a14"></i></div><div class="seg"><i data-w="100" style="background:#dfe2ea"></i></div>
+            <p><b>약 16명</b>공공장소 (18.7%)</p><p class="end"><b>약 71명</b>그 밖의 장소</p></div></div>
         <div><h4>골든타임은 4분, 119가 도착하는 데는 보통 9분</h4>
           <div class="tlAx"><span>신고 0분</span><span>119 도착 9분</span></div><div class="tl"><div class="seg"><i data-w="100" style="background:#ff5a14"></i></div><div class="seg"><i data-w="100" style="background:#9aa0b2"></i></div>
             <p><b>4분</b>골든타임</p><p class="end"><b>남은 5분</b>현장에 있는 시민만이 채울 수 있어요</p></div></div>
       </div>
       <div class="src">2025년 심정지 31,764건 ÷ 365일 · 질병관리청·소방청(2025) · 한국 심폐소생술 가이드라인(2025)<br>9분은 신고부터 도착까지의 중앙값이에요. 심정지만이 아닌 전체 구급활동 기준 · 권혜지·신영전(2025, 2022년 85개 시·군·구)</div></div>
     <div class="story"><div class="stTag">왜 시민이 그 5분을 못 채우나</div><h3>AED는 있는데, 쓰이지 않습니다</h3>
-      <div class="three" id="stWhy"></div>
+      <div id="stWhy"></div>
       <p class="define">심정지 현장의 시민은 AED를 제때 찾지 못하고, 찾아도 정확히 쓰지 못해 골든타임 4분을 놓친다.</p>
-      <div class="src">점 1개 = 1% · 세 수치는 서로 다른 조사라 직접 비교할 수 없어요. ‘모른다’는 0.9%에 대한 우리 팀의 해석이에요.<br>0.9% 소방청 품질관리보고서(2025년도, 파이낸셜뉴스 인용) · 20.8% 대구 시민 1,001명 조사(2018) · 63.2% 박시은(2016, 일반인 76명 마네킹 실험)</div></div>
+      <div class="src">주황색은 문제인 비율이에요. 세 수치는 서로 다른 조사라 막대끼리 비교할 수 없고, ‘모른다’는 우리 팀의 해석이에요. 99.1%와 79.2%는 100%에서 원래 수치를 뺀 값이에요.<br>0.9% 소방청 품질관리보고서(2025년도, 파이낸셜뉴스 인용) · 20.8% 대구 시민 1,001명 조사(2018) · 63.2% 박시은(2016, 일반인 76명 마네킹 실험)</div></div>
     <div class="grid2">
       <div class="box w2"><h3>연도별 심정지 환자 수</h3><div class="big">31,764<small style="font-size:16px;color:#8a8fa0"> 명 (2025)</small></div><div style="font-size:13px;color:#6b7080">약 16분마다 1명 · 매년 3만 명 이상</div><div class="bars" id="hlYear"></div><div class="src">질병관리청·소방청 급성심장정지조사 (2026.12.03 발표)</div></div>
       <div class="box"><h3>골든타임 vs 구급대</h3><div class="hb" id="hlEms"></div><div class="src">질병관리청 「가슴 뛰게 하는 4분」 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
@@ -1349,10 +1348,8 @@ const dnTip=d=>d[3]?`<span class="more">${d[3][3]}</span><div class="tip" role="
 document.getElementById('hlDn').innerHTML=HL_DN.map(d=>`<div class="dn2${d[3]?' has':''}"${d[3]?` tabindex="0" aria-describedby="tip${d[0]*10}"`:''}><svg viewBox="0 0 110 110"><circle class="bg" cx="55" cy="55" r="46"/><circle class="fg" cx="55" cy="55" r="46" stroke="${d[2]}" stroke-dasharray="${DC2}" stroke-dashoffset="${DC2}" data-v="${d[0]}"/><text x="55" y="61">${d[4]?.txt||d[0]+'%'}</text></svg><div class="l">${d[1]}</div>${dnTip(d)}</div>`).join('');
 HL.querySelectorAll('.dn2.has').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); el.focus(); }));
 document.getElementById('hlSim').innerHTML=[['불리하게',172,144,'28초 단축'],['중간',286,138,'약 2분 27초 단축'],['유리하게',415,148,'약 4분 27초 단축']].map(r=>`<div class="row3"><span>${r[0]}</span><div class="pair"><div class="tr"><i data-w="${r[1]/415*100}" style="background:#c3c7d2"></i></div><div class="tr"><i data-w="${r[2]/415*100}" style="background:#ff5a14"></i></div><em>${mmss(r[1])} → ${mmss(r[2])} · ${r[3]}</em></div></div>`).join('');
-/* 현상·문제 정의 점 그래프 */
-const stDots=(n,on)=>Array.from({length:n},(_,i)=>`<i${i<on?' class="on"':''}></i>`).join('');
-document.getElementById('stDay').innerHTML=stDots(87,16);
-document.getElementById('stWhy').innerHTML=[['모른다',0.9,'발견자가 AED로 실제 전기충격까지 한 비율'],['못 쓴다',20.8,'AED를 쓸 줄 아는 사람의 비율'],['틀린다',63.2,'패드를 권장 위치에서 5cm 넘게 벗어나 붙인 사람의 비율']].map(r=>`<div class="why"><b class="w">${r[0]}</b><div class="v">${r[1]}%</div><p>${r[2]}</p><div class="dots d100" role="img" aria-label="${r[2]} ${r[1]}%">${stDots(100,Math.round(r[1]))}</div></div>`).join('');
+/* 문제 정의 막대: 이름, 문제인 비율, 설명, 원래 수치 */
+document.getElementById('stWhy').innerHTML=[['모른다',99.1,'실제 전기충격까지 이어지지 않음','발견자가 AED로 전기충격까지 한 경우는 0.9%'],['못 쓴다',79.2,'AED를 쓸 줄 모름','쓸 줄 아는 사람은 20.8%'],['틀린다',63.2,'패드를 5cm 넘게 벗어나 붙임','권장 위치 기준, 마네킹 실험']].map(r=>`<div class="why"><div><b class="w">${r[0]}</b><span>${r[2]}</span></div><div class="v">${r[1]}%</div><div class="tr"><i data-w="${r[1]}"></i></div><small>${r[3]}</small></div>`).join('');
 function hlFill(on){ HL.querySelectorAll('[data-h]').forEach(i=>i.style.height=on?i.dataset.h+'%':0); HL.querySelectorAll('[data-w]').forEach(i=>i.style.width=on?i.dataset.w+'%':0);
   HL.querySelectorAll('.dn2 .fg').forEach(c=>c.setAttribute('stroke-dashoffset',on?DC2*(1-(+c.dataset.v)/100):DC2)); }
 HL.addEventListener('scroll',()=>{ const r=document.getElementById('hlData').getBoundingClientRect(); if(r.top<innerHeight*.7) hlFill(true); });
