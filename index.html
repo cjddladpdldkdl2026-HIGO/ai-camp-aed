@@ -488,6 +488,35 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #homeLand .bars.age{height:240px} #homeLand .bars.age .c b{font-size:15px;font-weight:900;margin:0;color:#16181d} #homeLand .bars.age .c em{font-style:normal;font-size:12px;font-weight:700;color:#6b7080;margin-bottom:6px} #homeLand .bars.age .c span{font-size:13px;color:#4a4e5a;white-space:nowrap} #homeLand .bars.age .c i{flex:none}
 #homeLand .define{margin:26px 0 0;padding:20px 24px;border-radius:14px;background:#16181d;color:#fff;font-size:clamp(17px,1.5vw,21px);font-weight:800;line-height:1.55}
 @media (max-width:900px){#homeLand .story{padding:22px 18px} #homeLand .story .two{grid-template-columns:1fr;gap:34px} #homeLand .why b.w{display:block} #homeLand .bars.age{gap:3px} #homeLand .bars.age .c b{font-size:11px} #homeLand .bars.age .c{min-width:0} #homeLand .bars.age .c em{display:none} #homeLand .bars.age .c span{font-size:10px;letter-spacing:-.03em}}
+/* 기능 설명: 지금은 vs R2U 5단계 */
+#homeLand .feat{background:#0f1116;color:#f3f4f8;min-height:100vh;padding:4.5vh 6vw;display:flex;flex-direction:column;justify-content:center;word-break:keep-all}
+#homeLand .feat h2,#homeLand .who h2{font-size:clamp(27px,min(3.3vw,6vh),60px);line-height:1.22;margin:0 0 3vh;text-wrap:balance}
+#homeLand .ftTabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:2.6vh}
+#homeLand .ftTabs button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 2px 4px;border-top:4px solid #343946;font-size:clamp(16px,1.5vw,24px);font-weight:800;color:#9aa0b2;transition:color .2s,border-color .2s}
+#homeLand .ftTabs button.done{border-color:#8f3a16} #homeLand .ftTabs button.on{border-color:#ff5a14;color:#fff} #homeLand .ftTabs button:hover{color:#fff} #homeLand .ftTabs button:focus-visible{outline:2px solid #ff5a14;outline-offset:4px}
+#homeLand .ftBody{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:4vw;align-items:center}
+#homeLand .ftStage{position:relative;height:min(58vh,37vw);border-radius:18px;overflow:hidden;background:#171b22}
+#homeLand .ftV{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s} #homeLand .ftV.on{opacity:1;visibility:visible}
+#homeLand .ftV>img,#homeLand .ftV>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#homeLand .ftCap{position:absolute;left:16px;top:16px;z-index:2;padding:7px 13px;border-radius:8px;background:rgba(10,12,17,.82);color:#fff;font-size:clamp(13px,1.05vw,17px);font-weight:700}
+#homeLand .ftSay{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;padding:14px 18px;border-radius:12px;background:rgba(10,12,17,.86);color:#fff;font-size:clamp(16px,1.5vw,25px);font-weight:800;line-height:1.4}
+#homeLand .ftGo{position:absolute;right:16px;top:16px;z-index:2;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end} #homeLand .ftGo span{padding:7px 12px;border-radius:8px;background:rgba(10,12,17,.82);color:#c6cbd8;font-size:clamp(13px,1.05vw,17px);font-weight:700} #homeLand .ftGo .now{background:#e8202e;color:#fff}
+#homeLand .ftLive{display:grid;grid-template-columns:1.1fr 1fr} #homeLand .ftLive .cam{position:relative;overflow:hidden} #homeLand .ftLive .cam svg{position:absolute;inset:0;width:100%;height:100%}
+#homeLand .ftLive dl{margin:0;padding:0 clamp(16px,2vw,34px);display:flex;flex-direction:column;justify-content:center;gap:2.2vh;background:#1d222b} #homeLand .ftLive dt{font-size:clamp(13px,1.05vw,17px);font-weight:700;color:#9aa0b2} #homeLand .ftLive dd{margin:2px 0 0;font-size:clamp(16px,1.6vw,27px);font-weight:900;color:#fff;line-height:1.3}
+#homeLand .ftTx dt{font-size:clamp(15px,1.2vw,20px);font-weight:800} #homeLand .ftTx dl{margin:0}
+#homeLand .ftTx .o dt,#homeLand .ftTx .o dd{color:#9aa0b2} #homeLand .ftTx .o dd{margin:4px 0 3.6vh;font-size:clamp(18px,1.75vw,29px);font-weight:700;line-height:1.4}
+#homeLand .ftTx .n dt{color:#ff7a3d} #homeLand .ftTx .n dd{margin:4px 0 0;font-size:clamp(25px,2.7vw,46px);font-weight:900;line-height:1.28;letter-spacing:-.03em}
+#homeLand .ftTx p{margin:1.8vh 0 0;font-size:clamp(16px,1.3vw,22px);line-height:1.6;color:#c6cbd8}
+#homeLand .ftNote{margin:2.4vh 0 0;font-size:13px;color:#9aa0b2}
+#homeLand .ftPulse{animation:ftP 1.5s ease-in-out infinite} @keyframes ftP{50%{opacity:.3}}
+#homeLand .who{background:#fafafc;min-height:100vh;padding:5vh 6vw;display:flex;flex-direction:column;justify-content:center;word-break:keep-all}
+#homeLand .whoG{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} #homeLand .whoG .box{padding:clamp(22px,2.2vw,38px)}
+#homeLand .whoG h3{font-size:clamp(17px,1.4vw,24px);color:#c43e00;margin:0 0 10px} #homeLand .whoG b{display:block;font-size:clamp(22px,2.1vw,36px);font-weight:900;line-height:1.32;letter-spacing:-.03em;text-wrap:balance}
+#homeLand .who p{margin:14px 0 0;font-size:clamp(16px,1.25vw,21px);line-height:1.6;color:#4a4e5a}
+#homeLand .whoP{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:4vh;padding:0 clamp(22px,2.2vw,38px)} #homeLand .whoP h3{margin:0;font-size:clamp(20px,1.7vw,29px);font-weight:900} #homeLand .whoP p{margin-top:6px}
+#homeLand .who .src{margin-top:3.4vh;font-size:13px;line-height:1.6;color:#6b7080}
+@media (max-width:900px){#homeLand .ftBody,#homeLand .whoG,#homeLand .whoP{grid-template-columns:minmax(0,1fr);gap:22px} #homeLand .whoG{gap:14px} #homeLand .ftStage{height:68vw} #homeLand .ftTabs{gap:6px} #homeLand .ftGo{display:none} #homeLand .feat,#homeLand .who{padding:56px 5vw} #homeLand .ftBody{align-items:start} #homeLand .ftTx{min-height:290px} #homeLand .ftSay{padding:10px 14px}}
+@media (prefers-reduced-motion:reduce){#homeLand .ftPulse{animation:none} #homeLand .ftV{transition:none}}
 #homeLand .items{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 #homeLand .item{border-radius:24px;padding:28px;min-height:300px;position:relative;overflow:hidden}
 #homeLand .item.a{background:linear-gradient(140deg,#fff3ee,#ffe1d8)} #homeLand .item.g{background:linear-gradient(140deg,#eef2ff,#dfe6ff)}
@@ -542,7 +571,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 <section id="homeLand" class="ov">
   <div class="hero" id="hlHero">
     <div class="nav"><div class="lg">R2U<svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff5a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
-      <a data-to="hlSec">발표 구획</a><a data-to="hlData">근거</a><a data-to="hlItems">아이템</a><a class="pl" data-i="1">▶ 발표 시작</a></div>
+      <a data-to="hlSec">발표 구획</a><a data-to="hlData">근거</a><a data-to="hlFeat">기능</a><a data-to="hlItems">아이템</a><a class="pl" data-i="1">▶ 발표 시작</a></div>
     <div class="wm">R2U</div>
     <div class="stage2"><img id="hlImg" class="hg" src="home_glasses.png" alt="R2U 안경"><img class="ha" src="home_aed.png" alt="제세동기"></div>
     <div class="lb"><small>AI CITY LAB · 우리 팀 아이템</small>
@@ -587,6 +616,35 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
         <div class="src">환자 0m · 도움자 70m · 제세동기 80m · 논문 숫자를 단계별로 더한 계산 모델 (실제 실험 아님)</div></div>
       <div class="box" style="grid-column:1/-1"><h3>서울 지하철 제세동기</h3><div class="big">419<small style="font-size:16px;color:#8a8fa0"> 대</small></div><div style="font-size:13px;color:#6b7080;line-height:1.7">1~8호선 240개 역 · 역당 평균 1.75대<br>법적 의무도, 거리·간격 기준도 없음</div><div class="src">서울교통공사 역별 자동심장충격기 설치 현황 (2026.9)</div></div>
     </div>
+  </section>
+  <!-- 기능 설명: 지금은 vs R2U 5단계 (글은 아래 script 의 FEAT 에서 고치기) -->
+  <section class="feat" id="hlFeat">
+    <h2>한 사람의 심정지에, 시민·119·구급대가 동시에 움직입니다</h2>
+    <div class="ftTabs" id="ftTabs" role="group" aria-label="단계 고르기"></div>
+    <div class="ftBody">
+      <div class="ftStage" id="ftStage">
+        <div class="ftV"><img src="feat_cctv.jpg" alt="" style="filter:grayscale(.75) brightness(.62)"><svg viewBox="0 0 1336 836" preserveAspectRatio="xMidYMid slice" role="img" aria-label="CCTV 화면에서 바닥에 쓰러진 사람의 자세를 AI가 찾아 표시한 모습"><g class="ftPulse"><rect x="470" y="520" width="560" height="200" rx="10" fill="rgba(232,32,46,.14)" stroke="#ff4b55" stroke-width="5"/></g><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M590 628L610 590L618 662Z M610 590L668 556L722 578 M618 662L676 692L738 684 M610 590L782 604 M618 662L784 656 M782 604L784 656 M782 604L880 584L974 606 M784 656L884 668L984 660"/><circle cx="544" cy="630" r="30"/></g><g fill="#ff5a14"><circle cx="610" cy="590" r="10"/><circle cx="618" cy="662" r="10"/><circle cx="668" cy="556" r="10"/><circle cx="722" cy="578" r="10"/><circle cx="676" cy="692" r="10"/><circle cx="738" cy="684" r="10"/><circle cx="782" cy="604" r="10"/><circle cx="784" cy="656" r="10"/><circle cx="880" cy="584" r="10"/><circle cx="974" cy="606" r="10"/><circle cx="884" cy="668" r="10"/><circle cx="984" cy="660" r="10"/></g><rect x="470" y="456" width="300" height="60" rx="8" fill="#e8202e"/><text x="620" y="498" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">쓰러진 사람 감지</text></svg><div class="ftCap">CCTV 화면</div></div>
+        <div class="ftV"><img src="feat_cabinet.jpg" alt="경광등이 켜진 보관함 안의 흰색·주황색 AI 안경과 AED"><div class="ftSay">“도움이 필요합니다. AED와 안경을 챙겨 주세요.”</div></div>
+        <div class="ftV"><img src="feat_view.jpg" alt="안경 너머로 보이는 지하철역. 119 연결 중, 신고 위치까지 18m 표시와 바닥의 화살표"></div>
+        <div class="ftV"><svg viewBox="52 44 700 458" role="img" aria-label="가슴 위에 빨간색으로 표시된 AED 패드 자리 두 곳. 1번은 오른쪽 쇄골 아래, 2번은 왼쪽 겨드랑이 아래" preserveAspectRatio="xMidYMid slice"><path d="M352 0C354 44 350 74 334 92C308 116 250 122 212 148C178 172 168 222 158 290L134 500H226C234 430 244 352 250 292C262 340 270 400 264 500H536C530 400 538 340 550 292C556 352 566 430 574 500H666L642 290C632 222 622 172 588 148C550 122 492 116 466 92C450 74 446 44 448 0Z" fill="#26303a"></path><g fill="none" stroke="#8df0bd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M352 0C354 44 350 74 334 92C308 116 250 122 212 148C178 172 168 222 158 290L134 500M226 500C234 430 244 352 250 292C253 262 251 240 246 222M250 292C262 340 270 400 264 500M328 118C304 122 276 124 252 134M262 262C290 296 350 296 388 262"></path><path d="M352 0C354 44 350 74 334 92C308 116 250 122 212 148C178 172 168 222 158 290L134 500M226 500C234 430 244 352 250 292C253 262 251 240 246 222M250 292C262 340 270 400 264 500M328 118C304 122 276 124 252 134M262 262C290 296 350 296 388 262" transform="matrix(-1 0 0 1 800 0)"></path><path d="M400 150V250M400 300V440" stroke-dasharray="3 9"></path></g><g transform="rotate(-14 318 196)"><rect class="ftPulse" x="279" y="145" width="78" height="102" rx="22" fill="none" stroke="#ff4b55" stroke-width="2"></rect><rect x="288" y="154" width="60" height="84" rx="15" fill="#e8202e"></rect></g><text x="318" y="206" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">1</text><g transform="rotate(12 512 338)"><rect class="ftPulse" x="473" y="287" width="78" height="102" rx="22" fill="none" stroke="#ff4b55" stroke-width="2"></rect><rect x="482" y="296" width="60" height="84" rx="15" fill="#e8202e"></rect></g><text x="512" y="348" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">2</text></svg><div class="ftCap">안경 화면</div><div class="ftGo"><span>전원</span><span class="now">패드</span><span>분석</span><span>전기충격</span><span>가슴압박</span></div><div class="ftSay">“빨간색 자리 두 곳에 패드를 붙이세요.”</div></div>
+        <div class="ftV ftLive"><div class="cam"><svg viewBox="100 0 600 500" role="img" aria-label="가슴 위에 빨간색으로 표시된 AED 패드 자리 두 곳. 1번은 오른쪽 쇄골 아래, 2번은 왼쪽 겨드랑이 아래" preserveAspectRatio="xMidYMid slice"><path d="M352 0C354 44 350 74 334 92C308 116 250 122 212 148C178 172 168 222 158 290L134 500H226C234 430 244 352 250 292C262 340 270 400 264 500H536C530 400 538 340 550 292C556 352 566 430 574 500H666L642 290C632 222 622 172 588 148C550 122 492 116 466 92C450 74 446 44 448 0Z" fill="#26303a"></path><g fill="none" stroke="#8df0bd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M352 0C354 44 350 74 334 92C308 116 250 122 212 148C178 172 168 222 158 290L134 500M226 500C234 430 244 352 250 292C253 262 251 240 246 222M250 292C262 340 270 400 264 500M328 118C304 122 276 124 252 134M262 262C290 296 350 296 388 262"></path><path d="M352 0C354 44 350 74 334 92C308 116 250 122 212 148C178 172 168 222 158 290L134 500M226 500C234 430 244 352 250 292C253 262 251 240 246 222M250 292C262 340 270 400 264 500M328 118C304 122 276 124 252 134M262 262C290 296 350 296 388 262" transform="matrix(-1 0 0 1 800 0)"></path><path d="M400 150V250M400 300V440" stroke-dasharray="3 9"></path></g><g transform="rotate(-14 318 196)"><rect class="ftPulse" x="279" y="145" width="78" height="102" rx="22" fill="none" stroke="#ff4b55" stroke-width="2"></rect><rect x="288" y="154" width="60" height="84" rx="15" fill="#e8202e"></rect></g><text x="318" y="206" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">1</text><g transform="rotate(12 512 338)"><rect class="ftPulse" x="473" y="287" width="78" height="102" rx="22" fill="none" stroke="#ff4b55" stroke-width="2"></rect><rect x="482" y="296" width="60" height="84" rx="15" fill="#e8202e"></rect></g><text x="512" y="348" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">2</text></svg><div class="ftCap">119 상황실·구급차 화면</div></div><dl><div><dt>위치</dt><dd>○○역 지하 2층 승강장</dd></div><div><dt>가슴압박</dt><dd>하고 있음</dd></div><div><dt>AED 패드</dt><dd>2장 부착</dd></div><div><dt>전기충격</dt><dd>1회</dd></div></dl></div>
+      </div>
+      <div class="ftTx" aria-live="polite"><dl><div class="o"><dt>지금은</dt><dd id="ftOld"></dd></div><div class="n"><dt>R2U는</dt><dd id="ftNew"></dd></div></dl><p id="ftMore"></p></div>
+    </div>
+    <p class="ftNote">화면은 이해를 돕는 예시예요. 119 상황실·구급차 실시간 연결은 구현 목표이고, 소방청과 협의가 필요해요.</p>
+  </section>
+  <section class="who" id="hlWho">
+    <h2>돕는 사람 모두에게 힘이 됩니다</h2>
+    <div class="whoG">
+      <div class="box"><h3>시민</h3><b>처음이어도 따라 할 수 있어요</b><p>안경이 순서와 패드 자리를 눈앞에 보여 줘요. 선의의 응급처치는 법으로 보호된다는 것도 음성으로 알려 줘요.</p></div>
+      <div class="box"><h3>119 상황실</h3><b>현장을 직접 보면서 지시해요</b><p>말로만 전해 듣지 않고, 시민이 보는 장면을 같이 보며 다음 할 일을 알려 줘요.</p></div>
+      <div class="box"><h3>구급대원</h3><b>도착하기 전에 준비할 수 있어요</b><p>환자의 정확한 위치와 상태를 구급차 안에서 미리 확인해요.</p></div>
+    </div>
+    <div class="whoP">
+      <div><h3>두 손이 자유로워요</h3><p>전화기를 들지 않아도 돼서 가슴압박을 계속할 수 있어요.</p></div>
+      <div><h3>처치 기록이 남아요</h3><p>가슴압박을 시작한 시각과 전기충격 횟수를 병원에 넘길 수 있어요. 도운 사람의 당시 상황을 보여 주는 자료도 될 수 있어요.</p></div>
+    </div>
+    <div class="src">응급의료법 제5조의2: 고의나 중대한 과실이 없는 선의의 응급처치는 민사책임과 상해에 대한 형사책임을 지지 않고, 사망에 대한 형사책임은 감면돼요.<br>실시간 연결과 기록 전달은 구현 목표예요. 소방청·병원과 협의가 필요해요.</div>
   </section>
   <section id="hlItems">
     <div class="k">ITEMS</div><h2>우리 아이템</h2><p class="lead2">보관함 안에 제세동기와 AI 안경이 함께 있어요.</p>
@@ -748,7 +806,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 </section>
 
 <div id="gt"><span class="l">골든타임</span><span class="n" id="gtN">0:00</span><span class="m">/ 4:00</span></div>
-<div id="nav"><div id="dots"></div><div id="hint"><kbd>1</kbd>~<kbd>4</kbd> 구획 · <kbd>Esc</kbd> 고르기 화면 · <kbd>→</kbd> 다음 · <kbd>P</kbd> 멈춤 · <kbd>R</kbd> 다시 · <kbd>H</kbd> 길잡이 숨기기 · <kbd>T</kbd> 타이머 처음으로</div></div>
+<div id="nav"><div id="dots"></div><div id="hint"><kbd>1</kbd>~<kbd>4</kbd> 구획 · <kbd>5</kbd> 기능 비교 · <kbd>Esc</kbd> 고르기 화면 · <kbd>→</kbd> 다음 · <kbd>P</kbd> 멈춤 · <kbd>R</kbd> 다시 · <kbd>H</kbd> 길잡이 숨기기 · <kbd>T</kbd> 타이머 처음으로</div></div>
 <div id="loading">3D 지하철역을 만드는 중…</div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -1059,10 +1117,10 @@ addEventListener('pointerdown',startGT,true);
 const dots=document.getElementById('dots');
 STOPS.forEach((s,i)=>{ const b=document.createElement('button'); b.textContent=s.name; b.onclick=()=>go(i); dots.appendChild(b); });
 const PICK=[
-  { i:2, k:'01', t:'상황실 화면', d:'119 직원이 보는 대형 화면' },
-  { i:3, k:'02', t:'AI 안경 기능', d:'도움자 눈에 보이는 화면' },
-  { i:4, k:'03', t:'작동 설명', d:'단계별 슬라이드 · 시간 비교' },
-  { i:5, k:'04', t:'현실적인 문제', d:'한계와 해결 방법' },
+  { i:3, k:'01', t:'상황실 화면', d:'119 직원이 보는 대형 화면' },
+  { i:4, k:'02', t:'AI 안경 기능', d:'도움자 눈에 보이는 화면' },
+  { i:5, k:'03', t:'작동 설명', d:'단계별 슬라이드 · 시간 비교' },
+  { i:6, k:'04', t:'현실적인 문제', d:'한계와 해결 방법' },
 ];
 document.getElementById('pick').innerHTML=PICK.map(p=>`<button data-i="${p.i}"><span class="v">✓ 봤음</span><span class="k">${p.k}</span><span class="t">${p.t}</span><span class="d">${p.d}</span></button>`).join('');
 document.querySelectorAll('#pick button').forEach(b=>b.onclick=e=>{ e.stopPropagation(); go(+b.dataset.i); });
@@ -1086,13 +1144,13 @@ function go(i){ cur=Math.max(0,Math.min(STOPS.length-1,i)); const s=STOPS[cur]; 
   if(s.id==='home' && homeStyle==='portal') setTimeout(()=>ptDonutsFill(true),150);
   if(s.id!=='home' && gtStart===null) gtStart=performance.now(); }
 function next(){ const id=STOPS[cur].id;
-  if(id==='home') go(SITU);
+  if(id==='home'){ if(!featKey(1)) go(SITU); }
   else if(id==='situ') go(HUB);
   else if(id==='hub'||id==='home'){ const n=SEC.find(i=>!visited.has(i)); go(n===undefined?END:n); }
   else if(id==='story'){ if(slide<SLIDES.length-1) showSlide(slide+1); else go(HUB); }
   else if(id==='hud'){ if(gPhase==='intro') wearGlasses(); else if(gPhase==='on'){ if(hslide<HSLIDES.length-1) showHudSlide(hslide+1); else go(HUB); } }
   else if(id!=='end') go(HUB); }
-function prev(){ const id=STOPS[cur].id;
+function prev(){ const id=STOPS[cur].id; if(id==='home' && featKey(-1)) return;
   if(id==='story' && slide>0) showSlide(slide-1); else if(id==='hud' && gPhase==='on' && hslide>0) showHudSlide(hslide-1); else if(id!=='hub') go(HUB); }
 addEventListener('keydown',e=>{
   if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){ e.preventDefault(); next(); }
@@ -1100,6 +1158,7 @@ addEventListener('keydown',e=>{
   else if(['Escape','0','Backspace'].includes(e.key)){ e.preventDefault(); if(cur!==HOME) go(HUB); }
   else if(e.key==='Home'){ go(HOME); }
   else if(e.key>='1'&&e.key<='4') go(SEC[+e.key-1]);
+  else if(e.key==='5') openFeat(0);
   else if(e.key==='p'||e.key==='P') playing=!playing;
   else if(e.key==='r'||e.key==='R') go(cur);
   else if(e.key==='h'||e.key==='H') document.getElementById('nav').classList.toggle('hide');
@@ -1339,6 +1398,34 @@ document.getElementById('hlToDark').onclick=e=>{ e.stopPropagation(); setHomeSty
 const HL=document.getElementById('homeLand');
 HL.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); go(+el.dataset.i); }));
 HL.querySelectorAll('[data-to]').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); document.getElementById(el.dataset.to).scrollIntoView({behavior:'smooth'}); }));
+/* 기능 설명 5단계: 이름, 지금은, R2U는, 덧붙이는 말 */
+const FEAT=[
+  ['발견','누군가 볼 때까지 아무도 몰라요','AI CCTV가 쓰러진 사람을 바로 찾아요','목격자가 없어도 구조가 시작돼요.'],
+  ['알림','가까이 있는 사람도 상황을 몰라요','지금 쓸 수 있는 가장 가까운 AED가 울려요','상황을 몰랐던 사람도 소리를 듣고 도울 수 있어요.'],
+  ['이동','환자 위치를 물어보며 찾아가요','안경이 환자에게 가는 길을 보여 줘요','안경을 쓰면 119 상황실과도 자동으로 연결돼요.'],
+  ['처치','사용법을 몰라 망설여요','안경이 사용법을 실시간으로 알려 줘요','순서와 패드 자리가 눈앞에 보여서 누구나 따라 할 수 있어요.'],
+  ['인계','구급대는 대략의 주소와 전화 설명을 듣고 찾아가요','상황실과 구급차가 현장을 실시간으로 봐요','도착하기 전에 정확한 위치와 환자 상태를 알 수 있어요.'],
+];
+let feat=0;
+document.getElementById('ftTabs').innerHTML=FEAT.map((f,i)=>`<button type="button">${i+1} ${f[0]}</button>`).join('');
+const ftBtns=[...document.querySelectorAll('#ftTabs button')], ftViews=[...document.querySelectorAll('#ftStage .ftV')];
+function showFeat(i){ feat=i; const F=FEAT[i];
+  ftBtns.forEach((b,j)=>{ b.classList.toggle('on',j===i); b.classList.toggle('done',j<i); b.setAttribute('aria-pressed',j===i); });
+  ftViews.forEach((v,j)=>v.classList.toggle('on',j===i));
+  ['ftOld','ftNew','ftMore'].forEach((id,k)=>document.getElementById(id).textContent=F[k+1]); }
+ftBtns.forEach((b,i)=>{ b.onclick=e=>{ e.stopPropagation(); showFeat(i); }; b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' ') e.stopPropagation(); }; });
+showFeat(0);
+const hlTo=(id,o={})=>document.getElementById(id).scrollIntoView({behavior:'smooth',...o});
+// 시작 페이지에서 ←/→ : 근거 → 기능 5단계 → 누구에게 좋은가 → 상황 영상. 처리했으면 true
+function featKey(d){ if(homeStyle!=='land') return false;
+  const mid=innerHeight/2, at=['hlData','hlFeat','hlWho'].find(id=>{ const r=document.getElementById(id).getBoundingClientRect(); return r.top<=mid&&r.bottom>mid; });
+  if(at==='hlData'){ if(d<0) return false; showFeat(0); hlTo('hlFeat'); return true; }
+  if(at==='hlFeat'){ const n=feat+d;
+    if(n>=FEAT.length) hlTo('hlWho'); else if(n<0) hlTo('hlData',{block:'end'}); else { showFeat(n); hlTo('hlFeat'); }
+    return true; }
+  if(at==='hlWho'){ if(d>0) go(SITU); else hlTo('hlFeat'); return true; }
+  return false; }
+function openFeat(i){ go(HOME); setHomeStyle('land'); showFeat(i); hlTo('hlFeat',{behavior:'instant'}); }
 const HL_CARDS=[[SITU,'00','상황 영상','밤 11시 지하철, 쓰러짐부터 첫 쇼크까지','🎬','linear-gradient(160deg,#ff6a3d,#c81d2a)'],[3,'01','상황실 화면','119 직원이 보는 대형 관제 화면','🖥️','linear-gradient(160deg,#6a5cff,#24206e)'],
   [4,'02','AI 안경 기능','눌러서 써 보는 안경 · 기능 슬라이드','👓','linear-gradient(160deg,#22c7d6,#0b4a5c)'],[5,'03','작동 설명','단계별 슬라이드와 시간 비교','📊','linear-gradient(160deg,#ffb547,#a35a00)'],[6,'04','현실적인 문제','한계와 해결 방법','⚖️','linear-gradient(160deg,#c05ee0,#45175c)']];
 document.getElementById('hlCards').innerHTML=HL_CARDS.map(c=>`<button data-i="${c[0]}" style="--g:${c[5]}"><span class="n">${c[1]}</span><span class="t">${c[2]}</span><span class="d">${c[3]}</span><span class="ic">${c[4]}</span><span class="go">보기 →</span></button>`).join('');
@@ -1475,6 +1562,7 @@ function frame(now){
 const q=new URLSearchParams(location.search);
 go(+(q.get('s')||0));
 if(q.has('sl')){ if(STOPS[cur].id==='hud'){ gPhase='on'; document.getElementById('hud').classList.add('on'); document.getElementById('gIntro').classList.remove('on'); showHudSlide(+q.get('sl')); } else showSlide(+q.get('sl')); }
+if(q.has('f')) openFeat(Math.max(0,Math.min(FEAT.length-1,(+q.get('f')||1)-1)));   // ?f=3 → 기능 비교 3단계
 if(q.has('t')){ storyT=+q.get('t'); playing=false; }
 document.getElementById('loading').style.opacity=0; setTimeout(()=>document.getElementById('loading').remove(),700);
 requestAnimationFrame(frame);
