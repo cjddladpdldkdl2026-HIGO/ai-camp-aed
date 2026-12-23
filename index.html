@@ -655,6 +655,7 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
 #homeLand .tl p{margin:10px 0 0;font-size:14px;line-height:1.5;color:#4a4e5a} #homeLand .tl p b{display:block;font-size:22px;font-weight:900;color:#16181d}
 #homeLand .tl .end{text-align:right}
 #homeLand .tlAx{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#6b7080;margin-top:20px}
+#homeLand .tlAx .big8{font-size:22px;font-weight:900;color:#16181d;align-self:flex-end}
 #homeLand .why{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 20px} #homeLand .why+.why{margin-top:26px}
 #homeLand .why b.w{font-size:22px;font-weight:900;color:#16181d;margin-right:12px} #homeLand .why span{font-size:15px;font-weight:700;color:#4a4e5a} #homeLand .why .v{font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:#16181d}
 #homeLand .why .tr{grid-column:1/-1;height:28px;border-radius:8px;background:#f0f1f5;overflow:hidden} #homeLand .why .tr i{display:block;height:100%;width:0;border-radius:8px;background:#ff5a14;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
@@ -904,7 +905,6 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     <div class="grid2 numRow">
       <div class="box num"><h3>2025년 심정지 환자 수</h3><div class="big">31,764<small> 명</small></div><div class="sub">약 17분마다 1명 · 매년 3만 명 이상</div><div class="src">질병관리청·소방청 급성심장정지조사 (2026.12.03 발표)</div></div>
       <div class="box num"><h3>2025년 생존율</h3><div class="big">9.5<small>%</small></div><div class="sub">여전히 10명 중 1명 미만</div><div class="src">질병관리청 급성심장정지조사</div></div>
-      <div class="box"><h3>골든타임 vs 구급대</h3><div class="hb" id="hlEms"></div><div class="src">질병관리청 「가슴 뛰게 하는 4분」 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
     </div>
     <div class="story"><div class="stTag">지금 무슨 일이 일어나고 있나</div><h3>하루 약 87명 중 약 16명은 공공장소에서 쓰러져요</h3>
       <div class="two stack">
@@ -913,7 +913,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
           <div class="tlAx"><span>하루 약 87명</span></div><div class="tl day"><div class="seg"><i data-w="100" style="background:#ff5a14"></i></div><div class="seg"><i data-w="100" style="background:#dfe2ea"></i></div>
             <p><b>약 16명</b>공공장소 (18.7%)</p><p class="end"><b>약 71명</b>그 밖의 장소</p></div></div>
         <div><h4>골든타임은 4분, 119가 도착하는 데는 보통 8분</h4>
-          <div class="tlAx"><span>신고 0분</span><span>119 도착 8분</span></div><div class="tl"><div class="seg"><i data-w="100" style="background:#ff5a14"></i></div><div class="seg"><i data-w="100" style="background:#9aa0b2"></i></div>
+          <div class="tlAx"><span>신고 0분</span><span class="big8">119 도착 8분</span></div><div class="tl"><div class="seg"><i data-w="100" style="background:#ff5a14"></i></div><div class="seg"><i data-w="100" style="background:#9aa0b2"></i></div>
             <p><b>4분</b>골든타임</p><p class="end"><b>남은 4분</b>현장에 있는 시민만이 채울 수 있어요</p></div></div>
         </div>
         <div class="stackR"><!-- 심폐소생술만 vs 심폐소생술+AED (PAD 연구, 무작위 배정) -->
@@ -952,6 +952,15 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     </div>
     <p class="ftNote">화면은 이해를 돕는 예시예요. 119 상황실·구급차 실시간 연결은 구현 목표이고, 소방청과 협의가 필요해요.</p>
   </section>
+  <section class="who" id="hlWho">
+    <h2>기대효과: 돕는 사람 모두에게 힘이 됩니다</h2>
+    <div class="whoG">
+      <div class="box"><h3>시민</h3><b>처음이어도 따라 할 수 있어요</b><p>안경이 순서와 패드 자리를 눈앞에 보여 줘요. 선의의 응급처치는 법으로 보호된다는 것도 음성으로 알려 줘요.</p><h4 class="whoSub">두 손이 자유로워요</h4><p>전화기를 들지 않아도 돼서 가슴압박을 계속할 수 있어요.</p><div class="src">응급의료법 제5조의2: 고의나 중대한 과실이 없는 선의의 응급처치는 민사책임과 상해에 대한 형사책임을 지지 않고, 사망에 대한 형사책임은 감면돼요.</div></div>
+      <div class="box"><h3>119 상황실</h3><b>현장을 직접 보면서 지시해요</b><p>말로만 전해 듣지 않고, 시민이 보는 장면을 같이 보며 다음 할 일을 알려 줘요.</p></div>
+      <div class="box"><h3>구급대원</h3><b>도착하기 전에 준비할 수 있어요</b><p>환자의 정확한 위치와 상태를 구급차 안에서 미리 확인해요.</p></div>
+    </div>
+    <div class="src">실시간 연결은 구현 목표예요. 소방청·병원과 협의가 필요해요.</div>
+  </section>
   <!-- 기대효과: 숫자는 모두 목표치. 근거 논문이 있는 것만 넣음 -->
   <section class="who eff" id="hlEff">
     <h2>효과성 검증: 4분 안에, 정확하게</h2>
@@ -972,15 +981,6 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
       <div class="efL"><div style="flex:133"><strong>약 133초</strong> 발견하고 AED 가져오기</div><div class="on" style="flex:107"><strong>약 107초</strong> 전기충격까지</div></div>
     </div>
     <div class="src">목표는 모두 실험 전에 세운 목표치이고, 근거는 AI 안경이 아니라 AED 알람과 영상통화로 한 모의실험이에요. 107초는 AED 도착부터 전기충격까지의 평균, 133초는 4분의 나머지예요.<br>알람: 대만, 혼자 AED를 찾은 30명과 알람을 들은 30명의 중앙값(<a href="https://doi.org/10.1016/j.resplu.2024.100781" target="_blank" rel="noopener">Chen 외 2024, 표 2</a>) · 영상 안내: 대학생 30명씩 비교(<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7604583" target="_blank" rel="noopener">Bang 외 2020</a>) · 약 16명: 하루 심정지 약 87명 × 18.7%</div>
-  </section>
-  <section class="who" id="hlWho">
-    <h2>기대효과: 돕는 사람 모두에게 힘이 됩니다</h2>
-    <div class="whoG">
-      <div class="box"><h3>시민</h3><b>처음이어도 따라 할 수 있어요</b><p>안경이 순서와 패드 자리를 눈앞에 보여 줘요. 선의의 응급처치는 법으로 보호된다는 것도 음성으로 알려 줘요.</p><h4 class="whoSub">두 손이 자유로워요</h4><p>전화기를 들지 않아도 돼서 가슴압박을 계속할 수 있어요.</p><div class="src">응급의료법 제5조의2: 고의나 중대한 과실이 없는 선의의 응급처치는 민사책임과 상해에 대한 형사책임을 지지 않고, 사망에 대한 형사책임은 감면돼요.</div></div>
-      <div class="box"><h3>119 상황실</h3><b>현장을 직접 보면서 지시해요</b><p>말로만 전해 듣지 않고, 시민이 보는 장면을 같이 보며 다음 할 일을 알려 줘요.</p></div>
-      <div class="box"><h3>구급대원</h3><b>도착하기 전에 준비할 수 있어요</b><p>환자의 정확한 위치와 상태를 구급차 안에서 미리 확인해요.</p></div>
-    </div>
-    <div class="src">실시간 연결은 구현 목표예요. 소방청·병원과 협의가 필요해요.</div>
   </section>
   <!-- R2U의 범용성: 심정지 말고 다른 현장 (글과 사진은 아래 script 의 USES 에서 고치기) -->
   <section class="use" id="hlUse">
@@ -1904,19 +1904,19 @@ function useMove(d){ const m=useAt+d; if(m<0||m>=USES.length) return false; show
 usBtns.forEach((b,i)=>{ b.onclick=e=>{ e.stopPropagation(); showUse(i); }; b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' ') e.stopPropagation(); }; });
 showUse(0);
 const hlTo=(id,o={})=>document.getElementById(id).scrollIntoView({behavior:'smooth',...o});
-// 시작 페이지에서 ←/→ : 근거 → 기능 단계 → 효과성 검증 → 기대효과(돕는 사람) → 범용성 5장면 → 상황 영상. 처리했으면 true
+// 시작 페이지에서 ←/→ : 근거 → 기능 단계 → 기대효과(돕는 사람) → 효과성 검증 → 범용성 5장면 → 상황 영상. 처리했으면 true
 function featKey(d){ if(homeStyle!=='land') return false;
   const mid=innerHeight/2, at=['hlData','hlFeat','hlWho','hlEff','hlUse'].find(id=>{ const r=document.getElementById(id).getBoundingClientRect(); return r.top<=mid&&r.bottom>mid; });
   if(at==='hlData'){ if(d<0) return false; showFeat(0); hlTo('hlFeat'); return true; }
   if(at==='hlFeat'){ if(ftSubMove(d)){ hlTo('hlFeat'); return true; } const n=feat+d;
-    if(n>=FEAT.length) hlTo('hlEff'); else if(n<0) hlTo('hlData',{block:'end'}); else { showFeat(n,d<0?ftLen(n)-1:0); hlTo('hlFeat'); }
+    if(n>=FEAT.length) hlTo('hlWho'); else if(n<0) hlTo('hlData',{block:'end'}); else { showFeat(n,d<0?ftLen(n)-1:0); hlTo('hlFeat'); }
     return true; }
-  if(at==='hlEff'){ hlTo(d>0?'hlWho':'hlFeat'); return true; }
-  if(at==='hlWho'){ if(d>0) showUse(0); hlTo(d>0?'hlUse':'hlEff'); return true; }
-  if(at==='hlUse'){ if(useMove(d)) hlTo('hlUse'); else if(d>0) go(SITU); else hlTo('hlWho'); return true; }
+  if(at==='hlWho'){ hlTo(d>0?'hlEff':'hlFeat'); return true; }
+  if(at==='hlEff'){ if(d>0) showUse(0); hlTo(d>0?'hlUse':'hlWho'); return true; }
+  if(at==='hlUse'){ if(useMove(d)) hlTo('hlUse'); else if(d>0) go(SITU); else hlTo('hlEff'); return true; }
   return false; }
 // 전체화면 발표: 단추 또는 F 로 열고, 스페이스·→ 다음, ← 이전, 1~5 단계, Esc·백스페이스 나가기
-const fsSecs=['hlFeat','hlEff','hlWho','hlUse'].map(id=>document.getElementById(id)); let fsAt=-1, fsHintT=0, fsBack=null;   // fsAt: -1 꺼짐, 0 기능 단계, 1 효과성 검증, 2 기대효과(돕는 사람), 3 범용성
+const fsSecs=['hlFeat','hlWho','hlEff','hlUse'].map(id=>document.getElementById(id)); let fsAt=-1, fsHintT=0, fsBack=null;   // fsAt: -1 꺼짐, 0 기능 단계, 1 기대효과(돕는 사람), 2 효과성 검증, 3 범용성
 function fsShow(k){ fsAt=k; fsSecs.forEach((s,j)=>s.classList.toggle('fs',j===k)); if(k>=0) fsSecs[k].scrollTop=0; if(k>0) fsSecs[k].querySelectorAll('.rv').forEach(e=>e.classList.add('in')); }
 function fsEnter(){ if(fsAt>=0) return; document.activeElement?.blur(); fsBack=null; fsShow(0);
   const hint=document.getElementById('ftHint'); hint.classList.add('on'); clearTimeout(fsHintT); fsHintT=setTimeout(()=>hint.classList.remove('on'),3000);
@@ -1942,7 +1942,7 @@ function openFeat(i){ go(HOME); setHomeStyle('land'); showFeat(i); hlTo('hlFeat'
 const YEARS=[[2020,31652],[2021,33235],[2022,35018],[2023,33586],[2024,33034],[2025,31764]];
 if(document.getElementById('hlYear'))document.getElementById('hlYear').innerHTML=YEARS.map(y=>`<div class="c${y[0]===2025?'':' dim'}"><b>${y[1].toLocaleString()}</b><i data-h="${(y[1]-28000)/(36000-28000)*100}"></i><span>${y[0]}</span></div>`).join('');
 if(document.getElementById('hlSurv'))document.getElementById('hlSurv').innerHTML=[[2023,8.6],[2024,9.2],[2025,9.5]].map(y=>`<div class="c${y[0]===2025?'':' dim'}"><b>${y[1]}%</b><i data-h="${y[1]/10*100}"></i><span>${y[0]}</span></div>`).join('');
-document.getElementById('hlEms').innerHTML=[['골든타임','4분',4,'#ff5a14'],['서울 구급대','7.5분',7.5,'#9aa0b2'],['전국 구급대','8.0분',8,'#c3c7d2']].map(r=>`<div class="r"><span>${r[0]}</span><div class="tr"><i data-w="${r[2]/8*100}" style="background:${r[3]}"></i></div><b>${r[1]}</b></div>`).join('')+'<div style="font-size:13px;color:#6b7080;margin-top:6px">4분 안에 오는 경우는 <b style="color:#ff5a14">18.9%</b> (5명 중 1명)</div>';
+if(document.getElementById('hlEms'))document.getElementById('hlEms').innerHTML=[['골든타임','4분',4,'#ff5a14'],['서울 구급대','7.5분',7.5,'#9aa0b2'],['전국 구급대','8.0분',8,'#c3c7d2']].map(r=>`<div class="r"><span>${r[0]}</span><div class="tr"><i data-w="${r[2]/8*100}" style="background:${r[3]}"></i></div><b>${r[1]}</b></div>`).join('')+'<div style="font-size:13px;color:#6b7080;margin-top:6px">4분 안에 오는 경우는 <b style="color:#ff5a14">18.9%</b> (5명 중 1명)</div>';
 const HL_DN=[
   [56.8,'단지 안 AED 위치를<br>모르는 주민<em>경기도 한 도시 조사</em>','#8b5cf6',['우리 단지 AED, 어디 있는지 아세요?',[['위치를 모름 (175명)',56.8],['위치를 앎 (133명)',43.2]],'아파트 10개 단지 주민 308명 조사, 2023~2024년. 경기도 한 도시의 결과라 전국 통계가 아니에요.<br>한국응급구조학회지 28권 3호(2024)','자세히 보기']],
   [43.3,'안내 없이 붙인 패드,<br>위치가 틀린 비율<em>대학생 마네킹 실험</em>','#1fa37a',['눈으로 보며 안내하면 덜 틀려요',[['안내 없음 (30명 중 13명)',43.3],['음성통화 안내 (30명 중 8명)',26.7],['영상통화 안내 (30명 중 1명)',3.3]],'패드를 틀린 위치에 붙인 비율이에요. 다만 전기충격까지 걸린 시간은 영상 안내가 106.7초로, 안내 없음 84.2초보다 길었어요.<br>교육받지 않은 대학생 90명, Bang 외(2020)','비교 보기']],
