@@ -765,6 +765,8 @@ body:not(.showSim) .simOnly{display:none!important} body:not(.showSim) #hlKpi{gr
 #hlFeat .ftV .cnt b{display:block;font-size:22px;color:#e9feff;line-height:1.1}
 #hlFeat .ftV .rec{position:absolute;right:2.5%;bottom:19%;width:min(30%,290px);padding:7px 11px 8px;border-radius:11px;background:rgba(2,20,28,.82);border:1.5px solid rgba(51,224,138,.8);color:#d6ffe9;font-size:clamp(10.5px,.85vw,13px);font-weight:700;animation:hf_late .5s .6s cubic-bezier(.22,1,.36,1) both}
 #hlFeat .ftV .rec .h{font-size:1.05em;font-weight:900;color:#33e08a;margin-bottom:3px} #hlFeat .ftV .rec div{display:flex;justify-content:space-between;gap:8px;line-height:1.5} #hlFeat .ftV .rec div b{color:#fff;font-weight:800}
+#hlFeat .ftV .crm{position:absolute;left:2.5%;top:4%;width:min(34%,320px);padding:8px 12px 9px;border-radius:12px;background:rgba(10,14,26,.84);border:1.5px solid rgba(255,140,60,.8);color:#fff;font-size:clamp(11px,.9vw,14px);font-weight:700;line-height:1.5}
+#hlFeat .ftV .crm .h{font-size:1.02em;font-weight:900;color:#ffb07a;margin-bottom:3px} #hlFeat .ftV .crm b{color:#ff6b75} #hlFeat .ftV .crm .g{color:#33e08a}
 #homeLand .ftSubs{display:flex;flex-wrap:wrap;gap:6px;margin-top:2.4vh}
 #homeLand .ftSubs button{all:unset;cursor:pointer;padding:6px 11px;border-radius:999px;border:1.5px solid #343946;font-size:clamp(12px,.95vw,15px);font-weight:800;color:#9aa0b2}
 #homeLand .ftSubs button.done{border-color:#8f3a16;color:#c6cbd8} #homeLand .ftSubs button.on{border-color:#ff5a14;background:#ff5a14;color:#fff}
@@ -1717,7 +1719,7 @@ HL.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('click',e=>{ e.s
 HL.querySelectorAll('[data-to]').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); document.getElementById(el.dataset.to).scrollIntoView({behavior:'smooth'}); }));
 /* 기능 설명 단계: 이름, 지금은, R2U는, 덧붙이는 말 (단계를 더하면 아래 FT_SHOTS 에도 한 칸 더하기) */
 const FEAT=[
-  ['발견','누군가 볼 때까지 아무도 몰라요','AI CCTV가 쓰러진 사람을 바로 찾아요','목격자가 없어도 구조가 시작돼요.'],
+  ['발견','누군가 볼 때까지 아무도 몰라요','119 상황실이 CCTV로 쓰러진 사람을 바로 찾아요','목격자가 없어도 구조가 시작돼요.'],
   ['알림','가까이 있는 사람도 상황을 몰라요','지금 쓸 수 있는 가장 가까운 AED가 울려요','상황을 몰랐던 사람도 소리를 듣고 도울 수 있어요.'],
   ['안내 시작','제세동기를 꺼내도 무엇부터 할지 몰라요','안경을 쓰면 119와 연결되고 안내가 시작돼요','제세동기를 챙기면 바로 길 안내로 넘어가요.'],
   ['이동','환자 위치를 물어보며 찾아가요','안경이 환자에게 가는 길을 보여 줘요','바닥 화살표와 남은 거리를 따라가면 돼요.'],
@@ -1743,9 +1745,12 @@ const ems=(f,lbl,t)=>`<div class="ems"><div class="ln"><div class="rail"><div cl
 // 나중에 다시 쓸 아이디어: 구급차 안 화면(작은 창). 쓸 때 ui 앞에 PIP_IDEA+ 로 붙이기 (스타일은 기능설명_실사판.html)
 const PIP_IDEA='<div class="pip"><img src="img/fn4.jpg?v=clean2" alt=""><div class="h"><b>●</b> 구급차 안 화면 · 현장 실시간</div></div>';
 const FT_SHOTS=[
-  [{ img:'img/fn1.jpg?v=clean2', o:['62%','42%'],
-     ar:'<div class="ar scan"></div><div class="ar det" style="left:59.5%;top:39%;width:9.5%;height:6.5%"><span>⚠ 쓰러짐 감지 · 119 자동 신고</span></div>',
-     ui:'<div class="cctv"><i></i><div class="tl">CCTV-14<br>PLATFORM 2-B</div><div class="tr"><span class="cctvClock">2026-12-23 23:04:03</span><br><b>● REC</b></div></div><div class="cctvT">● AI CCTV 분석 중</div>' }],
+  [{ n:'승강장 CCTV', cap:'승강장 CCTV 화면이 119 상황실로 바로 이어져 있어요.', img:'img/fn1.jpg?v=clean2', o:['62%','42%'],
+     ar:'<div class="ar scan"></div><div class="ar det" style="left:59.5%;top:39%;width:9.5%;height:6.5%"><span>⚠ 쓰러진 사람 · 119 상황실 확인 중</span></div>',
+     ui:'<div class="cctv"><i></i><div class="tl">CCTV-14<br>PLATFORM 2-B</div><div class="tr"><span class="cctvClock">2026-12-23 23:04:03</span><br><b>● REC</b></div></div><div class="cctvT">● 119 상황실 실시간 모니터링</div>' },
+   { n:'상황실 발견', cap:'상황실 직원이 화면에서 심정지 환자를 발견하고, 바로 구급대와 R2U 보관함을 불러요.', img:'img/fn12.jpg', o:['70%','55%'],
+     ar:'<div class="ar ring r" style="left:74.5%;top:59%;width:27%;height:46%;border-radius:12px"></div><div class="ar tag r" style="left:74.5%;top:34%">🚨 심정지 의심 · ○○역 B2 승강장</div><div class="ar tag" style="left:44%;top:45%">🎙 신고 접수 · 출동 지령</div>',
+     ui:'<div class="crm"><div class="h">🏢 119 종합상황실 · 구급상황관리사</div><b>23:04:05</b> CCTV-14 화면에서 쓰러진 사람 발견<br><span class="g">→</span> 구급대 출동 지령<br><span class="g">→</span> 가장 가까운 R2U 보관함 호출</div>'+ems(0,'구급대 출동까지','0:55') }],
   [{ img:'img/fn2.jpg?v=clean2', o:['42%','22%'],
      ar:'<div class="ar ring2" style="left:42.4%;top:21%"></div><div class="ar ring2 b" style="left:42.4%;top:21%"></div><div class="ar say" style="left:47%;top:13%">📢 가장 가까운 분, 도와주세요!</div><div class="ar tag g" style="left:43%;top:56%">👓 R2U 안경 · 충전 완료</div><div class="ar tag g" style="left:62%;top:34%">⚡ 제세동기 · 정상</div>',
      ui:'' }],
@@ -1759,6 +1764,9 @@ const FT_SHOTS=[
    { n:'전원', cap:'119 상황실 직원이 안경 화면을 같이 보며 첫 단계부터 알려 줘요.', img:'img/fn5.jpg?v=clean2', o:['45%','62%'],
      ar:'<div class="ar ring" style="left:47.8%;top:67.6%;width:58px;height:58px"></div><div class="ar tag" style="left:47.8%;top:62%">① 전원 버튼</div><div class="ar ring beat" style="left:54.5%;top:47%;width:64px;height:64px"></div><div class="ar tag g" style="left:67%;top:40%">✓ 가슴압박 중 · 110회/분</div>',
      ui:st2('✓ 목격자 가슴압박 중')+'<div class="msg"><span class="no">1</span>초록 전원 버튼을 누르세요<small>켜지면 제세동기가 말로도 안내해요</small></div>'+disp('초록색 전원 버튼부터 눌러 주세요. 제가 순서대로 알려 드릴게요.')+stp(0)+ems(1,'역 도착까지','7:30') },
+   { n:'상황실 안내', cap:'상황실 직원은 안경 영상을 같은 화면으로 보면서 다음 순서를 말해 줘요.', img:'img/fn12.jpg', o:['70%','55%'],
+     ar:'<div class="ar ring g" style="left:74.5%;top:59%;width:27%;height:46%;border-radius:12px"></div><div class="ar tag g" style="left:74.5%;top:34%">👓 R2U 안경 영상 · 현장 실시간</div><div class="ar tag" style="left:44%;top:45%">🎙 “가슴을 드러내고 패드를 꺼내 주세요”</div>',
+     ui:'<div class="crm"><div class="h">🏢 119 종합상황실 · 처치 안내 중</div><span class="g">✓</span> 제세동기 전원 켜짐 <b>23:06:05</b><br><span class="g">✓</span> 목격자 가슴압박 중<br>다음 → <b style="color:#ffd27a">부착부위 확보 · 패드 꺼내기</b></div>'+ems(1.1,'역 도착까지','7:15') },
    { n:'부착부위 · 패드', cap:'목격자가 가슴을 드러내는 동안, 나는 패드를 꺼내요.', img:'img/fn6.jpg', o:['52%','60%'],
      ar:'<div class="ar ring g" style="left:58%;top:51%;width:16%;height:17%;border-radius:18px"></div><div class="ar tag g" style="left:58%;top:42%">✓ 부착부위 확보 · 땀·물기 닦기</div><div class="ar ring" style="left:46.5%;top:74%;width:12%;height:19%;border-radius:14px"></div><div class="ar tag" style="left:46.5%;top:64%">패드 봉투를 뜯어요</div>',
      ui:st2('✓ 전원 켜짐')+'<div class="msg"><span class="no">3</span>패드를 꺼내 뒤 비닐을 떼세요<small>가슴은 드러났어요 · 땀이나 물기는 닦아요</small></div>'+disp('가슴 드러났네요, 좋아요. 패드 봉투를 뜯어서 두 장 꺼내 주세요.')+stp(2)+ems(1.15,'역 도착까지','7:05') },
