@@ -2120,7 +2120,12 @@ function cameraWant(id,t,clock){
   if(id==='beatfix'){ wantPos.copy(bPos); wantLook.copy(bLook); return 10; }
   if(id==='gintro'){ wantPos.set(14,8.7,8.3); wantLook.set(-10,7.6,8.4); }
   else if(id==='hub'){ const a=clock*.06; wantPos.set(4+Math.sin(a)*10,13,-34); wantLook.set(4,3,5); }
-  else if(id==='monitor'){ const D=Math.max(40, 84*innerHeight/(0.828*mapW)); wantPos.set(2,D*.95,4-D*.3); wantLook.set(2,1,4.5); }
+  else if(id==='monitor'){ const D=Math.max(40, 84*innerHeight/(0.828*mapW));
+    if(monStage===0){ wantPos.set(2,D*.95,4-D*.3); wantLook.set(2,1,4.5); }   // 시작 전: 역 전체
+    else { // Space 로 단계가 시작되면 그 단계의 사람을 크게, 화면 가운데에 두고 따라감
+      let f; if(t<T.alarm) f=patient.g.position; else if(t<T.arrive) f=helper.g.position; else f=P_PAT;
+      const H = t<T.alarm||t>=T.arrive ? 28 : 34;   // 환자 쪽은 더 가깝게
+      wantLook.copy(f).add(new THREE.Vector3(0,.8,0)); wantPos.copy(f).add(new THREE.Vector3(0,H,-H*.42)); k=2.4; } }
   else if(id==='hud'){ k=6;
     const hp=helper.g.position;
     if(t<T.go){ wantPos.set(hp.x,hp.y+1.65,Math.min(hp.z,6.2)); wantLook.set(30,8.1,10.3); if(t<T.alarm) wantLook.set(8,4,2); }
@@ -2188,6 +2193,7 @@ if(q.has('sl')){ if(STOPS[cur].id==='hud'){ gPhase='on'; document.getElementById
 if(q.has('f')) openFeat(Math.max(0,Math.min(FEAT.length-1,(+q.get('f')||1)-1)));   // ?f=3 → 기능 비교 3단계
 if(q.get('f')==='effect') hlTo('hlEff',{behavior:'instant'});   // ?f=effect → 기대효과
 if(q.has('t')){ storyT=+q.get('t'); playing=false; }
+if(q.has('ms') && STOPS[cur].id==='monitor'){ monGo(+q.get('ms')); if(q.has('mt')) storyT=+q.get('mt'); }   // 확인용: ?ms=상황실 단계 &mt=초
 document.getElementById('loading').style.opacity=0; setTimeout(()=>document.getElementById('loading').remove(),700);
 requestAnimationFrame(frame);
 </script>
