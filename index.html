@@ -916,7 +916,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   <section id="hlItems">
     <div class="k">ITEMS</div><h2>우리 아이템</h2><p class="lead2">보관함 안에 제세동기와 AI 안경이 함께 있어요.</p>
     <div class="items">
-      <div class="item a"><div class="k">01 · SMART AED</div><h3>스마트 제세동기</h3><p>쓰러짐을 알아채면 119에 자동 신고하고, 보관함이 울리며 가장 가까운 사람을 불러요.</p><div class="pills2"><span>119 자동 신고</span><span>가까운 사람 호출</span><span>경보등</span><span>원격 상태 확인</span></div><img src="home_aed.png" alt="제세동기"></div>
+      <div class="item a"><div class="k">01 · SMART AED</div><h3>스마트 제세동기</h3><p>119 상황실이 CCTV로 쓰러진 사람을 찾으면, 보관함이 울리며 가장 가까운 사람을 불러요.</p><div class="pills2"><span>119 상황실 연결</span><span>가까운 사람 호출</span><span>경보등</span><span>원격 상태 확인</span></div><img src="home_aed.png" alt="제세동기"></div>
       <div class="item g"><div class="k" style="color:#3b5bdb">02 · R2U GLASSES</div><h3>R2U 안경</h3><p>쓰면 119와 연결되고, 환자까지의 길과 버튼 · 패드 붙일 자리를 눈앞에 띄워요.</p><div class="pills2"><span>거리 · 방향 화살표</span><span>패드 자리 표시</span><span>압박 박자</span><span>구급대 진행 바</span></div><img src="home_glasses.png?v=r2u" alt="R2U 안경" style="max-width:50%;bottom:12%"></div>
     </div>
   </section>
@@ -950,7 +950,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     <div class="login"><p>R2U를 더 안전하고 빠르게 체험하세요</p><button id="ptGo"><b>R2U</b> 발표 시작</button><div class="lk"><a data-i="2">구획 고르기</a><a href="dashboard.html" target="_blank">근거 대시보드</a><a class="dim">팀 소개</a></div></div>
     <div class="promo g" data-i="4"><img src="home_glasses.png?v=r2u" alt=""><div><small>AD · R2U 안경</small><b>눌러서 써 보세요</b><span>길 · 버튼 · 패드 자리를 눈앞에</span></div></div>
     <div class="alert" data-i="1"><i>특보</i><span id="ptAlert">23:04 ○○역 B2 승강장 심정지 발생</span></div>
-    <div class="promo a" data-i="3"><img src="home_aed.png" alt=""><div><small>스마트 제세동기</small><b>가장 가까운 사람을 불러요</b><span>119 자동 신고 · 상황실 연결</span></div></div>
+    <div class="promo a" data-i="3"><img src="home_aed.png" alt=""><div><small>스마트 제세동기</small><b>가장 가까운 사람을 불러요</b><span>119 상황실 연결 · 위치 전송</span></div></div>
     <div class="wx"><div><small>골든타임</small><b>4:00</b></div><div><small>서울 구급대 평균</small><b>7:30</b></div><div class="simOnly"><small>R2U 단축</small><b class="o">2:27</b></div></div>
     <span class="sw" id="hoSw">↺ 깔끔한 시작 화면</span>
    </div>
@@ -1481,15 +1481,15 @@ document.getElementById('endBig').innerHTML = !CFG.showSim ? `약 <b>17분마다
 
 /* 01 상황실 기록 */
 const LOG=[   // [시각, 말하는 쪽(ai·s119·fld), 내용, 강조]
-  [0,'fld','B2 승강장에서 승객 한 명이 쓰러졌어요'],[T.detect,'ai','CCTV 영상: 쓰러짐 감지 · 움직임 없음'],
-  [T.call119,'ai','119 자동 신고 · 위치 전송 (○○역 B2 3-2 부근)'],[T.call119+1,'ai','목격자에게 가슴압박 음성 안내 시작'],[T.call119+3,'s119','상황실 확인 — 실제 상황 맞음, 계속 진행'],
+  [0,'fld','B2 승강장에서 승객 한 명이 쓰러졌어요'],[T.detect,'s119','CCTV 화면에서 쓰러진 사람 발견 · 움직임 없음'],
+  [T.call119,'s119','심정지 의심 · 위치 확인 (○○역 B2 3-2 부근) · 구급대 출동 지령'],[T.call119+1,'s119','현장 스피커로 목격자에게 가슴압박 안내 시작'],[T.call119+3,'s119','가장 가까운 R2U 보관함 호출'],
   [T.alarm,'ai','제세동기 경보 → 가장 가까운 사람 호출 (10m)'],[T.grab,'fld','도움자 응답 · 제세동기 꺼냄'],[T.glasses,'ai','AI 안경 착용 · 상황실 연결됨'],
   [T.glasses+3,'s119','도움자님, 안경 화살표만 따라가세요. 함께 듣고 있어요'],[T.go,'ai','길 안내 시작 · 환자까지 80m'],[43,'ai','계단 통과 · B1 → B2'],
   [T.arrive,'fld','환자 도착 · 제세동기 전원 켬'],[T.call119+CFG.dispatchDelay,'s119','구급대 출동 지령'],[T.pads,'ai','패드 붙일 자리 표시'],[T.pad2,'ai','패드 2장 부착 확인 ✓'],
   [T.analyze,'ai','심전도 분석 중 · 모두 손 떼세요'],[T.shockBtn,'ai','쇼크 필요 — 주황 버튼 안내'],[T.shock,'fld','첫 쇼크 완료'+(CFG.showSim?' · 쓰러진 뒤 '+mmss(T.shock):''),'big'],[T.shock+2,'s119','가슴압박 다시 · 구급대 도착까지 안내 계속']
 ];
 let logShown=-1;
-const MSTAGE=[ ['CCTV 감지',-2,4.6], ['119 신고',4.6,9.6], ['도움자 호출',9.6,17.5], ['안경 연결',17.5,24.8], ['길 안내',24.8,60], ['쇼크',60,141] ];
+const MSTAGE=[ ['상황실 발견',-2,4.6], ['출동 지령',4.6,9.6], ['도움자 호출',9.6,17.5], ['안경 연결',17.5,24.8], ['길 안내',24.8,60], ['쇼크',60,141] ];
 let monStage=0, monPlay=false;
 function monGo(k){ monStage=k; if(k===0){ storyT=-2; monPlay=false; } else { storyT=MSTAGE[k-1][1]; monPlay=true; } logShown=-1; drawStage(); }
 function drawStage(){ document.getElementById('mStage').innerHTML=MSTAGE.map((m,i)=>`<div class="${i<monStage-1||(i===monStage-1&&!monPlay&&storyT>=m[2]-.05)?'done':i===monStage-1?'cur':''}"><small>${i+1}단계</small>${m[0]}<i></i></div>`).join('');
@@ -1498,7 +1498,7 @@ const clockStr=t=>{ const s=4*60+Math.max(0,Math.floor(t)); return '23:'+String(
 // 세로 막대 5개 · 동그라미 6개 · 연결 흐름
 const BARS=[['골든타임 경과','#ffb547'],['도움자 이동','#2bd4ff'],['가슴압박 유지','#33e08a'],['패드 부착','#9887ef'],['구급대 접근','#ffc83a']];
 document.getElementById('mBars').innerHTML=BARS.map(b=>`<div class="vb"><div class="p"></div><div class="c"></div><div class="tube"><i style="background:linear-gradient(0deg,${b[1]}55,${b[1]})"></i></div><div class="l">${b[0]}</div></div>`).join('');
-const RINGS=[['CCTV<br>감지',T.detect,T.detect+2],['119<br>신고',T.call119,T.call119+2],['도움자<br>호출',T.alarm,T.grab],['안경<br>연결',T.glasses,T.glasses+3],['길 안내',T.go,T.arrive],['쇼크',T.arrive,T.shock]];
+const RINGS=[['상황실<br>발견',T.detect,T.detect+2],['출동<br>지령',T.call119,T.call119+2],['도움자<br>호출',T.alarm,T.grab],['안경<br>연결',T.glasses,T.glasses+3],['길 안내',T.go,T.arrive],['쇼크',T.arrive,T.shock]];
 const RC=2*Math.PI*26;
 document.getElementById('mRings').innerHTML=RINGS.map(r=>`<div class="rg"><svg viewBox="0 0 66 66"><circle class="tk" cx="33" cy="33" r="31"/><circle class="bg" cx="33" cy="33" r="26"/><circle class="fg" cx="33" cy="33" r="26" stroke-dasharray="${RC}" stroke-dashoffset="${RC}"/><text x="33" y="37">0%</text></svg><div class="n">${r[0]}</div></div>`).join('');
 const FLOW_N=['⚡<br>제세동기','👓<br>도움자 안경','📞<br>119 상황실','🚑<br>구급대'], FLOW_L=[['호출',T.alarm],['영상·위치',T.glasses],['출동 지령',EMS[1][1]]];
@@ -1607,7 +1607,7 @@ function updHud(t, clock){
 const SLIDES=[
   { t:[-3,0],   h:'밤 11시, 사람이 적은 승강장', p:'제세동기는 위층 대합실에 1대뿐. 서울 지하철역 70%는 제세동기가 1대, 82%는 승강장에 없어요.', ai:[], ps:['목격자 1명'] },
   { t:[0,3],    h:'심정지 — 골든타임 4분이 시작돼요', p:'옆에 있던 목격자는 제세동기가 어디 있는지 몰라요.', ai:[], ps:[] },
-  { t:[3,10],   h:'AI가 쓰러짐을 감지하고 119에 자동 신고', p:'목격자에게는 바로 가슴압박을 안내해요.', ai:['CCTV 영상 판별','119 자동 신고 · 위치 전송','가슴압박 음성 안내'], ps:['119 상황실: 확인 · 아니면 취소'] },
+  { t:[3,10],   h:'119 상황실이 CCTV로 쓰러진 사람을 발견', p:'바로 구급대를 보내고, 목격자에게 가슴압박을 안내해요.', ai:['CCTV 영상 실시간 연결','위치 전송','가슴압박 음성 안내'], ps:['119 상황실: 발견 · 구급대 출동 지령'] },
   { t:[10,18],  h:'제세동기가 가장 가까운 사람을 불러요', p:'보관함이 울리며 10m 옆 도움자에게 도움을 청해요.', ai:['가장 가까운 사람 찾기','호출'], ps:[] },
   { t:[18,25],  h:'도움자가 AI 안경을 쓰고 제세동기를 들어요', p:'안경이 119 상황실과 연결돼요.', ai:['안경 연결','상황실 연결'], ps:[] },
   { t:[25,60],  h:'안경 속 화살표가 80m 길을 안내해요', p:'계단까지 헤매지 않아요. 그동안 목격자는 압박을 멈추지 않아요.', ai:['거리 · 방향 화살표','바닥 길 표시'], ps:['목격자: 가슴압박 계속'] },
@@ -1630,7 +1630,7 @@ const slideSpeed=()=>{ const S=SLIDES[slide]; return Math.max(2,(S.t[1]-S.t[0])/
 /* 시작 페이지 내용 */
 const HOME_SLIDES=[
   { k:'우리 팀 아이템 01', h:'<em>AI 안경</em>이<br>길과 패드 자리를 보여 줘요', d:'제세동기 보관함 안에 함께 있는 R2U 안경. 쓰면 119와 연결되고, 환자까지 길 · 버튼 · 패드 붙일 자리를 눈앞에 띄워요.', m:[['80m','길 안내'],['7단계','제세동기 안내'],['0초','압박 끊김']] },
-  { k:'우리 팀 아이템 02', h:'<em>제세동기</em>가<br>사람을 불러요', d:'쓰러짐을 알아채면 119에 자동 신고하고, 보관함이 울리며 가장 가까운 사람에게 도움을 청해요.', m:[['419대','서울 지하철 AED'],['70%','1대뿐인 역'],['82%','승강장에 없음']] },
+  { k:'우리 팀 아이템 02', h:'<em>제세동기</em>가<br>사람을 불러요', d:'119 상황실이 쓰러진 사람을 찾으면, 보관함이 울리며 가장 가까운 사람에게 도움을 청해요.', m:[['419대','서울 지하철 AED'],['70%','1대뿐인 역'],['82%','승강장에 없음']] },
   { k:'R2U 시스템', h:'골든타임 <em>4분</em>,<br>구급대가 오기 전에', d:'제세동기가 부르고, 안경이 안내하고, 119 상황실이 함께 지켜봐요.'+(CFG.showSim?' 첫 제세동까지 약 2분 27초를 줄여요(시뮬레이션).':''), m:[['17분','마다 1명 심정지'],['7.5분','서울 구급대 평균'],CFG.showSim?['2:27','단축 (중간 경우)']:['31,764명','2025년 심정지']] },
 ];
 let homeSlide=0, homeTimer=0;
@@ -1669,13 +1669,13 @@ document.getElementById('ptSearch').onsubmit=e=>{ e.preventDefault(); const q=do
 document.getElementById('ptQ').addEventListener('keydown',e=>e.stopPropagation());   // 글자 칠 때 발표 단축키가 안 먹게
 // 배너 3장 돌리기
 const PT_BAN=[['아무리 바빠도 딱 4분~','심정지, 아예 모르셔도 됩니다!','AI 안경이 <u>길 · 버튼 · 패드 자리</u>까지 알려 줘요','본 화면은 발표용 예시예요 · 눌러서 상황 영상 보기'],
-  ['17분마다 1명, 누군가의 심장이 멈춥니다','제세동기가 먼저 사람을 불러요','가장 가까운 사람에게 <u>호출 + 119 자동 신고</u>','2025 심정지 31,764명 · 질병관리청·소방청'],
+  ['17분마다 1명, 누군가의 심장이 멈춥니다','제세동기가 먼저 사람을 불러요','가장 가까운 사람에게 <u>호출 + 119 상황실 연결</u>','2025 심정지 31,764명 · 질병관리청·소방청'],
   ['구급대 평균 7.5분, 골든타임은 4분','첫 제세동 약 2분 27초 단축','논문 숫자로 계산한 <u>시뮬레이션 “중간” 경우</u>','불리하게 28초 · 유리하게 약 4분 27초']].filter(b=>CFG.showSim||!b[1].includes('2분 27초'));
 let ptB=0; function ptBanShow(){ const b=PT_BAN[ptB]; document.getElementById('ptBanK').textContent=b[0]; document.getElementById('ptBanT').textContent=b[1];
   document.getElementById('ptBanS').innerHTML=b[2]; document.getElementById('ptBanN').textContent=b[3]; }
 ptBanShow();
 // 특보 줄 돌리기
-const PT_ALERT=['23:04 ○○역 B2 승강장 심정지 발생 — 상황 영상 보기','23:04:05 119 자동 신고 · 위치 전송 완료','23:04:10 제세동기가 가장 가까운 사람 호출 (10m)'];
+const PT_ALERT=['23:04 ○○역 B2 승강장 심정지 발생 — 상황 영상 보기','23:04:05 119 상황실 발견 · 구급대 출동 지령','23:04:10 제세동기가 가장 가까운 사람 호출 (10m)'];
 const PT_TICK=['R2U · 제세동기가 가장 가까운 사람을 부르고, 안경이 길을 안내합니다','서울 지하철역 10곳 중 7곳은 제세동기가 1대뿐','구급대가 4분 안에 오는 경우는 5명 중 1명(18.9%)','안경은 보관함 안 제세동기 옆에 함께 있어요'];
 let ptA=0, ptT=0, ptClock=0;
 // R2U 스탠드 타일판 (탭 4개 · 쪽 넘김)
@@ -1962,8 +1962,8 @@ const CUTS=[
   { bar:3,  v:'fix', t:-3, sp:0,  p:[8,1.7,-2], p2:[6.8,1.5,-.6], l:[5,1.1,3], cap:'퇴근길 승객 한 명', fx:'push' },
   { bar:5,  v:'fix', t:-.4,sp:1,  p:[6.8,2.4,-2.2], p2:[6.4,2,-1.4], l:[5.6,.4,3], cap:'쿵 —', sub:'심정지', fx:'shake' },
   { bar:7,  v:'story', t:1, sp:1.2, cap:'옆에는 목격자 한 명뿐', fx:'flash' },
-  { bar:8,  v:'fix', t:3,  sp:1,  p:[5,42,-7], p2:[5,36,-5], l:[5,0,4], cap:'AI가 쓰러짐을 감지', sub:'CCTV 영상 판별', fx:'flash' },
-  { bar:9,  v:'fix', t:5,  sp:1,  p:[5,30,-5], p2:[5,26,-3], l:[5,0,4], cap:'119 자동 신고', sub:'위치 전송', fx:'flash' },
+  { bar:8,  v:'fix', t:3,  sp:1,  p:[5,42,-7], p2:[5,36,-5], l:[5,0,4], cap:'119 상황실이 발견', sub:'CCTV 실시간 연결', fx:'flash' },
+  { bar:9,  v:'fix', t:5,  sp:1,  p:[5,30,-5], p2:[5,26,-3], l:[5,0,4], cap:'구급대 출동 지령', sub:'위치 전송', fx:'flash' },
   { bar:10, v:'fix', t:10.5,sp:1.5,p:[32,8.8,5.8], p2:[31,8.6,7], l:[30,8.3,10.3], cap:'제세동기가 사람을 부른다', fx:'shake' },
   { bar:11, v:'story', t:11, sp:2, cap:'10m 옆 도움자', fx:'flash' },
   { bar:12, v:'fix', t:15, sp:1.2, p:[27.2,8.5,6.3], p2:[28,8.4,7], l:[29.6,8.1,9.4], cap:'제세동기와 AI 안경을 든다', fx:'flash' },
@@ -2045,7 +2045,7 @@ function beatFrame(now,dt){
 const SUBS=[
   [-99,'23:04 · 사람이 거의 없는 승강장',''],
   [0,'한 승객이 쓰러졌다','옆에는 목격자 한 명뿐'],
-  [T.detect,'CCTV AI가 쓰러짐을 감지 → 119 자동 신고','목격자에게 가슴압박 안내'],
+  [T.detect,'119 상황실이 CCTV로 발견 → 구급대 출동 지령','목격자에게 가슴압박 안내'],
   [T.alarm,'제세동기가 가장 가까운 사람을 부른다','10m 옆 도움자'],
   [T.grab,'도움자가 제세동기와 AI 안경을 든다',''],
 ];
