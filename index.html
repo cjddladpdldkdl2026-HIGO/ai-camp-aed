@@ -389,7 +389,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #homeOps .sw{display:inline-block;cursor:pointer;font-size:12px;font-weight:700;color:#888;padding:4px 10px;border:1px solid #ddd;border-radius:999px;background:#fff}
 #home .sw{margin-left:12px;cursor:pointer;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(32,208,216,.15);color:#bff6fa;border:1px solid rgba(32,208,216,.5)}
 #home:not(.on) *,#homeOps:not(.on) *,#homeLand:not(.on) *{pointer-events:none!important}
-/* 시작 페이지 — 깔끔한 랜딩 (큰 AID 글씨 + 끌어서 도는 3D 안경) */
+/* 시작 페이지 — 깔끔한 랜딩 (큰 R2U 글씨 + 끌어서 도는 3D 안경) */
 #homeLand{overflow-y:auto;overflow-x:hidden;color:#16181d;scroll-behavior:smooth;background:#fff} #homeLand.on{pointer-events:auto}
 #homeLand .hero{position:relative;height:100vh;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 62%,#ffffff 0,#f1f0f8 55%,#e9e8f3 100%)}
 #homeLand .wm{position:absolute;left:0;right:0;top:9vh;text-align:center;font-size:clamp(160px,29vw,460px);line-height:.9;font-weight:900;letter-spacing:-.04em;
@@ -481,7 +481,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 <!-- 시작 페이지 (웹 메인 화면 — 맨 처음) -->
 <section id="home" class="ov">
   <div class="bar">
-    <div class="logo"><em>AID</em><svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff6a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+    <div class="logo"><em>R2U</em><svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff6a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
     <a class="on">홈</a><a id="hmStart">발표</a><a id="hmPick">구획</a><a href="dashboard.html" target="_blank">근거 대시보드</a>
     <span class="r">AI 캠프 「직접 그리는 AI 시티」 · 2026</span><span class="sw" id="hmSw">깔끔한 시작 화면 ↺</span>
   </div>
@@ -496,8 +496,8 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   <div class="stage" id="hmStage">
     <div class="halo"></div>
     <img class="pAed" src="home_aed.png" alt="제세동기">
-    <img class="pGls" src="home_glasses.png" alt="AID 안경">
-    <div class="tagA">⚡ 스마트 제세동기</div><div class="tagG">👓 AID 안경</div>
+    <img class="pGls" src="home_glasses.png" alt="R2U 안경">
+    <div class="tagA">⚡ 스마트 제세동기</div><div class="tagG">👓 R2U 안경</div>
   </div>
   <div class="rowT">발표 구획<small>SECTIONS</small></div>
   <div class="row" id="hmRow"></div>
@@ -506,15 +506,15 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 <!-- 시작 페이지 — 깔끔한 랜딩 (기본) -->
 <section id="homeLand" class="ov">
   <div class="hero" id="hlHero">
-    <div class="nav"><div class="lg">AID<svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff5a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+    <div class="nav"><div class="lg">R2U<svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff5a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
       <a data-to="hlSec">발표 구획</a><a data-to="hlData">근거</a><a data-to="hlItems">아이템</a><a class="pl" data-i="1">▶ 발표 시작</a></div>
-    <div class="wm">AID</div>
-    <div class="stage2"><img id="hlImg" class="hg" src="home_glasses.png" alt="AID 안경"><img class="ha" src="home_aed.png" alt="제세동기"></div>
+    <div class="wm">R2U</div>
+    <div class="stage2"><img id="hlImg" class="hg" src="home_glasses.png" alt="R2U 안경"><img class="ha" src="home_aed.png" alt="제세동기"></div>
     <div class="lb"><small>AI CITY LAB · 우리 팀 아이템</small>
       <p>제세동기가 <em>사람을 부르고</em>,<br>AI 안경이 길을 안내합니다.</p>
       <div class="btns"><button class="b1" data-i="1">▶ 발표 시작</button><button class="b2" data-to="hlData">근거 보기 ↓</button></div></div>
     <div class="rb"><a data-i="1"><span>00</span>상황 영상</a><a data-i="3"><span>01</span>상황실 화면</a><a data-i="4"><span>02</span>AI 안경 기능</a><a data-i="5"><span>03</span>작동 설명</a><a data-i="6"><span>04</span>현실적인 문제</a></div>
-    <div class="hint">AID 안경 · 스마트 제세동기 · 아래로 내리면 근거 그래프 ↓</div>
+    <div class="hint">R2U 안경 · 스마트 제세동기 · 아래로 내리면 근거 그래프 ↓</div>
   </div>
   <section class="dark" id="hlSec">
     <div class="k">SECTIONS</div><h2>발표 구획</h2><p class="lead2">밤 11시 지하철, 쓰러짐부터 쇼크까지. 원하는 구획을 눌러 바로 볼 수 있어요.</p>
@@ -537,10 +537,10 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     <div class="k">ITEMS</div><h2>우리 아이템</h2><p class="lead2">보관함 안에 제세동기와 AI 안경이 함께 있어요.</p>
     <div class="items">
       <div class="item a"><div class="k">01 · SMART AED</div><h3>스마트 제세동기</h3><p>쓰러짐을 알아채면 119에 자동 신고하고, 보관함이 울리며 가장 가까운 사람을 불러요.</p><div class="pills2"><span>119 자동 신고</span><span>가까운 사람 호출</span><span>경보등</span><span>원격 상태 확인</span></div><img src="home_aed.png" alt="제세동기"></div>
-      <div class="item g"><div class="k" style="color:#3b5bdb">02 · AID GLASSES</div><h3>AID 안경</h3><p>쓰면 119와 연결되고, 환자까지의 길과 버튼 · 패드 붙일 자리를 눈앞에 띄워요.</p><div class="pills2"><span>거리 · 방향 화살표</span><span>패드 자리 표시</span><span>압박 박자</span><span>구급대 진행 바</span></div><img src="home_glasses.png" alt="AID 안경" style="max-width:50%;bottom:12%"></div>
+      <div class="item g"><div class="k" style="color:#3b5bdb">02 · R2U GLASSES</div><h3>R2U 안경</h3><p>쓰면 119와 연결되고, 환자까지의 길과 버튼 · 패드 붙일 자리를 눈앞에 띄워요.</p><div class="pills2"><span>거리 · 방향 화살표</span><span>패드 자리 표시</span><span>압박 박자</span><span>구급대 진행 바</span></div><img src="home_glasses.png" alt="R2U 안경" style="max-width:50%;bottom:12%"></div>
     </div>
   </section>
-  <footer><b style="color:#ff5a14">AID</b> · AI 캠프 「직접 그리는 AI 시티」 · 수치는 원문 확인 중 <span style="flex:1"></span> 다른 시작 화면: <a id="hlToPortal">밝은 포털</a> · <a id="hlToDark">어두운 배너</a> · <a href="dashboard.html" target="_blank">근거 대시보드</a></footer>
+  <footer><b style="color:#ff5a14">R2U</b> · AI 캠프 「직접 그리는 AI 시티」 · 수치는 원문 확인 중 <span style="flex:1"></span> 다른 시작 화면: <a id="hlToPortal">밝은 포털</a> · <a id="hlToDark">어두운 배너</a> · <a href="dashboard.html" target="_blank">근거 대시보드</a></footer>
 </section>
 
 <!-- 시작 페이지 — 밝은 포털 스타일 (다른 방식) -->
@@ -548,29 +548,29 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
  <div class="pt">
   <div class="top"><a data-i="1">상황 영상</a><a data-i="3">상황실</a><a data-i="4">안경 기능</a><a data-i="5">작동 설명</a><a data-i="6">현실 문제</a><a data-i="2">구획</a><a href="dashboard.html" target="_blank">근거 대시보드</a><a data-i="7">끝</a><span class="sp"></span><a class="dim">AI CITY LAB</a></div>
   <div class="hd2">
-    <div class="lg"><b>AID</b><svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff5a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><small>골든타임 지킴이</small></div>
+    <div class="lg"><b>R2U</b><svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff5a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><small>골든타임 지킴이</small></div>
     <form class="srch" id="ptSearch"><input id="ptQ" placeholder="구획 이름을 입력해 보세요 (예: 안경, 상황실, 문제)"><button>🔍</button></form>
   </div>
   <div class="cols">
    <div class="main">
     <div class="ban" id="ptBan">
       <img class="bl" src="home_glasses.png" alt=""><div class="bc"><small id="ptBanK"></small><b id="ptBanT"></b><span id="ptBanS"></span><em id="ptBanN"></em></div><img class="br" src="home_aed.png" alt="">
-      <i class="ad">AID</i>
+      <i class="ad">R2U</i>
     </div>
     <div class="stand">
-      <div class="tabs" id="ptTabs"><b data-t="0" class="on">AID 스탠드</b><span data-t="1">장비</span><span data-t="2">근거</span><span data-t="3">효과</span></div>
+      <div class="tabs" id="ptTabs"><b data-t="0" class="on">R2U 스탠드</b><span data-t="1">장비</span><span data-t="2">근거</span><span data-t="3">효과</span></div>
       <div class="tick"><span class="sel">전체 구획 ▾</span><span class="t" id="ptTick"></span><span class="r"><a data-i="2">구획 고르기</a> | <b data-i="1">발표 시작</b></span></div>
       <div class="grid" id="ptGrid"></div>
-      <div class="pg"><button id="ptPrev">‹</button><span>AID 더보기 <b id="ptPgN">1</b>/<span id="ptPgT">3</span></span><button id="ptNext">›</button><span class="vw"><i>☰</i><i class="on">▦</i></span></div>
+      <div class="pg"><button id="ptPrev">‹</button><span>R2U 더보기 <b id="ptPgN">1</b>/<span id="ptPgT">3</span></span><button id="ptNext">›</button><span class="vw"><i>☰</i><i class="on">▦</i></span></div>
     </div>
-    <div class="charts"><div class="ch-h">숫자로 보는 AID <small>원형 그래프 · 출처는 근거 대시보드</small></div><div class="donuts" id="ptDonuts"></div></div>
+    <div class="charts"><div class="ch-h">숫자로 보는 R2U <small>원형 그래프 · 출처는 근거 대시보드</small></div><div class="donuts" id="ptDonuts"></div></div>
    </div>
    <div class="side">
-    <div class="login"><p>AID를 더 안전하고 빠르게 체험하세요</p><button id="ptGo"><b>AID</b> 발표 시작</button><div class="lk"><a data-i="2">구획 고르기</a><a href="dashboard.html" target="_blank">근거 대시보드</a><a class="dim">팀 소개</a></div></div>
-    <div class="promo g" data-i="4"><img src="home_glasses.png" alt=""><div><small>AD · AID 안경</small><b>눌러서 써 보세요</b><span>길 · 버튼 · 패드 자리를 눈앞에</span></div></div>
+    <div class="login"><p>R2U를 더 안전하고 빠르게 체험하세요</p><button id="ptGo"><b>R2U</b> 발표 시작</button><div class="lk"><a data-i="2">구획 고르기</a><a href="dashboard.html" target="_blank">근거 대시보드</a><a class="dim">팀 소개</a></div></div>
+    <div class="promo g" data-i="4"><img src="home_glasses.png" alt=""><div><small>AD · R2U 안경</small><b>눌러서 써 보세요</b><span>길 · 버튼 · 패드 자리를 눈앞에</span></div></div>
     <div class="alert" data-i="1"><i>특보</i><span id="ptAlert">23:04 ○○역 B2 승강장 심정지 발생</span></div>
     <div class="promo a" data-i="3"><img src="home_aed.png" alt=""><div><small>스마트 제세동기</small><b>가장 가까운 사람을 불러요</b><span>119 자동 신고 · 상황실 연결</span></div></div>
-    <div class="wx"><div><small>골든타임</small><b>4:00</b></div><div><small>서울 구급대 평균</small><b>7:30</b></div><div><small>AID 단축</small><b class="o">2:27</b></div></div>
+    <div class="wx"><div><small>골든타임</small><b>4:00</b></div><div><small>서울 구급대 평균</small><b>7:30</b></div><div><small>R2U 단축</small><b class="o">2:27</b></div></div>
     <span class="sw" id="hoSw">↺ 깔끔한 시작 화면</span>
    </div>
   </div>
@@ -651,7 +651,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 <!-- 02 첫 장면: 떠 있는 3D 안경 (누르면 씌워짐) -->
 <section id="gIntro" class="ov">
   <div class="sec">02<b>AI 안경 기능</b></div>
-  <div class="t"><b><em>AID</em> 안경</b><span>제세동기 보관함 안에 함께 있는 AI 안경</span></div>
+  <div class="t"><b><em>R2U</em> 안경</b><span>제세동기 보관함 안에 함께 있는 AI 안경</span></div>
   <div class="feat" style="left:52vw;top:60vh">📷 카메라 · 119로 영상 전송</div>
   <div class="feat" style="left:63vw;top:33vh">🔘 버튼 · 스피커</div>
   <div class="feat" style="left:22vw;top:63vh">👓 렌즈에 안내 화면</div>
@@ -827,14 +827,14 @@ const chevs=[]; for(let d=1.5; d<PATH_LEN-0.5; d+=2.2){ const {p,dir}=pathAt(d);
   m.rotation.x=-Math.PI/2; const g=new THREE.Group(); g.add(m); g.position.copy(p); g.position.y+= (p.y>0.1&&p.y<6.9)?0.35:0.06;
   g.rotation.y=Math.atan2(-dir.z,dir.x); scene.add(g); chevs.push({g,m,d}); }
 
-/* ───────── 02 AID 안경 3D 모델 (팀원 샘플을 보고 만든 모양) ───────── */
+/* ───────── 02 R2U 안경 3D 모델 (팀원 샘플을 보고 만든 모양) ───────── */
 const gScene=new THREE.Scene(), gCam=new THREE.PerspectiveCamera(32,1,.01,50); gCam.position.set(0,0,4.2);
 gScene.add(new THREE.HemisphereLight(0xffffff,0x556677,2.2));
 const gKey=new THREE.DirectionalLight(0xffffff,3.2); gKey.position.set(2,3,4); gScene.add(gKey);
 const gRim=new THREE.DirectionalLight(0xffb27a,1.2); gRim.position.set(-3,1,-2); gScene.add(gRim);
 const glasses=new THREE.Group(); gScene.add(glasses);
 gScene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;   // 반사용 조명
-{ // 팀원 샘플을 보고 만든 입체 3D 안경: 흰 윗테 · 테 없는 아랫선 · 휘어진 다리 + 주황 끝 · 카메라 · 버튼 · 스피커 · AID 로고
+{ // 팀원 샘플을 보고 만든 입체 3D 안경: 흰 윗테 · 테 없는 아랫선 · 휘어진 다리 + 주황 끝 · 카메라 · 버튼 · 스피커 · R2U 로고
   const WH=new THREE.MeshPhysicalMaterial({color:0xffffff,emissive:0x8a8e95,roughness:.35,clearcoat:.6,clearcoatRoughness:.25});
   const OR=new THREE.MeshPhysicalMaterial({color:0xff6a1a,emissive:0x5a1e00,roughness:.5,clearcoat:.2});
   const BK=new THREE.MeshPhysicalMaterial({color:0x111316,roughness:.25,clearcoat:1});
@@ -874,7 +874,7 @@ gScene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironm
       for(let r=0;r<4;r++) for(let c=0;c<7;c++){ const d=add(dot,dk); d.position.set(1.15,.235+r*.016,-.52-c*.016); }
       const led=add(new THREE.SphereGeometry(.009,10,10),new THREE.MeshBasicMaterial({color:0x39ff7a,toneMapped:false})); led.position.set(1.152,.26,-.66); led.userData.led=1;
       const cv=document.createElement('canvas'); cv.width=512; cv.height=128; const x=cv.getContext('2d');
-      x.fillStyle='#3b4351'; x.font='bold 92px Arial'; x.fillText('AID',10,96); x.strokeStyle='#ff5f0f'; x.lineWidth=9; x.lineJoin='round';
+      x.fillStyle='#3b4351'; x.font='bold 92px Arial'; x.fillText('R2U',10,96); x.strokeStyle='#ff5f0f'; x.lineWidth=9; x.lineJoin='round';
       x.beginPath(); x.moveTo(215,64); x.lineTo(265,64); x.lineTo(285,24); x.lineTo(308,104); x.lineTo(328,64); x.lineTo(392,64); x.stroke();
       const logo=add(new THREE.PlaneGeometry(.3,.075),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));
       logo.rotation.y=Math.PI/2; logo.position.set(1.151,.258,-.88);
@@ -1196,9 +1196,9 @@ const slideSpeed=()=>{ const S=SLIDES[slide]; return Math.max(2,(S.t[1]-S.t[0])/
 
 /* 시작 페이지 내용 */
 const HOME_SLIDES=[
-  { k:'우리 팀 아이템 01', h:'<em>AI 안경</em>이<br>길과 패드 자리를 보여 줘요', d:'제세동기 보관함 안에 함께 있는 AID 안경. 쓰면 119와 연결되고, 환자까지 길 · 버튼 · 패드 붙일 자리를 눈앞에 띄워요.', m:[['80m','길 안내'],['7단계','제세동기 안내'],['0초','압박 끊김']] },
+  { k:'우리 팀 아이템 01', h:'<em>AI 안경</em>이<br>길과 패드 자리를 보여 줘요', d:'제세동기 보관함 안에 함께 있는 R2U 안경. 쓰면 119와 연결되고, 환자까지 길 · 버튼 · 패드 붙일 자리를 눈앞에 띄워요.', m:[['80m','길 안내'],['7단계','제세동기 안내'],['0초','압박 끊김']] },
   { k:'우리 팀 아이템 02', h:'<em>제세동기</em>가<br>사람을 불러요', d:'쓰러짐을 알아채면 119에 자동 신고하고, 보관함이 울리며 가장 가까운 사람에게 도움을 청해요.', m:[['419대','서울 지하철 AED'],['70%','1대뿐인 역'],['82%','승강장에 없음']] },
-  { k:'AID 시스템', h:'골든타임 <em>4분</em>,<br>구급대가 오기 전에', d:'제세동기가 부르고, 안경이 안내하고, 119 상황실이 함께 지켜봐요. 첫 제세동까지 약 2분 27초를 줄여요(시뮬레이션).', m:[['16분','마다 1명 심정지'],['7.5분','서울 구급대 평균'],['2:27','단축 (중간 경우)']] },
+  { k:'R2U 시스템', h:'골든타임 <em>4분</em>,<br>구급대가 오기 전에', d:'제세동기가 부르고, 안경이 안내하고, 119 상황실이 함께 지켜봐요. 첫 제세동까지 약 2분 27초를 줄여요(시뮬레이션).', m:[['16분','마다 1명 심정지'],['7.5분','서울 구급대 평균'],['2:27','단축 (중간 경우)']] },
 ];
 let homeSlide=0, homeTimer=0;
 document.getElementById('hmDots').innerHTML=HOME_SLIDES.map((_,i)=>`<i data-i="${i}"></i>`).join('');
@@ -1243,14 +1243,14 @@ let ptB=0; function ptBanShow(){ const b=PT_BAN[ptB]; document.getElementById('p
 ptBanShow();
 // 특보 줄 돌리기
 const PT_ALERT=['23:04 ○○역 B2 승강장 심정지 발생 — 상황 영상 보기','23:04:05 119 자동 신고 · 위치 전송 완료','23:04:10 제세동기가 가장 가까운 사람 호출 (10m)'];
-const PT_TICK=['AID · 제세동기가 가장 가까운 사람을 부르고, 안경이 길을 안내합니다','서울 지하철역 10곳 중 7곳은 제세동기가 1대뿐','구급대가 4분 안에 오는 경우는 5명 중 1명(18.9%)','안경은 보관함 안 제세동기 옆에 함께 있어요'];
+const PT_TICK=['R2U · 제세동기가 가장 가까운 사람을 부르고, 안경이 길을 안내합니다','서울 지하철역 10곳 중 7곳은 제세동기가 1대뿐','구급대가 4분 안에 오는 경우는 5명 중 1명(18.9%)','안경은 보관함 안 제세동기 옆에 함께 있어요'];
 let ptA=0, ptT=0, ptClock=0;
-// AID 스탠드 타일판 (탭 4개 · 쪽 넘김)
+// R2U 스탠드 타일판 (탭 4개 · 쪽 넘김)
 const PT_TILES=[
   [ ['🎬 상황 영상','쓰러짐 → 쇼크',SITU],['🖥️ 상황실','119 대형 화면',3],['👓 안경 기능','눌러서 써 보기',4],['📊 작동 설명','슬라이드 9장',5],['⚖️ 현실 문제','한계와 해결',6],['🧭 구획 고르기','전체 메뉴',HUB],
     ['⚡ 제세동기 호출','가장 가까운 사람',3],['📍 길 안내','화살표 80m',4],['🩹 패드 자리','몸 위에 표시',4],['🚑 구급대 바','신고 → 인계',4],['🛡️ 법 보호','응급의료법 5조의2',6],['🏁 끝 화면','한 줄 정리',END] ],
   [ ['k','419','서울 지하철 AED'],['k','240','서울교통공사 역'],['k','1.75','역당 평균 대수'],['k','70%','1대뿐인 역'],['k','82%','승강장에 없음'],['k','44','지하 3~5층 대수'],
-    ['👓 AID 안경','카메라·스피커',4],['⚡ 스마트 보관함','경보등·호출',3],['📞 119 연결','영상·위치',3],['🔋 원격 관리','배터리·패드',6],['🔒 개인정보','응급 때만 전송',6],['📦 함께 보관','안경 + 제세동기',4] ],
+    ['👓 R2U 안경','카메라·스피커',4],['⚡ 스마트 보관함','경보등·호출',3],['📞 119 연결','영상·위치',3],['🔋 원격 관리','배터리·패드',6],['🔒 개인정보','응급 때만 전송',6],['📦 함께 보관','안경 + 제세동기',4] ],
   [ ['k','31,764','2025 심정지'],['k','16분','마다 1명'],['k','4분','골든타임'],['k','7.5분','서울 구급대'],['k','18.9%','4분 안 도착'],['k','1%','일반인 제세동'],
     ['k','2.3m/s','호출된 사람 속도'],['k','79초','도착→첫 쇼크'],['k','53~222초','헤매는 시간'],['k','0~23초','안내로 늘어남'],['k','0초','둘이면 압박 끊김'],['k','0건','AR 무작위 연구'] ],
   [ ['k','2:27','첫 제세동 단축'],['k','28초','불리한 경우'],['k','4:27','유리한 경우'],['k','2:18','AI 안경 쪽 시간'],['k','4:46','AI 없음 (중간)'],['k','0초','압박 끊김'],
