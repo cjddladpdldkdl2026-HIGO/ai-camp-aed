@@ -1765,10 +1765,10 @@ HL.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('click',e=>{ e.s
 HL.querySelectorAll('[data-to]').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); document.getElementById(el.dataset.to).scrollIntoView({behavior:'smooth'}); }));
 /* 기능 설명 단계: 이름, 지금은, R2U는, 덧붙이는 말 (단계를 더하면 아래 FT_SHOTS 에도 한 칸 더하기) */
 const FEAT=[
-  ['발견','누군가 볼 때까지 아무도 몰라요','119 상황실이 CCTV로 쓰러진 사람을 바로 찾아요','목격자가 없어도 구조가 시작돼요.'],
-  ['알림','가까이 있는 사람도 상황을 몰라요','지금 쓸 수 있는 가장 가까운 AED가 울려요','상황을 몰랐던 사람도 소리를 듣고 도울 수 있어요.'],
-  ['안내 시작','제세동기를 꺼내도 무엇부터 할지 몰라요','안경을 쓰면 119와 연결되고 안내가 시작돼요','제세동기를 챙기면 바로 길 안내로 넘어가요.'],
-  ['이동','환자 위치를 물어보며 찾아가요','안경이 환자에게 가는 길을 보여 줘요','바닥 화살표와 남은 거리를 따라가면 돼요.'],
+  ['발견','','119 상황실이 CCTV로 쓰러진 사람을 바로 찾아요','목격자가 없어도 구조가 시작돼요.'],
+  ['알림','AED에 가까이 있는 사람이 심정지 환자가 발생한 상황을 몰라요','지금 쓸 수 있는 가장 가까운 AED가 울려요','상황을 몰랐던 사람도 소리를 듣고 도울 수 있어요.'],
+  ['안내 시작','','안경을 쓰면 119와 연결되고 안내가 시작돼요','제세동기를 챙기면 바로 길 안내로 넘어가요.'],
+  ['이동','','안경이 환자에게 가는 길을 보여 줘요','바닥 화살표와 남은 거리를 따라가면 돼요.'],
   ['처치','사용법을 몰라 망설여요','안경이 사용법을 실시간으로 알려 줘요','순서와 패드 자리가 눈앞에 보여서 누구나 따라 할 수 있어요.'],
   ['인계','구급대는 대략의 주소와 전화 설명을 듣고 찾아가요','상황실과 구급차가 현장을 실시간으로 봐요','도착하기 전에 정확한 위치와 환자 상태를 알 수 있어요.'],
 ];
@@ -1853,6 +1853,7 @@ function showFeat(i,j=0){ feat=i; ftSub=j; const F=FEAT[i], n=ftLen(i);
   cur.querySelectorAll('.flash,.late').forEach(e=>{ e.style.animation='none'; void e.offsetWidth; e.style.animation=''; });
   ftClock0=performance.now(); ftFit();
   ['ftOld','ftNew','ftMore'].forEach((id,k)=>document.getElementById(id).textContent=F[k+1]);
+  document.getElementById('ftOld').parentElement.style.display=F[1]?'':'none'; // '지금은' 문구가 없는 단계는 칸째 숨김
   const subs=document.getElementById('ftSubs'), S=FT_SHOTS[i]&&FT_SHOTS[i][j];
   subs.innerHTML=n>1?FT_SHOTS[i].map((x,k)=>`<button type="button" class="${k<j?'done':k===j?'on':''}">${i+1}-${k+1} ${x.n}</button>`).join(''):'';
   [...subs.children].forEach((b,k)=>{ b.onclick=e=>{ e.stopPropagation(); showFeat(i,k); }; b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' ') e.stopPropagation(); }; });
