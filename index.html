@@ -821,14 +821,20 @@ body:not(.showSim) .simOnly{display:none!important} body:not(.showSim) #hlKpi{gr
 @media (max-width:900px){#homeLand .efH{display:none} #homeLand .efR{grid-template-columns:minmax(0,1fr);gap:6px;padding:20px 0} #homeLand .efR h3{color:#6b7080} #homeLand .efR b::before{content:'목표 ';font-size:.6em;letter-spacing:0} #homeLand .efB{grid-template-columns:4.6em 1fr 6.8em;gap:10px} #homeLand .efL{flex-direction:column} #homeLand .efL>div{flex:none!important;padding:10px 14px} #homeLand .efG{padding:20px}}
 @media (max-width:900px){#homeLand .ftBody,#homeLand .whoG,#homeLand .whoP{grid-template-columns:minmax(0,1fr);gap:22px} #homeLand .whoG{gap:14px} #homeLand .ftStage{height:68vw} #homeLand .ftTabs{gap:6px} #homeLand .ftGo{display:none} #homeLand .feat,#homeLand .who{padding:88px 5vw 56px} #homeLand .ftBody{align-items:start} #homeLand .ftTx{min-height:290px} #homeLand .ftSay{padding:10px 14px}}
 @media (prefers-reduced-motion:reduce){#homeLand .ftPulse{animation:none} #homeLand .ftV{transition:none}}
-#homeLand .items{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-#homeLand .item{border-radius:24px;padding:28px;min-height:300px;position:relative;overflow:hidden}
-#homeLand .item.a{background:linear-gradient(140deg,#fff3ee,#ffe1d8)} #homeLand .item.g{background:linear-gradient(140deg,#eef2ff,#dfe6ff)}
-#homeLand .item img{position:absolute;right:4%;bottom:8%;max-height:70%;max-width:56%;filter:drop-shadow(0 16px 22px rgba(0,0,0,.2));transition:transform .4s}
-#homeLand .item:hover img{transform:translateY(-6px) rotate(-2deg)}
-#homeLand .item h3{font-size:26px;font-weight:900;margin:8px 0 10px;letter-spacing:-.02em} #homeLand .item p{font-size:14.5px;color:#4a4e5a;line-height:1.6;max-width:46%;margin:0 0 14px}
-@media (max-width:700px){#homeLand .items{grid-template-columns:minmax(0,1fr)} #homeLand .item.a img{max-width:38%}}   /* 휴대폰: 카드 위아래로 */
-#homeLand .pills2{display:flex;flex-wrap:wrap;gap:6px;max-width:48%} #homeLand .pills2 span{font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #e2e4ec;color:#3a3d46}
+/* R2U의 범용성 */
+#homeLand .use{background:#0f1116;color:#f3f4f8;min-height:100vh;padding:max(76px,4.5vh) 4vw 3vh;display:flex;flex-direction:column;justify-content:center;word-break:keep-all}
+#homeLand .usB{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,3.5fr);gap:2.4vw;align-items:center}
+#homeLand .use h2{font-size:clamp(27px,min(2.7vw,5.4vh),54px);line-height:1.2;margin:0} #homeLand .usLead{margin:1vh 0 0;font-size:clamp(14px,1.05vw,20px);line-height:1.5;color:#c6cbd8}
+#homeLand .use h3{margin:2.4vh 0 .4vh;font-size:clamp(13px,.95vw,18px);font-weight:700;color:#9aa0b2}
+#homeLand .usL button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:1vh 14px;border-radius:12px;transition:background .2s}
+#homeLand .usL button b{display:block;font-size:clamp(17px,1.4vw,27px);font-weight:900;line-height:1.35;color:#c6cbd8} #homeLand .usL button span{display:block;font-size:clamp(13px,.95vw,18px);line-height:1.4;color:#9aa0b2}
+#homeLand .usL button:hover{background:#191d26} #homeLand .usL button.on{background:#ff5a14} #homeLand .usL button.on b,#homeLand .usL button.on span{color:#14161d} #homeLand .usL button:focus-visible{outline:2px solid #ff5a14;outline-offset:3px}
+#homeLand .usP{position:relative;width:min(100%,calc(78vh*16/9));justify-self:end;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#171b22}
+#homeLand .usP img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s} #homeLand .usP img.on{opacity:1;visibility:visible}
+#homeLand .usNote{margin:1.6vh 0 0;font-size:13px;color:#9aa0b2}
+#homeLand .use.fs{padding:3vh 3vw} #homeLand .use.fs .usP{width:min(100%,calc(86vh*16/9))}
+@media (max-width:900px){#homeLand .use{padding:88px 5vw 56px} #homeLand .usB{grid-template-columns:minmax(0,1fr);gap:20px} #homeLand .usP{order:-1;width:100%} #homeLand .usL{display:contents} #homeLand .usL>h2{order:-3} #homeLand .usLead{order:-2;margin:-12px 0 0}}
+@media (prefers-reduced-motion:reduce){#homeLand .usP img{transition:none}}
 #homeLand footer{padding:30px 6vw 40px;font-size:12.5px;color:#8a8fa0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 #homeLand footer a{color:#5a5f6e;cursor:pointer;font-weight:700} #homeLand footer a:hover{color:#ff5a14}
 body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
@@ -875,7 +881,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 <!-- 시작 페이지 — 깔끔한 랜딩 (기본) -->
 <section id="homeLand" class="ov">
     <div class="nav" id="hlNav"><div class="lg">R2U<svg viewBox="0 0 44 22"><path d="M2 11H14L18 3L24 19L28 11H42" fill="none" stroke="#ff5a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
-      <a data-to="hlSec">발표 구획</a><a data-to="hlData">근거</a><a data-to="hlFeat">기능</a><a data-to="hlItems">아이템</a><a class="pl" data-i="1">▶ 발표 시작</a></div>
+      <a data-to="hlSec">발표 구획</a><a data-to="hlData">근거</a><a data-to="hlFeat">기능</a><a data-to="hlUse">범용성</a><a class="pl" data-i="1">▶ 발표 시작</a></div>
   <div class="hero" id="hlHero">
     <div class="wm">R2U</div>
     <div class="stage2"><img id="hlImg" class="hg" src="home_glasses.png?v=r2u" alt="R2U 안경"><img class="ha" src="home_aed.png" alt="제세동기"></div>
@@ -967,12 +973,13 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     </div>
     <div class="src">목표는 모두 실험 전에 세운 목표치이고, 근거는 AI 안경이 아니라 AED 알람과 영상통화로 한 모의실험이에요. 107초는 AED 도착부터 전기충격까지의 평균, 133초는 4분의 나머지예요.<br>알람: 대만, 혼자 AED를 찾은 30명과 알람을 들은 30명의 중앙값(<a href="https://doi.org/10.1016/j.resplu.2024.100781" target="_blank" rel="noopener">Chen 외 2024, 표 2</a>) · 영상 안내: 대학생 30명씩 비교(<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7604583" target="_blank" rel="noopener">Bang 외 2020</a>) · 약 16명: 하루 심정지 약 87명 × 18.7%</div>
   </section>
-  <section id="hlItems">
-    <div class="k">ITEMS</div><h2>우리 아이템</h2><p class="lead2">보관함 안에 제세동기와 AI 안경이 함께 있어요.</p>
-    <div class="items">
-      <div class="item g"><div class="k" style="color:#3b5bdb">01 · R2U GLASSES</div><h3>R2U 안경</h3><p>쓰면 119와 연결되고, 환자까지의 길과 버튼 · 패드 붙일 자리를 눈앞에 띄워요.</p><div class="pills2"><span>거리 · 방향 화살표</span><span>패드 자리 표시</span><span>압박 박자</span><span>구급대 진행 바</span></div><img src="home_glasses.png?v=r2u" alt="R2U 안경" style="max-width:50%;bottom:12%"></div>
-      <div class="item a"><div class="k">02 · SMART AED</div><h3>스마트 제세동기</h3><p>119 상황실이 CCTV로 쓰러진 사람을 찾으면, 보관함이 울리며 가장 가까운 사람을 불러요.</p><div class="pills2"><span>119 상황실 연결</span><span>가까운 사람 호출</span><span>경보등</span><span>원격 상태 확인</span></div><img src="home_aed.png" alt="제세동기"></div>
+  <!-- R2U의 범용성: 심정지 말고 다른 현장 (글과 사진은 아래 script 의 USES 에서 고치기) -->
+  <section class="use" id="hlUse">
+    <div class="usB">
+      <div class="usL"><h2>R2U의 범용성</h2><p class="usLead">심정지뿐 아니라 다른 응급 상황과 현장으로 넓힐 수 있어요.</p><div id="usList"></div></div>
+      <div class="usP" id="usPics"></div>
     </div>
+    <p class="usNote">화면은 이해를 돕는 예시예요. 실제로 쓰려면 의료기관·소방청과 협의하고 검증해야 해요.</p>
   </section>
   <button class="totop" id="hlTop" aria-label="맨 위로">↑</button>
   <footer><b style="color:#ff5a14">R2U</b> · AI 캠프 「직접 그리는 AI 시티」 · 수치는 원문 확인 중 <span style="flex:1"></span> 다른 시작 화면: <a id="hlToPortal">밝은 포털</a> · <a id="hlToDark">어두운 배너</a> · <a href="dashboard.html" target="_blank">근거 대시보드</a></footer>
@@ -1871,19 +1878,35 @@ function showFeat(i,j=0){ feat=i; ftSub=j; const F=FEAT[i], n=ftLen(i);
 function ftSubMove(d){ const m=ftSub+d; if(m>=0&&m<ftLen(feat)){ showFeat(feat,m); return true; } return false; }
 ftBtns.forEach((b,i)=>{ b.onclick=e=>{ e.stopPropagation(); showFeat(i,0); }; b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' ') e.stopPropagation(); }; });
 showFeat(0);
+/* R2U의 범용성: 이름, 한 줄 설명, 사진 (앞 3개는 시민, 뒤 2개는 대원) */
+const USES=[
+  ['뇌졸중 확인','얼굴, 팔, 말을 차례로 확인하고 시작 시각을 기록해요.','stroke'],
+  ['심한 알레르기','자가주사기 쓰는 순서와 주사할 자리를 알려 줘요.','allergy'],
+  ['경련 대처','치울 물건과 하면 안 되는 행동을 알려 줘요.','seizure'],
+  ['구급대원','넘겨받은 처치 기록과 갈 수 있는 응급실을 보여 줘요.','ems'],
+  ['소방관','연기 속 사람과 불길, 탈출 경로를 보여 줘요.','fire'],
+];
+document.getElementById('usList').innerHTML=USES.map((u,i)=>(i===0?'<h3>시민이 도울 때</h3>':i===3?'<h3>대원이 출동했을 때</h3>':'')+`<button type="button"><b>${u[0]}</b><span>${u[1]}</span></button>`).join('');
+document.getElementById('usPics').innerHTML=USES.map(u=>`<img src="img/use_${u[2]}.jpg" alt="${u[0]} R2U 안경 화면 예시">`).join('');
+const usBtns=[...document.querySelectorAll('#usList button')], usImgs=[...document.querySelectorAll('#usPics img')]; let useAt=0;
+function showUse(i){ useAt=i; usBtns.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-pressed',k===i); }); usImgs.forEach((m,k)=>m.classList.toggle('on',k===i)); }
+function useMove(d){ const m=useAt+d; if(m<0||m>=USES.length) return false; showUse(m); return true; }   // 움직였으면 true
+usBtns.forEach((b,i)=>{ b.onclick=e=>{ e.stopPropagation(); showUse(i); }; b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' ') e.stopPropagation(); }; });
+showUse(0);
 const hlTo=(id,o={})=>document.getElementById(id).scrollIntoView({behavior:'smooth',...o});
-// 시작 페이지에서 ←/→ : 근거 → 기능 단계 → 누구에게 좋은가 → 기대효과 → 상황 영상. 처리했으면 true
+// 시작 페이지에서 ←/→ : 근거 → 기능 단계 → 누구에게 좋은가 → 기대효과 → 범용성 5장면 → 상황 영상. 처리했으면 true
 function featKey(d){ if(homeStyle!=='land') return false;
-  const mid=innerHeight/2, at=['hlData','hlFeat','hlWho','hlEff'].find(id=>{ const r=document.getElementById(id).getBoundingClientRect(); return r.top<=mid&&r.bottom>mid; });
+  const mid=innerHeight/2, at=['hlData','hlFeat','hlWho','hlEff','hlUse'].find(id=>{ const r=document.getElementById(id).getBoundingClientRect(); return r.top<=mid&&r.bottom>mid; });
   if(at==='hlData'){ if(d<0) return false; showFeat(0); hlTo('hlFeat'); return true; }
   if(at==='hlFeat'){ if(ftSubMove(d)){ hlTo('hlFeat'); return true; } const n=feat+d;
     if(n>=FEAT.length) hlTo('hlWho'); else if(n<0) hlTo('hlData',{block:'end'}); else { showFeat(n,d<0?ftLen(n)-1:0); hlTo('hlFeat'); }
     return true; }
   if(at==='hlWho'){ hlTo(d>0?'hlEff':'hlFeat'); return true; }
-  if(at==='hlEff'){ if(d>0) go(SITU); else hlTo('hlWho'); return true; }
+  if(at==='hlEff'){ if(d>0) showUse(0); hlTo(d>0?'hlUse':'hlWho'); return true; }
+  if(at==='hlUse'){ if(useMove(d)) hlTo('hlUse'); else if(d>0) go(SITU); else hlTo('hlEff'); return true; }
   return false; }
 // 전체화면 발표: 단추 또는 F 로 열고, 스페이스·→ 다음, ← 이전, 1~5 단계, Esc·백스페이스 나가기
-const fsSecs=['hlFeat','hlWho','hlEff'].map(id=>document.getElementById(id)); let fsAt=-1, fsHintT=0, fsBack=null;   // fsAt: -1 꺼짐, 0 기능 단계, 1 누구에게 좋은가, 2 기대효과
+const fsSecs=['hlFeat','hlWho','hlEff','hlUse'].map(id=>document.getElementById(id)); let fsAt=-1, fsHintT=0, fsBack=null;   // fsAt: -1 꺼짐, 0 기능 단계, 1 누구에게 좋은가, 2 기대효과, 3 범용성
 function fsShow(k){ fsAt=k; fsSecs.forEach((s,j)=>s.classList.toggle('fs',j===k)); if(k>=0) fsSecs[k].scrollTop=0; if(k>0) fsSecs[k].querySelectorAll('.rv').forEach(e=>e.classList.add('in')); }
 function fsEnter(){ if(fsAt>=0) return; document.activeElement?.blur(); fsBack=null; fsShow(0);
   const hint=document.getElementById('ftHint'); hint.classList.add('on'); clearTimeout(fsHintT); fsHintT=setTimeout(()=>hint.classList.remove('on'),3000);
@@ -1893,7 +1916,8 @@ function fsExit(){ if(fsAt<0) return; const id=fsSecs[fsAt].id; fsBack={id,t:per
 // 진짜 전체화면에서는 Esc 를 브라우저가 가져가므로, 전체화면이 풀리면 발표 모드도 같이 끝냄 (Esc 한 번)
 document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) fsExit(); });
 addEventListener('resize',()=>{ if(fsBack && performance.now()-fsBack.t<1500) hlTo(fsBack.id,{behavior:'instant'}); });   // 나온 뒤 창 크기가 바뀌어도 같은 자리
-function fsMove(d){ if(fsAt>0){ const m=fsAt+d; if(m<fsSecs.length) fsShow(m); return; }
+function fsMove(d){ if(fsAt===3&&useMove(d)) return;
+  if(fsAt>0){ const m=fsAt+d; if(m<fsSecs.length){ if(m===3) showUse(0); fsShow(m); } return; }
   if(ftSubMove(d)) return; const n=feat+d; if(n>=FEAT.length) fsShow(1); else if(n>=0) showFeat(n,d<0?ftLen(n)-1:0); }
 addEventListener('keydown',e=>{ if(fsAt<0 || e.ctrlKey||e.metaKey||e.altKey) return; const k=e.key;
   if(/^F\d+$/.test(k)||k==='Tab') return;
@@ -1947,7 +1971,7 @@ let hlKpiDone=false;
 function hlKpi(){ if(hlKpiDone) return; hlKpiDone=true; HL.querySelectorAll('#hlKpi [data-n]').forEach(b=>{ const n=+b.dataset.n, suf=b.dataset.s||''; const t0=performance.now();
   const step=t=>{ const f=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-f,3); b.textContent=Math.round(n*e).toLocaleString()+suf; if(f<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); }
 document.getElementById('hlTop').addEventListener('click',e=>{ e.stopPropagation(); HL.scrollTo({top:0,behavior:'smooth'}); });
-HL.addEventListener('scroll',()=>{ document.getElementById('hlNav').classList.toggle('scrolled',HL.scrollTop>40); { const f=document.getElementById('hlFeat').getBoundingClientRect(); document.getElementById('hlNav').classList.toggle('dk',f.top<=40&&f.bottom>40); } document.getElementById('hlTop').classList.toggle('show',HL.scrollTop>innerHeight*.8);
+HL.addEventListener('scroll',()=>{ document.getElementById('hlNav').classList.toggle('scrolled',HL.scrollTop>40); document.getElementById('hlNav').classList.toggle('dk',['hlFeat','hlUse'].some(id=>{ const f=document.getElementById(id).getBoundingClientRect(); return f.top<=40&&f.bottom>40; })); document.getElementById('hlTop').classList.toggle('show',HL.scrollTop>innerHeight*.8);
   if(document.getElementById('hlKpi').getBoundingClientRect().top<innerHeight*.85) hlKpi(); const r=document.getElementById('hlData').getBoundingClientRect(); if(r.top<innerHeight*.7) hlFill(true); });
 // 첫 화면: 마우스를 움직이면 그림이 살짝 따라 기울어짐
 const hero=document.getElementById('hlHero'), hlImg=document.getElementById('hlImg');
@@ -2192,6 +2216,7 @@ go(+(q.get('s')||0));
 if(q.has('sl')){ if(STOPS[cur].id==='hud'){ gPhase='on'; document.getElementById('hud').classList.add('on'); document.getElementById('gIntro').classList.remove('on'); showHudSlide(+q.get('sl')); } else showSlide(+q.get('sl')); }
 if(q.has('f')) openFeat(Math.max(0,Math.min(FEAT.length-1,(+q.get('f')||1)-1)));   // ?f=3 → 기능 비교 3단계
 if(q.get('f')==='effect') hlTo('hlEff',{behavior:'instant'});   // ?f=effect → 기대효과
+if(q.get('f')==='use') hlTo('hlUse',{behavior:'instant'});   // ?f=use → 범용성
 if(q.has('t')){ storyT=+q.get('t'); playing=false; }
 if(q.has('ms') && STOPS[cur].id==='monitor'){ monGo(+q.get('ms')); if(q.has('mt')) storyT=+q.get('mt'); }   // 확인용: ?ms=상황실 단계 &mt=초
 document.getElementById('loading').style.opacity=0; setTimeout(()=>document.getElementById('loading').remove(),700);
