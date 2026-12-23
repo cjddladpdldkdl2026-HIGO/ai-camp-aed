@@ -118,20 +118,6 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #monitor .X .chB .m span{flex-basis:100%;font-size:12.5px;line-height:1.45}
 #monitor .X .chB{gap:5px} #monitor .R,#monitor .L{min-height:0} #monitor .map{flex:1 1 0;min-height:110px;overflow:hidden} #monitor .map .leg{min-height:0;overflow:hidden}
 #monitor .chat{flex:0 0 auto}
-/* 상황실 정리: 같은 내용이 겹치는 칸 숨김 (단계는 지도 아래 막대 하나만) */
-#monitor .L .grp,#monitor .rings,#monitor .flow,#monitor .map .leg{display:none}
-#monitor .vbars>*:first-child{display:none}   /* 골든타임 막대는 위쪽 타이머와 겹침 */
-#monitor .map{grid-template-columns:1fr!important}
-#monitor .vbars{grid-template-columns:repeat(4,1fr)!important}
-#monitor .inc{border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,rgba(255,77,94,.16),rgba(20,26,58,.9));border:1.5px solid rgba(255,77,94,.55)}
-#monitor .inc .where{font-size:24px;font-weight:900;color:#fff;letter-spacing:-.02em}
-#monitor .inc .what{margin-top:4px;font-size:15px;font-weight:800;color:#ff9aa5}
-#monitor .inc dl{margin:12px 0 0;display:flex;flex-direction:column;gap:7px}
-#monitor .inc dl div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding-top:7px;border-top:1px solid rgba(255,255,255,.08)}
-#monitor .inc dt{color:#9fb0d8;font-weight:700} #monitor .inc dd{margin:0;color:#e6ebff;font-weight:800;text-align:right}
-#monitor .mLoc{display:flex;align-items:baseline;gap:12px;font-size:20px;font-weight:900;color:#fff;padding:4px 2px}
-#monitor .mLoc small{font-size:13px;font-weight:800;color:#ff9aa5}
-body.atMon #hint{display:none}   /* 발표자용 단축키 안내는 상황실에서 숨김 */
 #monitor .stage{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 #monitor .stage div{position:relative;padding:7px 8px 6px;border-radius:10px;background:rgba(20,26,58,.9);border:1px solid rgba(94,240,255,.22);font-size:12px;font-weight:800;color:#8f9bc7;transition:all .3s}
 #monitor .stage div small{display:block;font-size:10px;font-weight:700;color:#5d6a99;letter-spacing:.08em}
@@ -1048,11 +1034,10 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
 <!-- 01 상황실 화면 -->
 <section id="monitor" class="ov">
   <div class="wall"><div class="in">
-    <div class="led" id="mClock" hidden>23:04:00</div>
+    <div class="led" id="mClock">23:04:00</div>
+    <div class="pages"><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
     <div class="L">
-      <div><div class="ttl"><b>R2U</b><span>대응 현황</span></div><div class="sub">119 종합상황실 · 예시 화면</div></div>
-      <div class="inc"><div class="where">🚨 심정지 의심 · 1명</div>
-        <dl><div><dt>발견</dt><dd>23:04:05 · CCTV-14</dd></div><div><dt>목격자</dt><dd>환자 옆 1명</dd></div><div><dt>R2U 보관함</dt><dd>B1 대합실 · 80m</dd></div></dl></div>
+      <div><div class="ttl"><b>AED · AI Glasses</b><span>Operating Status</span></div><div class="sub">119 종합상황실 · ○○역 B2 승강장 심정지 대응 (예시 화면)</div></div>
       <div class="grp">현장 진행 현황</div>
       <div class="vbars" id="mBars"></div>
       <div class="grp">AI 대응 현황</div>
@@ -1061,7 +1046,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
       <div class="flow" id="mFlow"></div>
     </div>
     <div class="R">
-      <div class="mLoc">📍 ○○역 B2 승강장 3-2 <small>심정지 의심 · 23:04:05 발견</small></div>
+      <div class="pills"><span>전체</span><span>1호선</span><span>2호선</span><span class="on">○○역</span><span>환승역</span><span>대합실</span><div class="tog"><span>2D</span><span class="on">3D</span></div></div>
       <div class="map" id="mMap"><div class="live">● LIVE · 역사 CCTV + 위치</div><div class="leg" id="mLeg"></div></div>
       <div class="stage" id="mStage"></div>
     </div>
@@ -1493,7 +1478,6 @@ function go(i){ cur=Math.max(0,Math.min(STOPS.length-1,i)); const s=STOPS[cur]; 
   document.body.classList.toggle('atHome', s.id==='home');
   document.body.classList.toggle('atBeat', s.id==='beat');
   document.body.classList.toggle('atGls', s.id==='hud');
-  document.body.classList.toggle('atMon', s.id==='monitor');
   if(s.id==='beat'){ document.getElementById('bStart').classList.remove('hide'); bMt=0; document.getElementById('hud').classList.add('noframe'); } else if(typeof beatStop==='function' && bPlaying) beatStop();
   document.getElementById('homeOps').classList.toggle('on', s.id==='home' && homeStyle==='portal');
   document.getElementById('homeLand').classList.toggle('on', s.id==='home' && homeStyle==='land');
@@ -2157,8 +2141,8 @@ function frame(now){
   if(s.id==='home'){ homeTimer+=dt; if(homeTimer>7) showHome(homeSlide+1); }
   applyStory(storyT, clock);
   // 상황실: 3D 장면을 오른쪽 지도 칸 안에 맞춤
-  if(view==='monitor'){ const r=document.getElementById('mMap').getBoundingClientRect(); mapW=Math.max(200,r.width);
-    const cx=r.left+r.width/2, cy=r.top+r.height/2; camera.setViewOffset(innerWidth,innerHeight,innerWidth/2-cx,innerHeight/2-cy,innerWidth,innerHeight); }
+  if(view==='monitor'){ const r=document.getElementById('mMap').getBoundingClientRect(); mapW=Math.max(200,r.width-92);
+    const cx=r.left+(r.width-92)/2, cy=r.top+r.height/2; camera.setViewOffset(innerWidth,innerHeight,innerWidth/2-cx,innerHeight/2-cy,innerWidth,innerHeight); }
   else if(camera.view) camera.clearViewOffset();
   const k=cameraWant(view, storyT, clock);
   const f=snap?1:1-Math.exp(-dt*k); snap=false; camPos.lerp(wantPos,f); camLook.lerp(wantLook,f);
