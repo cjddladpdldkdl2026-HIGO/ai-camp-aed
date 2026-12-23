@@ -813,6 +813,7 @@ body:not(.showSim) .simOnly{display:none!important} body:not(.showSim) #hlKpi{gr
 #homeLand .item img{position:absolute;right:4%;bottom:8%;max-height:70%;max-width:56%;filter:drop-shadow(0 16px 22px rgba(0,0,0,.2));transition:transform .4s}
 #homeLand .item:hover img{transform:translateY(-6px) rotate(-2deg)}
 #homeLand .item h3{font-size:26px;font-weight:900;margin:8px 0 10px;letter-spacing:-.02em} #homeLand .item p{font-size:14.5px;color:#4a4e5a;line-height:1.6;max-width:46%;margin:0 0 14px}
+@media (max-width:700px){#homeLand .items{grid-template-columns:minmax(0,1fr)} #homeLand .item.a img{max-width:38%}}   /* 휴대폰: 카드 위아래로 */
 #homeLand .pills2{display:flex;flex-wrap:wrap;gap:6px;max-width:48%} #homeLand .pills2 span{font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #e2e4ec;color:#3a3d46}
 #homeLand footer{padding:30px 6vw 40px;font-size:12.5px;color:#8a8fa0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 #homeLand footer a{color:#5a5f6e;cursor:pointer;font-weight:700} #homeLand footer a:hover{color:#ff5a14}
@@ -955,8 +956,8 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   <section id="hlItems">
     <div class="k">ITEMS</div><h2>우리 아이템</h2><p class="lead2">보관함 안에 제세동기와 AI 안경이 함께 있어요.</p>
     <div class="items">
-      <div class="item a"><div class="k">01 · SMART AED</div><h3>스마트 제세동기</h3><p>119 상황실이 CCTV로 쓰러진 사람을 찾으면, 보관함이 울리며 가장 가까운 사람을 불러요.</p><div class="pills2"><span>119 상황실 연결</span><span>가까운 사람 호출</span><span>경보등</span><span>원격 상태 확인</span></div><img src="home_aed.png" alt="제세동기"></div>
-      <div class="item g"><div class="k" style="color:#3b5bdb">02 · R2U GLASSES</div><h3>R2U 안경</h3><p>쓰면 119와 연결되고, 환자까지의 길과 버튼 · 패드 붙일 자리를 눈앞에 띄워요.</p><div class="pills2"><span>거리 · 방향 화살표</span><span>패드 자리 표시</span><span>압박 박자</span><span>구급대 진행 바</span></div><img src="home_glasses.png?v=r2u" alt="R2U 안경" style="max-width:50%;bottom:12%"></div>
+      <div class="item g"><div class="k" style="color:#3b5bdb">01 · R2U GLASSES</div><h3>R2U 안경</h3><p>쓰면 119와 연결되고, 환자까지의 길과 버튼 · 패드 붙일 자리를 눈앞에 띄워요.</p><div class="pills2"><span>거리 · 방향 화살표</span><span>패드 자리 표시</span><span>압박 박자</span><span>구급대 진행 바</span></div><img src="home_glasses.png?v=r2u" alt="R2U 안경" style="max-width:50%;bottom:12%"></div>
+      <div class="item a"><div class="k">02 · SMART AED</div><h3>스마트 제세동기</h3><p>119 상황실이 CCTV로 쓰러진 사람을 찾으면, 보관함이 울리며 가장 가까운 사람을 불러요.</p><div class="pills2"><span>119 상황실 연결</span><span>가까운 사람 호출</span><span>경보등</span><span>원격 상태 확인</span></div><img src="home_aed.png" alt="제세동기"></div>
     </div>
   </section>
   <button class="totop" id="hlTop" aria-label="맨 위로">↑</button>
