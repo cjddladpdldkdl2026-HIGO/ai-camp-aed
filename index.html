@@ -569,6 +569,11 @@ body.atGls #gt{display:none}   /* 02 안경 기능 화면에서는 골든타임 
   #homeLand .hg{width:86vw;top:52%} #homeLand .nav a{display:none} #homeLand .dns{flex-wrap:wrap} #homeLand .dn2{flex:0 0 30%} }
 #homeLand .grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 /* 근거 카드 배치: 연도별(왼쪽 2칸·2줄) + 오른쪽에 골든타임·생존율 쌓기, 숫자로 보는 현실은 한 줄 전체 */
+/* 숫자로 보는 현실: 평소엔 접어 두고 버튼으로 펼치기 */
+#homeLand .foldH{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:0}
+#homeLand .foldB{border:1px solid #e2e4ea;background:#f6f7f9;color:#4a4e5a;border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+#homeLand .foldB:hover{background:#eceef2}
+#homeLand .box.fold:not(.open) .dns,#homeLand .box.fold:not(.open) > .src{display:none}
 /* 2025년 숫자 카드: 그래프 없이 숫자만 크게 (근거 제목 바로 아래 한 줄) */
 #homeLand .grid2.numRow{margin-bottom:16px}
 #homeLand .box.num{display:flex;flex-direction:column} #homeLand .box.num .big{font-size:clamp(52px,4.6vw,76px);margin:auto 0 4px;line-height:1} #homeLand .box.num .big small{font-size:.38em;color:#8a8fa0;margin-left:4px} #homeLand .box.num .sub{font-size:14px;color:#6b7080;margin-bottom:auto} #homeLand .box.num .src{margin-top:18px}
@@ -898,7 +903,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
       </div>
       <div class="src">2025년 심정지 31,764건 ÷ 365일 · 질병관리청·소방청(2025) · 한국 심폐소생술 가이드라인(2025)<br>8분은 전국 구급대 평균 도착 시간(8.0분)이에요 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
     <div class="grid2 numRow">
-      <div class="box full"><h3>숫자로 보는 현실</h3><div class="dns" id="hlDn"></div><div class="src">56.8% 경기도 한 도시 아파트 주민 308명 조사, 2023~2024년(한국응급구조학회지 28권 3호, 전국 통계 아님) · 43.3% 교육받지 않은 대학생 30명 마네킹 실험(Bang 외 2020) · 6.1% 전국 2025년, 질병관리청·소방청 · −9% 국내 전국 자료(Ko 외 2020, 심폐소생술 가이드라인 2장 인용)</div></div>
+      <div class="box full fold" id="hlDnBox"><h3 class="foldH">숫자로 보는 현실<button type="button" class="foldB" aria-expanded="false" aria-controls="hlDn">펼치기 ▾</button></h3><div class="dns" id="hlDn"></div><div class="src">56.8% 경기도 한 도시 아파트 주민 308명 조사, 2023~2024년(한국응급구조학회지 28권 3호, 전국 통계 아님) · 43.3% 교육받지 않은 대학생 30명 마네킹 실험(Bang 외 2020) · 6.1% 전국 2025년, 질병관리청·소방청 · −9% 국내 전국 자료(Ko 외 2020, 심폐소생술 가이드라인 2장 인용)</div></div>
     </div>
     <div class="story"><div class="stTag">왜 시민이 그 4분을 못 채우나</div><h3>AED는 있는데, 쓰이지 않습니다</h3>
       <div id="stWhy"></div>
@@ -2214,6 +2219,11 @@ requestAnimationFrame(frame);
     if(box.requestFullscreen) box.requestFullscreen().catch(()=>{});
   });
   document.addEventListener('fullscreenchange',()=>{ if(box && !document.fullscreenElement && box.dataset.fs) close(); if(box && document.fullscreenElement===box) box.dataset.fs=1; });
+})();
+</script>
+<script>
+(function(){ const box=document.getElementById('hlDnBox'); if(!box) return; const b=box.querySelector('.foldB');
+  b.addEventListener('click',e=>{ e.stopPropagation(); const o=box.classList.toggle('open'); b.setAttribute('aria-expanded',o); b.textContent=o?'접기 ▴':'펼치기 ▾'; });
 })();
 </script>
 </body>
