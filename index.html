@@ -763,6 +763,8 @@ body:not(.showSim) .simOnly{display:none!important} body:not(.showSim) #hlKpi{gr
 #hlFeat .ftV .toast{position:absolute;left:2.5%;bottom:19%;padding:6px 12px;font-size:13px!important;border-radius:9px;font-size:12px;font-weight:900;color:#d6ffe9;background:rgba(4,30,18,.8);border:1.5px solid rgba(51,224,138,.85)}
 #hlFeat .ftV .cnt{position:absolute;right:3%;bottom:19%;padding:6px 12px;border-radius:10px;background:rgba(2,20,28,.7);border:1px solid rgba(94,240,255,.45);font-size:11px;font-weight:800;color:#9feaf3;text-align:right}
 #hlFeat .ftV .cnt b{display:block;font-size:22px;color:#e9feff;line-height:1.1}
+#hlFeat .ftV .rec{position:absolute;right:2.5%;bottom:19%;width:min(30%,290px);padding:7px 11px 8px;border-radius:11px;background:rgba(2,20,28,.82);border:1.5px solid rgba(51,224,138,.8);color:#d6ffe9;font-size:clamp(10.5px,.85vw,13px);font-weight:700;animation:hf_late .5s .6s cubic-bezier(.22,1,.36,1) both}
+#hlFeat .ftV .rec .h{font-size:1.05em;font-weight:900;color:#33e08a;margin-bottom:3px} #hlFeat .ftV .rec div{display:flex;justify-content:space-between;gap:8px;line-height:1.5} #hlFeat .ftV .rec div b{color:#fff;font-weight:800}
 #homeLand .ftSubs{display:flex;flex-wrap:wrap;gap:6px;margin-top:2.4vh}
 #homeLand .ftSubs button{all:unset;cursor:pointer;padding:6px 11px;border-radius:999px;border:1.5px solid #343946;font-size:clamp(12px,.95vw,15px);font-weight:800;color:#9aa0b2}
 #homeLand .ftSubs button.done{border-color:#8f3a16;color:#c6cbd8} #homeLand .ftSubs button.on{border-color:#ff5a14;background:#ff5a14;color:#fff}
@@ -1773,7 +1775,9 @@ const FT_SHOTS=[
      ar:'<div class="ar ring beat" style="left:54%;top:50%;width:66px;height:66px"></div><div class="ar tag g" style="left:68%;top:41%">✓ 가슴압박 다시 · 110회/분</div><div class="ar tag" style="left:47.8%;top:66%">패드는 붙인 그대로</div>',
      ui:st2('✓ 쇼크 1회')+'<div class="msg"><span class="no">7</span>바로 가슴압박을 다시 하세요<small>깊고 빠르게 · 패드는 떼지 않아요</small></div>'+disp('잘하고 계세요. 깊고 빠르게요. 구급대가 곧 도착해요.')+stp(6)+'<div class="cnt">다음 분석까지<b class="cntT">2:00</b></div>'+ems(1.8,'역 도착까지','5:50') },
   ],
-  null,   // 6 인계: 그림 준비 중 (빈칸)
+  [{ img:'img/fn11.jpg', o:['45%','40%'],
+     ar:'<div class="ar tag r" style="left:34%;top:45%">🚑 119 구급대 도착 · 23:13</div><div class="ar ring beat" style="left:62.5%;top:47%;width:58px;height:58px"></div><div class="ar tag g" style="left:73%;top:40%">환자 · 쇼크 1회 · 압박 계속</div>',
+     ui:st2('✓ 구급대 도착')+'<div class="msg">구급대가 도착했어요<small>처치 기록이 구급대에 넘어갔어요 · 대원 지시에 따르세요</small></div>'+disp('구급대 도착했습니다. 정말 잘하셨어요. 대원이 넘겨받을 때까지 압박 계속해 주세요.')+'<div class="rec"><div class="h">📋 처치 기록 · 구급대 전송 완료</div><div>쓰러짐 감지<b>23:04:03</b></div><div>가슴압박 시작<b>23:04:40</b></div><div>제세동기 도착 · 전원<b>23:06:05</b></div><div>쇼크 1회<b>23:07:12</b></div><div>구급대 인계<b>23:13</b></div></div>'+ems(2.6,'환자 인계까지','0:40') }],   // 6 인계
 ];
 
 const ftStage=document.getElementById('ftStage');
