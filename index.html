@@ -789,6 +789,7 @@ body:not(.showSim) .simOnly{display:none!important} body:not(.showSim) #hlKpi{gr
 #homeLand .whoG{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} #homeLand .whoG .box{padding:clamp(22px,2.2vw,38px)}
 #homeLand .whoG h3{font-size:clamp(17px,1.4vw,24px);color:#c43e00;margin:0 0 10px} #homeLand .whoG b{display:block;font-size:clamp(22px,2.1vw,36px);font-weight:900;line-height:1.32;letter-spacing:-.03em;text-wrap:balance}
 #homeLand .who p{margin:14px 0 0;font-size:clamp(16px,1.25vw,21px);line-height:1.6;color:#4a4e5a}
+#homeLand .whoG .whoSub{margin:26px 0 0;font-size:clamp(20px,1.7vw,29px);font-weight:900;letter-spacing:-.02em} #homeLand .whoG .whoSub+p{margin-top:6px} #homeLand .whoG .src{margin-top:22px}
 #homeLand .whoP{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:4vh;padding:0 clamp(22px,2.2vw,38px)} #homeLand .whoP h3{margin:0;font-size:clamp(20px,1.7vw,29px);font-weight:900} #homeLand .whoP p{margin-top:6px}
 #homeLand .who .src{margin-top:3.4vh;font-size:13px;line-height:1.6;color:#6b7080}
 /* 기대효과 */
@@ -923,15 +924,11 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
   <section class="who" id="hlWho">
     <h2>돕는 사람 모두에게 힘이 됩니다</h2>
     <div class="whoG">
-      <div class="box"><h3>시민</h3><b>처음이어도 따라 할 수 있어요</b><p>안경이 순서와 패드 자리를 눈앞에 보여 줘요. 선의의 응급처치는 법으로 보호된다는 것도 음성으로 알려 줘요.</p></div>
+      <div class="box"><h3>시민</h3><b>처음이어도 따라 할 수 있어요</b><p>안경이 순서와 패드 자리를 눈앞에 보여 줘요. 선의의 응급처치는 법으로 보호된다는 것도 음성으로 알려 줘요.</p><h4 class="whoSub">두 손이 자유로워요</h4><p>전화기를 들지 않아도 돼서 가슴압박을 계속할 수 있어요.</p><div class="src">응급의료법 제5조의2: 고의나 중대한 과실이 없는 선의의 응급처치는 민사책임과 상해에 대한 형사책임을 지지 않고, 사망에 대한 형사책임은 감면돼요.</div></div>
       <div class="box"><h3>119 상황실</h3><b>현장을 직접 보면서 지시해요</b><p>말로만 전해 듣지 않고, 시민이 보는 장면을 같이 보며 다음 할 일을 알려 줘요.</p></div>
       <div class="box"><h3>구급대원</h3><b>도착하기 전에 준비할 수 있어요</b><p>환자의 정확한 위치와 상태를 구급차 안에서 미리 확인해요.</p></div>
     </div>
-    <div class="whoP">
-      <div><h3>두 손이 자유로워요</h3><p>전화기를 들지 않아도 돼서 가슴압박을 계속할 수 있어요.</p></div>
-      <div><h3>처치 기록이 남아요</h3><p>가슴압박을 시작한 시각과 전기충격 횟수를 병원에 넘길 수 있어요. 도운 사람의 당시 상황을 보여 주는 자료도 될 수 있어요.</p></div>
-    </div>
-    <div class="src">응급의료법 제5조의2: 고의나 중대한 과실이 없는 선의의 응급처치는 민사책임과 상해에 대한 형사책임을 지지 않고, 사망에 대한 형사책임은 감면돼요.<br>실시간 연결과 기록 전달은 구현 목표예요. 소방청·병원과 협의가 필요해요.</div>
+    <div class="src">실시간 연결은 구현 목표예요. 소방청·병원과 협의가 필요해요.</div>
   </section>
   <!-- 기대효과: 숫자는 모두 목표치. 근거 논문이 있는 것만 넣음 -->
   <section class="who eff" id="hlEff">
