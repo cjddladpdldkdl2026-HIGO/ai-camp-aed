@@ -741,6 +741,8 @@ body:not(.showSim) .simOnly{display:none!important} body:not(.showSim) #hlKpi{gr
 #hlFeat .ftV .ph{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:var(--ox,50%) var(--oy,50%)}
 #hlFeat .ftV .ph img{position:absolute;inset:0;width:100%;height:100%;display:block}
 #hlFeat .ftV .ph.kb{animation:hf_kb 9s ease-out forwards}
+#hlFeat .ftV.plain .ph.kb{animation:none}   /* 사진만 보여 주는 장면: 확대 없음 */
+#homeLand .ftStage:has(.ftV.plain.on){background:none} #hlFeat .ftV.plain .ph img{border-radius:18px}
 @keyframes hf_kb{from{transform:translate(-50%,-50%) scale(1.02)}to{transform:translate(-50%,-50%) scale(1.11)}}
 /* 처치 하위 장면: 119 상황실 안내 · 경고 · 심전도 · 쇼크 번쩍 */
 #hlFeat .ftV .disp{position:absolute;left:2.5%;top:16.5%;width:min(31%,330px);padding:6px 10px 7px;border-radius:12px;background:rgba(36,6,12,.8);border:1.5px solid rgba(255,90,100,.75);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.4);animation:hf_tagIn .5s .2s cubic-bezier(.22,1,.36,1) both}
@@ -1750,7 +1752,7 @@ const FT_SHOTS=[
   [{ n:'승강장 CCTV', cap:'승강장 CCTV 화면이 119 상황실로 바로 이어져 있어요.', img:'img/fn1.jpg?v=clean2', o:['62%','42%'],
      ar:'<div class="ar scan"></div><div class="ar det" style="left:59.5%;top:39%;width:9.5%;height:6.5%"><span>⚠ 쓰러진 사람 · 119 상황실 확인 중</span></div>',
      ui:'<div class="cctv"><i></i><div class="tl">CCTV-14<br>PLATFORM 2-B</div><div class="tr"><span class="cctvClock">2026-12-23 23:04:03</span><br><b>● REC</b></div></div><div class="cctvT">● 119 상황실 실시간 모니터링</div>' },
-   { n:'상황실 발견', cap:'상황실 직원이 화면에서 심정지 환자를 발견하고, 바로 구급대와 R2U 보관함을 불러요.', img:'img/fn12.jpg', o:['70%','55%'],
+   { n:'상황실 발견', cap:'상황실 직원이 화면에서 심정지 환자를 발견하고, 바로 구급대와 R2U 보관함을 불러요.', img:'img/fn12_full.jpg', o:['70%','55%'], plain:true,   // plain: 사진만 자르지 않고 보여 줌. 지우면 아래 말풍선·설명·구급대 바가 다시 나옴
      ar:'<div class="ar ring r" style="left:74.5%;top:59%;width:27%;height:46%;border-radius:12px"></div><div class="ar tag r" style="left:74.5%;top:34%">🚨 심정지 의심 · ○○역 B2 승강장</div><div class="ar tag" style="left:44%;top:45%">🎙 신고 접수 · 출동 지령</div>',
      ui:'<div class="crm"><div class="h">🏢 119 종합상황실 · 구급상황관리사</div><b>23:04:05</b> CCTV-14 화면에서 쓰러진 사람 발견<br><span class="g">→</span> 구급대 출동 지령<br><span class="g">→</span> 가장 가까운 R2U 보관함 호출</div>'+ems(0,'구급대 출동까지','0:55') }],
   [{ img:'img/fn2.jpg?v=clean2', o:['42%','22%'],
@@ -1791,10 +1793,10 @@ const FT_SHOTS=[
 ];
 
 const ftStage=document.getElementById('ftStage');
-const ftAll=[]; FT_SHOTS.forEach((st,i)=>(st||[null]).forEach((S,j)=>ftAll.push({i,j,html:S?`<div class="ftV"><div class="ph" style="--ox:${S.o[0]};--oy:${S.o[1]}"><img src="${S.img}" alt=""><div>${S.ar}</div></div><div class="ui">${S.ui}</div></div>`:'<div class="ftV"></div>'})));
+const ftAll=[]; FT_SHOTS.forEach((st,i)=>(st||[null]).forEach((S,j)=>ftAll.push({i,j,html:S?`<div class="ftV${S.plain?' plain':''}"><div class="ph" style="--ox:${S.o[0]};--oy:${S.o[1]}"><img src="${S.img}" alt=""><div>${S.plain?'':S.ar}</div></div><div class="ui">${S.plain?'':S.ui}</div></div>`:'<div class="ftV"></div>'})));
 ftStage.innerHTML=ftAll.map(v=>v.html).join(''); [...ftStage.children].forEach((el,k)=>ftAll[k].el=el);
 const ftLen=i=>FT_SHOTS[i]?FT_SHOTS[i].length:1;
-function ftFit(){ const W=ftStage.clientWidth,H=ftStage.clientHeight,k=Math.max(W/1344,H/756); ftStage.querySelectorAll('.ph').forEach(ph=>{ ph.style.width=1344*k+'px'; ph.style.height=756*k+'px'; }); }
+function ftFit(){ const W=ftStage.clientWidth,H=ftStage.clientHeight,A=W/1344,B=H/756; ftStage.querySelectorAll('.ph').forEach(ph=>{ const k=ph.parentNode.classList.contains('plain')?Math.min(A,B):Math.max(A,B); ph.style.width=1344*k+'px'; ph.style.height=756*k+'px'; }); }
 new ResizeObserver(ftFit).observe(ftStage);
 let ftClock0=0;
 setInterval(()=>{ const c=ftStage.querySelector('.ftV.on .cntT'); if(c){ const r=Math.max(0,120-Math.floor((performance.now()-ftClock0)/1000)); c.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0'); } const el=ftStage.querySelector('.ftV.on .cctvClock'); if(el){ const t=3+Math.floor((performance.now()-ftClock0)/1000); el.textContent='2026-12-23 23:04:'+String(Math.min(59,t)).padStart(2,'0'); } },250);
