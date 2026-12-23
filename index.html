@@ -877,7 +877,7 @@ body.atHome #nav,body.atHome #gt{opacity:0;pointer-events:none}
     <div class="story"><div class="stTag">왜 시민이 그 5분을 못 채우나</div><h3>AED는 있는데, 쓰이지 않습니다</h3>
       <div id="stWhy"></div>
       <p class="define">심정지 현장의 시민은 AED를 제때 찾지 못하고, 찾아도 정확히 쓰지 못해 골든타임 4분을 놓친다.</p>
-      <div class="src">주황색은 문제인 비율이에요. 세 수치는 서로 다른 조사라 막대끼리 비교할 수 없고, ‘모른다’는 우리 팀의 해석이에요. 99.1%와 79.2%는 100%에서 원래 수치를 뺀 값이에요.<br>0.9% 소방청 품질관리보고서(2025년도, 파이낸셜뉴스 인용) · 20.8% 대구 시민 1,001명 조사(2018) · 63.2% 박시은(2016, 일반인 76명 마네킹 실험)</div></div>
+      <div class="src">주황색은 문제인 비율이에요. 패드 실험은 앞의 두 수치와 다른 연구라 막대끼리 크기를 비교할 수 없어요.<br>위치 인지율·교육 이수율: 2025 한국 심폐소생술 가이드라인 10장(2024년 국내 수치) · 패드 위치: 박시은(2016)</div></div>
     <div class="grid2">
       <div class="box w2"><h3>연도별 심정지 환자 수</h3><div class="big">31,764<small style="font-size:16px;color:#8a8fa0"> 명 (2025)</small></div><div style="font-size:13px;color:#6b7080">약 17분마다 1명 · 매년 3만 명 이상</div><div class="bars" id="hlYear"></div><div class="src">질병관리청·소방청 급성심장정지조사 (2026.12.03 발표)</div></div>
       <div class="box"><h3>골든타임 vs 구급대</h3><div class="hb" id="hlEms"></div><div class="src">질병관리청 「가슴 뛰게 하는 4분」 · 소방청 2026 119구급서비스 통계연보로 계산</div></div>
@@ -1870,7 +1870,7 @@ HL.querySelectorAll('.dn2.has').forEach(el=>['pointerenter','focus'].forEach(t=>
 HL.querySelectorAll('.dn2.has').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); el.focus(); }));
 document.getElementById('hlSim').innerHTML=[['불리하게',172,144,'28초 단축'],['중간',286,138,'약 2분 27초 단축'],['유리하게',415,148,'약 4분 27초 단축']].map(r=>`<div class="row3"><span>${r[0]}</span><div class="pair"><div class="tr"><i data-w="${r[1]/415*100}" style="background:#c3c7d2"></i></div><div class="tr"><i data-w="${r[2]/415*100}" style="background:#ff5a14"></i></div><em>${mmss(r[1])} → ${mmss(r[2])} · ${r[3]}</em></div></div>`).join('');
 /* 문제 정의 막대: 이름, 문제인 비율, 설명, 원래 수치 */
-document.getElementById('stWhy').innerHTML=[['모른다',99.1,'실제 전기충격까지 이어지지 않음','발견자가 AED로 전기충격까지 한 경우는 0.9%'],['못 쓴다',79.2,'AED를 쓸 줄 모름','쓸 줄 아는 사람은 20.8%'],['틀린다',63.2,'패드를 5cm 넘게 벗어나 붙임','권장 위치 기준, 마네킹 실험']].map(r=>`<div class="why"><div><b class="w">${r[0]}</b><span>${r[2]}</span></div><div class="v">${r[1]}%</div><div class="tr"><i data-w="${r[1]}"></i></div><small>${r[3]}</small></div>`).join('');
+document.getElementById('stWhy').innerHTML=[['모른다',50,'AED 설치 위치를 모름','2024년 설치 위치 인지율 50%를 100%에서 뺀 값','약 '],['못 쓴다',63.8,'AED 교육을 받지 않음','2024년 AED 교육 이수율 36.2%를 100%에서 뺀 값'],['틀린다',63.2,'왼쪽 아래 패드를 권장 위치에서 5cm 넘게 벗어나 붙임','일반인 76명 중 48명, 마네킹 실험, 2016년 발표']].map(r=>`<div class="why"><div><b class="w">${r[0]}</b><span>${r[2]}</span></div><div class="v">${r[4]||''}${r[1]}%</div><div class="tr"><i data-w="${r[1]}"></i></div><small>${r[3]}</small></div>`).join('');
 /* 연령별 심정지 (전국 2024년): 이름, 건수, 색 */
 const AGES=[['0~9세',299,0],['10대',377,0],['20대',814,0],['30대',1149,0],['40대',2225,1],['50대',4296,1],['60대',6377,1],['70대',6988,2],['80세+',10493,2]];
 document.getElementById('stAge').innerHTML=AGES.map(a=>`<div class="c"><b>${(a[1]/33034*100).toFixed(1)}%</b><em>${a[1].toLocaleString()}건</em><i data-h="${a[1]/10493*78}" style="background:${['#d3d7e1','#ffb08a','#ff5a14'][a[2]]}"></i><span>${a[0]}</span></div>`).join('');
